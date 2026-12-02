@@ -71,7 +71,7 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
               href="#services"
               className="whitespace-nowrap shrink-0 text-sm font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 md:text-lg lg:text-[1.4rem]"
             >
-              Price
+              Services
             </a>
             <a
               href="#projects"
