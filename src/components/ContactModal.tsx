@@ -12,7 +12,7 @@ const STUDIO_EMAIL = 'johnreyllim@gmail.com';
 export function ContactModal({ open, onClose }: ContactModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [service, setService] = useState('3D Modeling');
+  const [service, setService] = useState('Book Interior Design');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -160,11 +160,12 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                     onChange={(e) => setService(e.target.value)}
                     className="rounded-xl border border-[#D7E2EA]/20 bg-[#141414] px-3.5 py-2.5 text-sm font-normal text-white outline-none transition-colors focus:border-[#D7E2EA]"
                   >
-                    <option value="3D Modeling">3D Modeling</option>
-                    <option value="Rendering">Rendering</option>
-                    <option value="Motion Design">Motion Design</option>
-                    <option value="Branding">Branding</option>
-                    <option value="Web Design">Web Design</option>
+                    <option value="Book Interior Design">Book Interior Design</option>
+                    <option value="Video Editing">Video Editing</option>
+                    <option value="Thumbnail">Thumbnail</option>
+                    <option value="YouTube SEO">YouTube SEO</option>
+                    <option value="Data Entry">Data Entry</option>
+                    <option value="Data Analyst VA">Data Analyst VA</option>
                   </select>
                 </label>
 
