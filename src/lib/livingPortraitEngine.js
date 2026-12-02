@@ -69,7 +69,26 @@ export function initLivingPortrait() {
 
     // sixteen gaze directions plus half and closed lids: each is a whole picture of her, swapped like any other face
     const RING = ['e', 'ene', 'ne', 'nne', 'n', 'nnw', 'nw', 'wnw', 'w', 'wsw', 'sw', 'ssw', 's', 'sse', 'se', 'ese'];
-    const EYEFILE = {e: 'right', ene: 'ene', ne: 'upright', nne: 'nne', n: 'up', nnw: 'nnw', nw: 'wnw', wnw: 'wnw', w: 'left', wsw: 'wsw', sw: 'downleft', ssw: 'ssw', s: 'down', sse: 'sse', se: 'downright', ese: 'ese', half: 'half', closed: 'closed'};
+    const EYEFILE = {
+      e: 'right',
+      ene: 'ene',
+      ne: 'up',
+      nne: 'up',
+      n: 'up',
+      nnw: 'upright',
+      nw: 'upright',
+      wnw: 'upright',
+      w: 'upright',
+      wsw: 'downleft',
+      sw: 'downleft',
+      ssw: 'downleft',
+      s: 'down',
+      sse: 'downright',
+      se: 'downright',
+      ese: 'downright',
+      half: 'half',
+      closed: 'closed',
+    };
     const HAIRS = ['pink', 'blue', 'blonde'];
 
     const OVER = 1.7, N = 72, M = N + 1, SPAN = OVER / N, ORIGIN = .5 - OVER / 2;

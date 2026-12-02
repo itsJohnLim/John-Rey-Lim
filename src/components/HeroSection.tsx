@@ -1,5 +1,6 @@
 import { ContactButton } from './ContactButton';
 import { FadeIn } from './FadeIn';
+import { Magnet } from './Magnet';
 
 interface HeroSectionProps {
   onOpenContact: () => void;
@@ -94,17 +95,37 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
       </div>
 
       {/* Bottom Bar */}
-      <div className="relative z-20 flex w-full items-end justify-between px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
-        <FadeIn delay={0.35} y={20}>
-          <p
-            className="max-w-[180px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] sm:max-w-[260px] md:max-w-[340px]"
-            style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
-          >
-            I am a Data Analyst VA, Multimedia Graphic Specialist, and Book Layout Design
-          </p>
-        </FadeIn>
+      <div className="pointer-events-none relative z-20 flex w-full items-end justify-between px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
+        <div className="flex flex-col items-start gap-8 sm:gap-12 md:gap-16 lg:gap-[14vh]">
+          <FadeIn delay={0.45} y={20} className="pointer-events-auto">
+            <Magnet padding={60} strength={3}>
+              <a
+                href={`${import.meta.env.BASE_URL}John-Rey-Lim-CV.pdf`}
+                download="John-Rey-Lim-CV.pdf"
+                aria-label="Download CV"
+                className="inline-block cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/button-download-cv_517bbf5a.png`}
+                  alt="Download CV"
+                  draggable={false}
+                  className="block h-auto w-[125px] select-none sm:w-[150px] md:w-[175px]"
+                />
+              </a>
+            </Magnet>
+          </FadeIn>
 
-        <FadeIn delay={0.5} y={20}>
+          <FadeIn delay={0.35} y={20} className="pointer-events-auto">
+            <p
+              className="max-w-[180px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] sm:max-w-[260px] md:max-w-[340px]"
+              style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
+            >
+              I am a Data Analyst VA, Multimedia Graphic Specialist, and Book Layout Design
+            </p>
+          </FadeIn>
+        </div>
+
+        <FadeIn delay={0.5} y={20} className="pointer-events-auto">
           <ContactButton onClick={onOpenContact} />
         </FadeIn>
       </div>
