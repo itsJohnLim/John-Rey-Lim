@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, Copy, Mail, Send, X } from 'lucide-react';
+import { AlertCircle, Check, Copy, Loader2, Mail, Send, X } from 'lucide-react';
 
 interface ContactModalProps {
   open: boolean;
@@ -8,13 +8,16 @@ interface ContactModalProps {
 }
 
 const STUDIO_EMAIL = 'johnreyllim@gmail.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${STUDIO_EMAIL}`;
 
 export function ContactModal({ open, onClose }: ContactModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [service, setService] = useState('Book Interior Design');
   const [message, setMessage] = useState('');
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -36,14 +39,66 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const mailtoHref = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(
+    `[${service}] Project Inquiry from ${name || 'Portfolio Visitor'}`,
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nService: ${service}\n\n${message}`,
+  )}`;
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
+    if (!name.trim() || !email.trim() || !message.trim() || sending) return;
+
+    setSending(true);
+    setErrorMessage(null);
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          service,
+          message: message.trim(),
+          _subject: `New ${service} Inquiry from ${name.trim()}`,
+          _replyto: email.trim(),
+          _template: 'table',
+        }),
+      });
+
+      const result = (await response.json().catch(() => ({}))) as {
+        success?: boolean | string;
+        message?: string;
+      };
+
+      const isSuccess =
+        response.ok && result.success !== false && result.success !== 'false';
+
+      if (isSuccess) {
+        setSubmitted(true);
+      } else {
+        setErrorMessage(
+          result.message ||
+            'Could not send automatically right now. Please try again or email directly below.',
+        );
+      }
+    } catch {
+      setErrorMessage(
+        'Network error while sending message. Please try again or send directly via email.',
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleResetAndClose = () => {
     setSubmitted(false);
+    setSending(false);
+    setErrorMessage(null);
     setName('');
     setEmail('');
     setMessage('');
@@ -70,7 +125,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg rounded-[32px] border-2 border-[#D7E2EA]/30 bg-[#0C0C0C] p-6 text-[#D7E2EA] shadow-2xl sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[32px] border-2 border-[#D7E2EA]/30 bg-[#0C0C0C] p-6 text-[#D7E2EA] shadow-2xl sm:p-8"
           >
             <button
               type="button"
@@ -94,7 +149,12 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             <div className="mt-4 flex items-center justify-between rounded-2xl border border-[#D7E2EA]/15 bg-[#141414] px-4 py-3">
               <div className="flex items-center gap-2.5 text-sm">
                 <Mail className="h-4 w-4 text-[#D7E2EA]/70" />
-                <span className="font-normal text-[#D7E2EA]">{STUDIO_EMAIL}</span>
+                <a
+                  href={`mailto:${STUDIO_EMAIL}`}
+                  className="font-normal text-[#D7E2EA] underline-offset-4 hover:underline"
+                >
+                  {STUDIO_EMAIL}
+                </a>
               </div>
               <button
                 type="button"
@@ -115,8 +175,8 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                   Inquiry Sent
                 </h3>
                 <p className="mt-2 text-sm font-light text-[#D7E2EA]/75">
-                  Thanks, {name}. John will review your {service.toLowerCase()} brief and reply to{' '}
-                  {email} shortly.
+                  Thanks, {name}. Your {service.toLowerCase()} inquiry has been sent to John and
+                  he will reply to {email} shortly.
                 </p>
                 <button
                   type="button"
@@ -133,22 +193,26 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                     Name
                     <input
                       type="text"
+                      name="name"
                       required
+                      disabled={sending}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Kim"
-                      className="rounded-xl border border-[#D7E2EA]/20 bg-[#141414] px-3.5 py-2.5 text-sm font-normal text-white outline-none transition-colors focus:border-[#D7E2EA]"
+                      className="rounded-xl border border-[#D7E2EA]/20 bg-[#141414] px-3.5 py-2.5 text-sm font-normal text-white outline-none transition-colors focus:border-[#D7E2EA] disabled:opacity-60"
                     />
                   </label>
                   <label className="flex flex-col gap-1.5 text-xs font-medium uppercase tracking-wider text-[#D7E2EA]/75">
                     Email
                     <input
                       type="email"
+                      name="email"
                       required
+                      disabled={sending}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="alex@studio.com"
-                      className="rounded-xl border border-[#D7E2EA]/20 bg-[#141414] px-3.5 py-2.5 text-sm font-normal text-white outline-none transition-colors focus:border-[#D7E2EA]"
+                      className="rounded-xl border border-[#D7E2EA]/20 bg-[#141414] px-3.5 py-2.5 text-sm font-normal text-white outline-none transition-colors focus:border-[#D7E2EA] disabled:opacity-60"
                     />
                   </label>
                 </div>
@@ -156,9 +220,11 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                 <label className="flex flex-col gap-1.5 text-xs font-medium uppercase tracking-wider text-[#D7E2EA]/75">
                   Service
                   <select
+                    name="service"
+                    disabled={sending}
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="rounded-xl border border-[#D7E2EA]/20 bg-[#141414] px-3.5 py-2.5 text-sm font-normal text-white outline-none transition-colors focus:border-[#D7E2EA]"
+                    className="rounded-xl border border-[#D7E2EA]/20 bg-[#141414] px-3.5 py-2.5 text-sm font-normal text-white outline-none transition-colors focus:border-[#D7E2EA] disabled:opacity-60"
                   >
                     <option value="Book Interior Design">Book Interior Design</option>
                     <option value="Video Editing">Video Editing</option>
@@ -172,21 +238,51 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                 <label className="flex flex-col gap-1.5 text-xs font-medium uppercase tracking-wider text-[#D7E2EA]/75">
                   Project Details
                   <textarea
+                    name="message"
                     required
                     rows={3}
+                    disabled={sending}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell me about your project goals, deliverables, and timeline..."
-                    className="resize-none rounded-xl border border-[#D7E2EA]/20 bg-[#141414] px-3.5 py-2.5 text-sm font-normal text-white outline-none transition-colors focus:border-[#D7E2EA]"
+                    className="resize-none rounded-xl border border-[#D7E2EA]/20 bg-[#141414] px-3.5 py-2.5 text-sm font-normal text-white outline-none transition-colors focus:border-[#D7E2EA] disabled:opacity-60"
                   />
                 </label>
 
+                {errorMessage && (
+                  <div
+                    role="alert"
+                    className="flex flex-col gap-2 rounded-xl border border-amber-400/35 bg-amber-500/10 p-3 text-xs text-amber-200"
+                  >
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                      <span>{errorMessage}</span>
+                    </div>
+                    <a
+                      href={mailtoHref}
+                      className="self-start font-medium uppercase tracking-wider text-white underline underline-offset-4 hover:text-[#D7E2EA]"
+                    >
+                      Open in Email App Instead
+                    </a>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="contact-btn mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-3.5 text-xs font-medium uppercase tracking-widest text-white transition-transform duration-200 active:scale-95 sm:text-sm"
+                  disabled={sending}
+                  className="contact-btn mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-3.5 text-xs font-medium uppercase tracking-widest text-white transition-transform duration-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-70 sm:text-sm"
                 >
-                  <Send className="h-4 w-4" />
-                  <span>Send Message</span>
+                  {sending ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </button>
               </form>
             )}
