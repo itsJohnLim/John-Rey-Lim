@@ -1,0 +1,8 @@
+{
+  "name": "John Rey Lim Portfolio",
+  "description": "3D Creator portfolio landing page with an interactive living portrait for Mina.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
