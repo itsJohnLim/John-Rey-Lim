@@ -1,3 +1,4 @@
+import { useState, type MouseEvent } from 'react';
 import { ContactButton } from './ContactButton';
 import { FadeIn } from './FadeIn';
 import { Magnet } from './Magnet';
@@ -6,7 +7,48 @@ interface HeroSectionProps {
   onOpenContact: () => void;
 }
 
+const CV_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/Updated_CV__2027__f2160f7f.pdf`;
+const CV_DOWNLOAD_NAME = 'John_Rey_Lim_CV_2027.pdf';
+
 export function HeroSection({ onOpenContact }: HeroSectionProps) {
+  const [downloadingCv, setDownloadingCv] = useState(false);
+
+  const handleDownloadCv = async (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (downloadingCv) return;
+    setDownloadingCv(true);
+
+    try {
+      const resolvedUrl = new URL(CV_ASSET_PATH, window.location.href).toString();
+      const response = await fetch(resolvedUrl, { credentials: 'include' });
+      if (!response.ok) throw new Error('Failed to fetch CV');
+
+      const buffer = await response.arrayBuffer();
+      const header = new TextDecoder().decode(buffer.slice(0, 5));
+      if (!header.startsWith('%PDF-')) {
+        throw new Error('Invalid PDF response');
+      }
+
+      const blob = new Blob([buffer], { type: 'application/pdf' });
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = CV_DOWNLOAD_NAME;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+    } catch {
+      const link = document.createElement('a');
+      link.href = CV_ASSET_PATH;
+      link.download = CV_DOWNLOAD_NAME;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } finally {
+      setDownloadingCv(false);
+    }
+  };
   return (
     <section
       className="relative flex h-screen flex-col justify-between bg-[#0C0C0C]"
@@ -100,9 +142,11 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
           <FadeIn delay={0.45} y={20} className="pointer-events-auto">
             <Magnet padding={60} strength={3}>
               <a
-                href={`${import.meta.env.BASE_URL}John-Rey-Lim-CV.pdf`}
-                download="John-Rey-Lim-CV.pdf"
+                href={CV_ASSET_PATH}
+                download={CV_DOWNLOAD_NAME}
+                onClick={handleDownloadCv}
                 aria-label="Download CV"
+                aria-busy={downloadingCv}
                 className="inline-block cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
               >
                 <img

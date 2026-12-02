@@ -3,33 +3,33 @@ import { FadeIn } from './FadeIn';
 const SERVICES = [
   {
     number: '01',
-    name: '3D Modeling',
+    name: 'Book Interior Design',
     description:
-      'Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations.',
+      'Clean, readable print and digital book formatting with balanced typography, margins, and chapter layouts ready for publishing.',
   },
   {
     number: '02',
-    name: 'Rendering',
+    name: 'Video Editing',
     description:
-      'High-quality, photorealistic renders that showcase designs with custom lighting, textures, and materials to bring concepts to life.',
+      'Short- and long-form video editing for YouTube, Instagram, TikTok, and LinkedIn with pacing, captions, and storytelling built for engagement.',
   },
   {
     number: '03',
-    name: 'Motion Design',
+    name: 'Thumbnail Design',
     description:
-      'Dynamic animations and motion graphics that add energy and storytelling to brands, products, and digital experiences.',
+      'High-contrast, click-worthy YouTube and social thumbnails crafted with strong visual hierarchy and clear focal points.',
   },
   {
     number: '04',
-    name: 'Branding',
+    name: 'Data Analyst VA',
     description:
-      'Crafting cohesive visual identities -- from logos to full brand systems -- that communicate a clear and memorable presence.',
+      'Accurate data entry, spreadsheet organization, file analysis, and virtual assistance to keep workflows and reporting running smoothly.',
   },
   {
     number: '05',
-    name: 'Web Design',
+    name: 'SEO and Digital Marketing',
     description:
-      'Designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience.',
+      'YouTube SEO optimization, keyword research, metadata structuring, and digital content strategies that help channels and brands grow.',
   },
 ];
 

@@ -75,13 +75,13 @@ function StickyProjectCard({
   const scale = useTransform(progress, [start, 1], [1, targetScale]);
 
   return (
-    <div className="h-[85vh]">
+    <div className="sticky top-24 h-[85vh] md:top-32">
       <motion.article
         style={{
           scale,
-          top: `calc(6rem + ${index * 28}px)`,
+          top: `${index * 28}px`,
         }}
-        className="sticky top-24 mx-auto w-full max-w-6xl origin-top rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:rounded-[50px] sm:p-6 md:top-32 md:rounded-[60px] md:p-8"
+        className="relative mx-auto w-full max-w-6xl origin-top rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:p-8"
       >
         {/* Top Row */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
