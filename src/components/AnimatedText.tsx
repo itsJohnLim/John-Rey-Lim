@@ -25,56 +25,63 @@ function AnimatedChar({ char, progress, range }: AnimatedCharProps) {
   );
 }
 
-interface AnimatedTextProps {
+export interface TextSegment {
   text: string;
+  className?: string;
+}
+
+interface AnimatedTextProps {
+  text?: string;
+  segments?: TextSegment[];
   className?: string;
   style?: CSSProperties;
 }
 
-export function AnimatedText({ text, className = '', style }: AnimatedTextProps) {
+export function AnimatedText({ text, segments, className = '', style }: AnimatedTextProps) {
   const containerRef = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start 0.8', 'end 0.2'],
   });
 
-  const words = text.split(' ');
-  const totalChars = text.length;
+  const resolvedSegments: TextSegment[] = segments ?? (text ? [{ text }] : []);
+  const totalChars = Math.max(
+    1,
+    resolvedSegments.reduce((sum, seg) => sum + Array.from(seg.text).length, 0),
+  );
   let charCursor = 0;
 
   return (
     <p ref={containerRef} className={className} style={style}>
-      {words.map((word, wordIndex) => {
-        const wordChars = word.split('');
-        const wordEl = (
-          <span key={wordIndex} className="inline-block whitespace-nowrap">
-            {wordChars.map((char, charIndex) => {
-              const start = charCursor / totalChars;
-              const end = (charCursor + 1) / totalChars;
-              charCursor += 1;
+      {resolvedSegments.map((segment, segIndex) => {
+        const tokens = segment.text.split(/(\s+)/);
+        return (
+          <span key={`seg-${segIndex}`} className={segment.className}>
+            {tokens.map((token, tokenIndex) => {
+              if (!token) return null;
+              if (/^\s+$/.test(token)) {
+                charCursor += Array.from(token).length;
+                return <span key={`sp-${segIndex}-${tokenIndex}`}>{token}</span>;
+              }
+              const wordChars = Array.from(token);
               return (
-                <AnimatedChar
-                  key={charIndex}
-                  char={char}
-                  progress={scrollYProgress}
-                  range={[start, end]}
-                />
+                <span key={`w-${segIndex}-${tokenIndex}`} className="inline-block whitespace-nowrap">
+                  {wordChars.map((char, charIndex) => {
+                    const start = charCursor / totalChars;
+                    const end = (charCursor + 1) / totalChars;
+                    charCursor += 1;
+                    return (
+                      <AnimatedChar
+                        key={charIndex}
+                        char={char}
+                        progress={scrollYProgress}
+                        range={[start, end]}
+                      />
+                    );
+                  })}
+                </span>
               );
             })}
-          </span>
-        );
-
-        const spaceIndex = charCursor;
-        if (wordIndex < words.length - 1) {
-          charCursor += 1;
-        }
-
-        return (
-          <span key={`w-${wordIndex}`}>
-            {wordEl}
-            {wordIndex < words.length - 1 && (
-              <span key={`sp-${spaceIndex}`}> </span>
-            )}
           </span>
         );
       })}

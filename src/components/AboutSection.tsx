@@ -73,8 +73,8 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
           </FadeIn>
 
           <AnimatedText
-            text="With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!"
-            className="max-w-[560px] text-center font-medium leading-relaxed text-[#D7E2EA]"
+            text="I'm a Multimedia and Graphic Designer, Video Editor, and Data Analyst VA, with over 10 years of combined experience in creative design, digital content production, data analysis, and administrative support. Let's build something incredible together!"
+            className="max-w-[600px] text-center font-medium uppercase leading-relaxed text-[#D7E2EA]"
             style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}
           />
         </div>
