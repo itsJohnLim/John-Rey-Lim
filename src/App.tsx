@@ -6,6 +6,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { ProjectsSection, type ProjectItem } from './components/ProjectsSection';
 import { ContactModal } from './components/ContactModal';
 import { ProjectModal } from './components/ProjectModal';
+import { Preloader } from './components/Preloader';
 import { initLivingPortrait } from './lib/livingPortraitEngine';
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
 
   return (
     <main className="min-h-screen bg-[#0C0C0C]" style={{ overflowX: 'clip' }}>
+      <Preloader />
       <HeroSection onOpenContact={() => setContactOpen(true)} />
       <MarqueeSection />
       <AboutSection onOpenContact={() => setContactOpen(true)} />
