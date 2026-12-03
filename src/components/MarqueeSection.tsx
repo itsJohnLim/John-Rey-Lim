@@ -197,14 +197,14 @@ export function MarqueeSection() {
                 type="button"
                 onClick={() => setActiveCert(cert)}
                 aria-label={`View certificate: ${cert.title}`}
-                className="group h-[210px] w-[290px] shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-white p-1.5 transition-transform duration-200 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:h-[270px] sm:w-[375px]"
+                className="group h-[210px] w-[290px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-[#D7E2EA]/12 bg-[#16181C] p-1.5 transition-transform duration-200 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:h-[270px] sm:w-[375px]"
               >
                 <img
                   src={getCertSrc(cert.file)}
                   alt={`${cert.title} — ${cert.issuer}`}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full rounded-xl object-contain"
+                  className="h-full w-full rounded-xl object-contain brightness-[0.76] contrast-[0.98] transition-[filter] duration-200 group-hover:brightness-[0.92]"
                 />
               </button>
             ))}
@@ -226,14 +226,14 @@ export function MarqueeSection() {
                 type="button"
                 onClick={() => setActiveCert(cert)}
                 aria-label={`View certificate: ${cert.title}`}
-                className="group h-[210px] w-[290px] shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-white p-1.5 transition-transform duration-200 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:h-[270px] sm:w-[375px]"
+                className="group h-[210px] w-[290px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-[#D7E2EA]/12 bg-[#16181C] p-1.5 transition-transform duration-200 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:h-[270px] sm:w-[375px]"
               >
                 <img
                   src={getCertSrc(cert.file)}
                   alt={`${cert.title} — ${cert.issuer}`}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full rounded-xl object-contain"
+                  className="h-full w-full rounded-xl object-contain brightness-[0.76] contrast-[0.98] transition-[filter] duration-200 group-hover:brightness-[0.92]"
                 />
               </button>
             ))}
@@ -309,13 +309,13 @@ export function MarqueeSection() {
                     aria-label={`View certificate: ${cert.title}`}
                     className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#D7E2EA]/15 bg-[#141619] p-3 text-left transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#D7E2EA]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
                   >
-                    <div className="aspect-[1.41/1] w-full overflow-hidden rounded-[10px] bg-white p-1.5">
+                    <div className="aspect-[1.41/1] w-full overflow-hidden rounded-[10px] bg-[#1C1F24] p-1">
                       <img
                         src={getCertSrc(cert.file)}
                         alt={`${cert.title} — ${cert.issuer}`}
                         loading="lazy"
                         referrerPolicy="no-referrer"
-                        className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+                        className="h-full w-full rounded-[6px] object-contain brightness-[0.8] contrast-[0.98] transition-[filter,transform] duration-200 group-hover:scale-[1.02] group-hover:brightness-[0.95]"
                       />
                     </div>
                     <div className="mt-3 flex flex-col gap-1 px-1">
