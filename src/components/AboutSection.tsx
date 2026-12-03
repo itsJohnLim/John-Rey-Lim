@@ -28,6 +28,51 @@ const EXPERIENCES = [
   },
 ];
 
+const SOCIAL_PLATFORMS = [
+  {
+    id: 'facebook',
+    name: 'Facebook',
+    iconPath: `${import.meta.env.BASE_URL}assets/aistudio/Facebook_fc8c2077.png`,
+    wide: false,
+    darkWordmark: false,
+  },
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    iconPath: `${import.meta.env.BASE_URL}assets/aistudio/Instagram__2__bb2b4b24.png`,
+    wide: false,
+    darkWordmark: false,
+  },
+  {
+    id: 'tiktok',
+    name: 'TikTok',
+    iconPath: `${import.meta.env.BASE_URL}assets/aistudio/tiktok__2__62bc1e88.png`,
+    wide: false,
+    darkWordmark: false,
+  },
+  {
+    id: 'upwork',
+    name: 'Upwork',
+    iconPath: `${import.meta.env.BASE_URL}assets/aistudio/Upwork__2__0478f41d.png`,
+    wide: true,
+    darkWordmark: true,
+  },
+  {
+    id: 'onlinejobs',
+    name: 'OnlineJobs.ph',
+    iconPath: `${import.meta.env.BASE_URL}assets/aistudio/OnlineJobs_ab891dbc.png`,
+    wide: true,
+    darkWordmark: false,
+  },
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    iconPath: `${import.meta.env.BASE_URL}assets/aistudio/LinkedIn_dfd83b48.png`,
+    wide: false,
+    darkWordmark: false,
+  },
+];
+
 type ExperienceItem = (typeof EXPERIENCES)[number];
 
 export function AboutSection({ onOpenContact }: AboutSectionProps) {
@@ -162,6 +207,40 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
           </div>
 
           <ContactButton onClick={onOpenContact} />
+
+          <FadeIn delay={0.2} y={20} className="w-full max-w-5xl">
+            <div
+              aria-label="Social and Freelance Platforms"
+              className="grid grid-cols-3 items-center justify-items-center gap-x-5 gap-y-6 pt-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-6 md:flex-nowrap md:gap-8"
+            >
+              {SOCIAL_PLATFORMS.map((platform) => (
+                <button
+                  key={platform.id}
+                  type="button"
+                  onClick={onOpenContact}
+                  title={platform.name}
+                  aria-label={`Connect via ${platform.name}`}
+                  className="group relative flex cursor-pointer items-center justify-center rounded-xl p-1 transition-transform duration-200 hover:-translate-y-1 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D7E2EA]"
+                >
+                  <img
+                    src={platform.iconPath}
+                    alt={platform.name}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className={
+                      platform.wide
+                        ? `h-8 w-auto object-contain sm:h-10 md:h-11 lg:h-12 ${
+                            platform.darkWordmark
+                              ? 'drop-shadow-[0_0_2px_rgba(255,255,255,0.85)] drop-shadow-[0_4px_14px_rgba(215,226,234,0.28)]'
+                              : 'drop-shadow-[0_0_1px_rgba(255,255,255,0.5)] drop-shadow-[0_4px_14px_rgba(215,226,234,0.2)]'
+                          }`
+                        : 'h-11 w-11 object-contain drop-shadow-[0_4px_14px_rgba(215,226,234,0.2)] sm:h-13 sm:w-13 md:h-14 md:w-14'
+                    }
+                  />
+                </button>
+              ))}
+            </div>
+          </FadeIn>
         </div>
       </section>
 
