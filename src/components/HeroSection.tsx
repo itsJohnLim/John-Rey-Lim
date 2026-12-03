@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react';
 import { ContactButton } from './ContactButton';
 import { FadeIn } from './FadeIn';
+import { LanyardIdCard } from './LanyardIdCard';
 import { Magnet } from './Magnet';
 
 interface HeroSectionProps {
@@ -168,6 +169,8 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
           <ContactButton onClick={onOpenContact} />
         </FadeIn>
       </div>
+      {/* Hanging ID Badge with Lanyard Sling */}
+      <LanyardIdCard />
     </section>
   );
 }

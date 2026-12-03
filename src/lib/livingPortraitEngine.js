@@ -383,13 +383,8 @@ export function initLivingPortrait() {
 
       speed *= Math.exp(-dt * 6); shake += ((speed > 1.5 ? 1 : 0) - shake) * f(speed > 1.5 ? 1.2 : .9);
 
-      // acts when the page goes quiet
+      // advance active tap act if one is running; no automatic idle deformation acts
       if (act) { if (now - actT > act[actI][2]) advance(now); }
-      else if (!reduced && !pressed && tStart && now - Math.max(lastInput, tStart) > nextIdle) {
-        if (!rotation.length) rotation = [...ROTATION];
-        startAct(rotation.shift(), now); lastInput = now; nextIdle = 30000 + Math.random() * 15000;
-        if (!awake) wake(now);
-      }
 
       // moving props
       const mk = Math.min(1, (now - moveT) / moveMs), me = mk * mk * (3 - 2 * mk);
@@ -431,9 +426,9 @@ export function initLivingPortrait() {
 
       compose(now);
 
-      // the head leans toward the pull, the cursor, and whatever the act asks
-      const tx = (pressed || handHeld ? (brush ? brush.px * .16 : 0) : awake ? (pu - .5) * .012 : 0) + wantLean[0] + Math.sin(now * .0009) * .0015;
-      const ty = (pressed || handHeld ? (brush ? brush.py * .16 : 0) : awake ? (pv - .56) * .008 : 0) + wantLean[1] + Math.sin(now * .0013) * .0022;
+      // the head leans toward the pull, the cursor, and active tap acts without idle drift
+      const tx = (pressed || handHeld ? (brush ? brush.px * .16 : 0) : awake ? (pu - .5) * .012 : 0) + wantLean[0];
+      const ty = (pressed || handHeld ? (brush ? brush.py * .16 : 0) : awake ? (pv - .56) * .008 : 0) + wantLean[1];
       lvX += ((tx - leanX) * 70 - lvX * 8) * dt; lvY += ((ty - leanY) * 70 - lvY * 8) * dt;
       leanX += lvX * dt; leanY += lvY * dt;
 
