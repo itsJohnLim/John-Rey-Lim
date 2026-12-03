@@ -44,11 +44,11 @@ export function LanyardIdCard() {
     lastTime: 0,
   });
 
-  const restLengthRef = useRef(310);
+  const restLengthRef = useRef(375);
 
   useEffect(() => {
     const updateRestLength = () => {
-      restLengthRef.current = Math.max(210, Math.min(370, window.innerHeight * 0.34));
+      restLengthRef.current = Math.max(245, Math.min(430, window.innerHeight * 0.42));
     };
     updateRestLength();
     window.addEventListener('resize', updateRestLength, { passive: true });
@@ -202,18 +202,18 @@ export function LanyardIdCard() {
     >
       {/* Solid Black Lanyard Sling */}
       <svg
-        viewBox="0 0 240 640"
-        className="pointer-events-none absolute top-0 left-0 h-[640px] w-[240px] overflow-visible"
+        viewBox="0 0 240 680"
+        className="pointer-events-none absolute top-0 left-0 h-[680px] w-[240px] overflow-visible"
         aria-hidden="true"
       >
         <defs>
-          <path id="lanyardTextGuide" ref={strapTextPathRef} d="M 120 -8 Q 120 155 120 310" />
+          <path id="lanyardTextGuide" ref={strapTextPathRef} d="M 120 -8 Q 120 185 120 375" />
         </defs>
 
         {/* Crisp subtle edge definition */}
         <path
           ref={strapBaseRef}
-          d="M 120 -8 Q 120 155 120 310"
+          d="M 120 -8 Q 120 185 120 375"
           fill="none"
           stroke="#1E2126"
           strokeWidth="34"
@@ -223,7 +223,7 @@ export function LanyardIdCard() {
         {/* Pure solid black sling ribbon */}
         <path
           ref={strapPathRef}
-          d="M 120 -8 Q 120 155 120 310"
+          d="M 120 -8 Q 120 185 120 375"
           fill="none"
           stroke="#030303"
           strokeWidth="32"
@@ -238,8 +238,8 @@ export function LanyardIdCard() {
           letterSpacing="1.6"
           dominantBaseline="central"
         >
-          <textPath href="#lanyardTextGuide" startOffset="6%">
-            ● JOHN REY LIM &nbsp;&nbsp;&nbsp; ● JOHN REY LIM &nbsp;&nbsp;&nbsp; ● JOHN REY LIM &nbsp;&nbsp;&nbsp; ● JOHN REY LIM &nbsp;&nbsp;&nbsp; ● JOHN REY LIM
+          <textPath href="#lanyardTextGuide" startOffset="5%">
+            ● JOHN REY LIM &nbsp;&nbsp;&nbsp; ● JOHN REY LIM &nbsp;&nbsp;&nbsp; ● JOHN REY LIM &nbsp;&nbsp;&nbsp; ● JOHN REY LIM &nbsp;&nbsp;&nbsp; ● JOHN REY LIM &nbsp;&nbsp;&nbsp; ● JOHN REY LIM
           </textPath>
         </text>
       </svg>
@@ -248,7 +248,7 @@ export function LanyardIdCard() {
       <div
         ref={claspRef}
         className="pointer-events-none absolute top-0 left-1/2 z-20 -ml-5 flex w-10 origin-top flex-col items-center"
-        style={{ transform: 'translate3d(0px, 304px, 0)' }}
+        style={{ transform: 'translate3d(0px, 369px, 0)' }}
         aria-hidden="true"
       >
         <div className="h-2.5 w-8 rounded-sm border border-white/25 bg-gradient-to-b from-[#3A404B] to-[#1A1D23] shadow-md" />
@@ -278,7 +278,7 @@ export function LanyardIdCard() {
         style={{
           width: 'clamp(158px, 21.5vh, 212px)',
           marginLeft: 'calc(clamp(158px, 21.5vh, 212px) / -2)',
-          transform: 'translate3d(0px, 330px, 0)',
+          transform: 'translate3d(0px, 395px, 0)',
           perspective: '1000px',
         }}
       >
