@@ -6,12 +6,13 @@ import { Magnet } from './Magnet';
 
 interface HeroSectionProps {
   onOpenContact: () => void;
+  introDone?: boolean;
 }
 
 const CV_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/Updated_CV__2027__f2160f7f.pdf`;
 const CV_DOWNLOAD_NAME = 'John_Rey_Lim_CV_2027.pdf';
 
-export function HeroSection({ onOpenContact }: HeroSectionProps) {
+export function HeroSection({ onOpenContact, introDone = true }: HeroSectionProps) {
   const [downloadingCv, setDownloadingCv] = useState(false);
 
   const handleDownloadCv = async (e: MouseEvent<HTMLAnchorElement>) => {
@@ -170,7 +171,7 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
         </FadeIn>
       </div>
       {/* Hanging ID Badge with Lanyard Sling */}
-      <LanyardIdCard />
+      <LanyardIdCard ready={introDone} />
     </section>
   );
 }

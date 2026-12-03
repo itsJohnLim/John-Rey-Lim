@@ -12,7 +12,11 @@ interface PhysicsState {
   va: number;
 }
 
-export function LanyardIdCard() {
+interface LanyardIdCardProps {
+  ready?: boolean;
+}
+
+export function LanyardIdCard({ ready = true }: LanyardIdCardProps) {
   const [flipped, setFlipped] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 35 });
@@ -23,6 +27,8 @@ export function LanyardIdCard() {
   const strapPathRef = useRef<SVGPathElement>(null);
   const strapTextPathRef = useRef<SVGPathElement>(null);
   const claspRef = useRef<HTMLDivElement>(null);
+  const droppingRef = useRef(false);
+  const hasDroppedRef = useRef(false);
 
   const physicsRef = useRef<PhysicsState>({
     x: 0,
@@ -57,9 +63,37 @@ export function LanyardIdCard() {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reducedMotion) {
-      physicsRef.current.x = 16;
-      physicsRef.current.angle = -4;
+    const restLen = restLengthRef.current;
+
+    if (!ready) {
+      droppingRef.current = false;
+      physicsRef.current = {
+        x: 0,
+        y: -(restLen + 420),
+        vx: 0,
+        vy: 0,
+        angle: 0,
+        va: 0,
+      };
+      return;
+    }
+
+    if (!hasDroppedRef.current) {
+      hasDroppedRef.current = true;
+      if (reducedMotion) {
+        droppingRef.current = false;
+        physicsRef.current = { x: 0, y: 0, vx: 0, vy: 0, angle: 0, va: 0 };
+      } else {
+        droppingRef.current = true;
+        physicsRef.current = {
+          x: 16,
+          y: -(restLen + 360),
+          vx: -22,
+          vy: 260,
+          angle: -5,
+          va: 8,
+        };
+      }
     }
 
     let rafId = 0;
@@ -70,29 +104,48 @@ export function LanyardIdCard() {
       lastTime = now;
 
       const p = physicsRef.current;
-      const restLen = restLengthRef.current;
+      const currentRestLen = restLengthRef.current;
 
       if (!dragRef.current.active) {
-        const stiffness = 62;
-        const damping = 5.4;
-        const ax = -stiffness * p.x - damping * p.vx;
-        const ay = -stiffness * 1.4 * p.y - damping * 1.3 * p.vy;
+        if (droppingRef.current) {
+          // Free-fall drop from top of viewport until lanyard catches
+          const gravity = 2500;
+          p.vy += gravity * dt;
+          p.y += p.vy * dt;
+          p.x += p.vx * dt;
 
-        p.vx += ax * dt;
-        p.vy += ay * dt;
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
+          const fallAngle = Math.max(-18, Math.min(18, -p.x * 0.14));
+          p.angle += (fallAngle - p.angle) * Math.min(1, dt * 8);
 
-        const targetAngle = Math.max(-24, Math.min(24, -p.x * 0.16 - p.vx * 0.012));
-        const aa = 95 * (targetAngle - p.angle) - 8 * p.va;
-        p.va += aa * dt;
-        p.angle += p.va * dt;
+          if (p.y >= 0) {
+            droppingRef.current = false;
+            p.y = 0;
+            p.vy *= 0.42;
+            p.vx += -38;
+            p.va += 36;
+          }
+        } else {
+          const stiffness = 54;
+          const damping = 5.6;
+          const ax = -stiffness * p.x - damping * p.vx;
+          const ay = -stiffness * 1.2 * p.y - damping * 1.15 * p.vy;
+
+          p.vx += ax * dt;
+          p.vy += ay * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          const targetAngle = Math.max(-24, Math.min(24, -p.x * 0.16 - p.vx * 0.012));
+          const aa = 95 * (targetAngle - p.angle) - 8 * p.va;
+          p.va += aa * dt;
+          p.angle += p.va * dt;
+        }
       }
 
       const anchorX = 120;
       const anchorY = -8;
       const attachX = anchorX + p.x;
-      const attachY = restLen + p.y;
+      const attachY = Math.max(-8, currentRestLen + p.y);
 
       const ctrlX = anchorX + p.x * 0.35;
       const ctrlY = (anchorY + attachY) * 0.52;
@@ -103,11 +156,11 @@ export function LanyardIdCard() {
       if (strapTextPathRef.current) strapTextPathRef.current.setAttribute('d', d);
 
       if (claspRef.current) {
-        claspRef.current.style.transform = `translate3d(${p.x}px, ${restLen - 6 + p.y}px, 0) rotate(${p.angle * 0.55}deg)`;
+        claspRef.current.style.transform = `translate3d(${p.x}px, ${currentRestLen - 6 + p.y}px, 0) rotate(${p.angle * 0.55}deg)`;
       }
 
       if (cardWrapRef.current) {
-        cardWrapRef.current.style.transform = `translate3d(${p.x}px, ${restLen + 20 + p.y}px, 0) rotate(${p.angle}deg)`;
+        cardWrapRef.current.style.transform = `translate3d(${p.x}px, ${currentRestLen + 20 + p.y}px, 0) rotate(${p.angle}deg)`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -115,7 +168,7 @@ export function LanyardIdCard() {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [ready]);
 
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -197,7 +250,9 @@ export function LanyardIdCard() {
   return (
     <div
       ref={containerRef}
-      className="pointer-events-none absolute top-0 right-[1%] z-30 hidden h-full w-[240px] select-none lg:block xl:right-[4.5%] 2xl:right-[6%]"
+      className={`pointer-events-none absolute top-0 right-[1%] z-30 hidden h-full w-[240px] select-none lg:block xl:right-[4.5%] 2xl:right-[6%] ${
+        ready ? 'opacity-100' : 'opacity-0'
+      }`}
       aria-label="Interactive ID badge on lanyard"
     >
       {/* Solid Black Lanyard Sling */}

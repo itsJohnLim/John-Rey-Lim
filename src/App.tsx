@@ -12,6 +12,7 @@ import { initLivingPortrait } from './lib/livingPortraitEngine';
 export default function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [introDone, setIntroDone] = useState(false);
 
   useEffect(() => {
     initLivingPortrait();
@@ -19,8 +20,8 @@ export default function App() {
 
   return (
     <main className="min-h-screen bg-[#0C0C0C]" style={{ overflowX: 'clip' }}>
-      <Preloader />
-      <HeroSection onOpenContact={() => setContactOpen(true)} />
+      <Preloader onComplete={() => setIntroDone(true)} />
+      <HeroSection onOpenContact={() => setContactOpen(true)} introDone={introDone} />
       <AboutSection onOpenContact={() => setContactOpen(true)} />
       <MarqueeSection />
       <ServicesSection />

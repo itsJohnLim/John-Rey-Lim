@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { FadeIn } from './FadeIn';
+import { Magnet } from './Magnet';
 
 interface CertificateItem {
   id: string;
@@ -125,6 +126,7 @@ export function MarqueeSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [offset, setOffset] = useState(0);
   const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
+  const [showAllCerts, setShowAllCerts] = useState(false);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -152,13 +154,16 @@ export function MarqueeSection() {
   }, []);
 
   useEffect(() => {
-    if (!activeCert) return;
+    if (!activeCert && !showAllCerts) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveCert(null);
+      if (e.key === 'Escape') {
+        if (activeCert) setActiveCert(null);
+        else setShowAllCerts(false);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeCert]);
+  }, [activeCert, showAllCerts]);
 
   return (
     <>
@@ -234,7 +239,101 @@ export function MarqueeSection() {
             ))}
           </div>
         </div>
+        {/* Show All Certificates CTA */}
+        <div className="mt-8 flex justify-center px-5 sm:mt-10">
+          <Magnet padding={50} strength={3.5}>
+            <button
+              type="button"
+              onClick={() => setShowAllCerts(true)}
+              className="download-cv-btn cursor-pointer rounded-full px-8 py-3 text-xs font-medium uppercase tracking-widest text-white whitespace-nowrap shrink-0 active:scale-95 focus-visible:ring-2 focus-visible:ring-[#D7E2EA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C0C0C] sm:px-10 sm:py-3.5 sm:text-sm"
+            >
+              SHOW ALL CERT&apos;S
+            </button>
+          </Magnet>
+        </div>
       </section>
+
+      <AnimatePresence>
+        {showAllCerts && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+            onClick={() => setShowAllCerts(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="all-certificates-modal-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[90vh] w-full max-w-6xl overflow-y-auto rounded-[28px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-5 text-[#D7E2EA] sm:rounded-[36px] sm:p-8"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-[#D7E2EA]/15 pb-5">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#D7E2EA]/65">
+                    <span>Verified Credentials</span>
+                    <span aria-hidden="true">/</span>
+                    <span className="tabular-nums">{CERTIFICATES.length} Certificates</span>
+                  </div>
+                  <h2
+                    id="all-certificates-modal-title"
+                    className="hero-heading mt-1 text-2xl font-black uppercase leading-none tracking-tight sm:text-4xl"
+                  >
+                    All Certificates
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowAllCerts(false)}
+                  aria-label="Close all certificates gallery"
+                  className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#D7E2EA]/30 text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {CERTIFICATES.map((cert) => (
+                  <button
+                    key={cert.id}
+                    type="button"
+                    onClick={() => setActiveCert(cert)}
+                    aria-label={`View certificate: ${cert.title}`}
+                    className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#D7E2EA]/15 bg-[#141619] p-3 text-left transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#D7E2EA]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
+                  >
+                    <div className="aspect-[1.41/1] w-full overflow-hidden rounded-[10px] bg-white p-1.5">
+                      <img
+                        src={getCertSrc(cert.file)}
+                        alt={`${cert.title} — ${cert.issuer}`}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                    <div className="mt-3 flex flex-col gap-1 px-1">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#D7E2EA]/60">
+                        <span>{cert.issuer}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{cert.date}</span>
+                      </div>
+                      <h3 className="text-sm font-medium leading-snug text-[#D7E2EA]">
+                        {cert.title}
+                      </h3>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {activeCert && (
@@ -243,7 +342,7 @@ export function MarqueeSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
             onClick={() => setActiveCert(null)}
             role="dialog"
             aria-modal="true"
