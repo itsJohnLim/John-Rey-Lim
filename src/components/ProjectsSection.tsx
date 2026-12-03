@@ -165,7 +165,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       <FadeIn delay={0} y={40}>
         <h2
           className="hero-heading mb-16 text-center font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28"
-          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+          style={{ fontSize: 'clamp(1.85rem, 6.5vw, 88px)' }}
         >
           Project
         </h2>

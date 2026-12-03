@@ -66,7 +66,7 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
           <FadeIn delay={0} y={40}>
             <h2
               className="hero-heading text-center font-black uppercase leading-none tracking-tight"
-              style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+              style={{ fontSize: 'clamp(1.85rem, 6.5vw, 88px)' }}
             >
               About me
             </h2>

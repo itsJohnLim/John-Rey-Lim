@@ -171,7 +171,7 @@ export function MarqueeSection() {
         <FadeIn delay={0} y={40}>
           <h2
             className="hero-heading mb-10 px-5 text-center font-black uppercase leading-none tracking-tight sm:mb-14 md:mb-16"
-            style={{ fontSize: 'clamp(2.5rem, 11vw, 160px)' }}
+            style={{ fontSize: 'clamp(1.85rem, 6.5vw, 88px)' }}
           >
             Certificates
           </h2>
