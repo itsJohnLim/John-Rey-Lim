@@ -1,42 +1,141 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { X } from 'lucide-react';
+import { FadeIn } from './FadeIn';
 
-const MARQUEE_IMAGES = [
-  'https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif',
-  'https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif',
-  'https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif',
-  'https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif',
-  'https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif',
-  'https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif',
-  'https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif',
-  'https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif',
-  'https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif',
-  'https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif',
-  'https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif',
-  'https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif',
-  'https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif',
-  'https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif',
-  'https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif',
-  'https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif',
-  'https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif',
-  'https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif',
-  'https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif',
-  'https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif',
-  'https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif',
+interface CertificateItem {
+  id: string;
+  file: string;
+  title: string;
+  issuer: string;
+  date: string;
+}
+
+const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'access-awareness',
+    file: 'cert-01-access-awareness.webp',
+    title: 'Access, Awareness, Innovation, and Security',
+    issuer: 'DICT–CAR',
+    date: 'January 21, 2026',
+  },
+  {
+    id: 'dict-work-smarter-ai',
+    file: 'cert-02-dict-work-smarter-ai.webp',
+    title: 'Work Smarter, Not Harder: Optimize Work with AI',
+    issuer: 'DICT CAR · ILCDB',
+    date: 'January 28, 2026',
+  },
+  {
+    id: 'dict-blockchain',
+    file: 'cert-03-dict-blockchain.webp',
+    title: 'Blockchain Fundamentals - How it Works',
+    issuer: 'DICT Region IX & BASULTA',
+    date: 'February 14, 2026',
+  },
+  {
+    id: 'dict-notebooklm',
+    file: 'cert-04-dict-notebooklm.webp',
+    title: 'Artificial Intelligence for Education: Unlocking NotebookLM',
+    issuer: 'DICT Region IX & BASULTA',
+    date: 'January 30, 2026',
+  },
+  {
+    id: 'dict-ai-storybooks',
+    file: 'cert-05-dict-ai-storybooks.webp',
+    title: 'Utilizing AI to Develop Interactive and Personalized Storybooks',
+    issuer: 'DICT Region IX & BASULTA',
+    date: 'January 30, 2026',
+  },
+  {
+    id: 'dict-creative-digitalization',
+    file: 'cert-06-dict-creative-digitalization.webp',
+    title: 'Creative Digitalization in Advertising / Marketing',
+    issuer: 'DICT Region IX & BASULTA',
+    date: 'February 14, 2026',
+  },
+  {
+    id: 'asean-ai-learning',
+    file: 'cert-07-asean-ai-learning.webp',
+    title: 'AI Learning Modules (12 Hours)',
+    issuer: 'ASEAN Foundation · Google.org',
+    date: 'December 25, 2025',
+  },
+  {
+    id: 'teded-idea-workshop',
+    file: 'cert-08-teded-idea-workshop.webp',
+    title: 'TED-Ed Educator Talks: Idea Workshop',
+    issuer: 'TED-Ed',
+    date: 'Certificate of Completion',
+  },
+  {
+    id: 'cisco-create-digital-content',
+    file: 'cert-09-cisco-create-digital-content.webp',
+    title: 'Create Digital Content, Communicate, and Collaborate Online',
+    issuer: 'Cisco Networking Academy · OpenEDG',
+    date: 'January 13, 2026',
+  },
+  {
+    id: 'cisco-data-analytics',
+    file: 'cert-10-cisco-data-analytics.webp',
+    title: 'Data Analytics Essentials',
+    issuer: 'Cisco Networking Academy',
+    date: 'January 18, 2026',
+  },
+  {
+    id: 'cisco-data-science-python',
+    file: 'cert-11-cisco-data-science-python.webp',
+    title: 'Data Science Essentials with Python',
+    issuer: 'Cisco Networking Academy',
+    date: 'January 20, 2026',
+  },
+  {
+    id: 'pco-foi-writeshop',
+    file: 'cert-12-pco-foi-writeshop.webp',
+    title: 'Freedom of Information (FOI) Ordinance Writeshop for LGUs',
+    issuer: 'Presidential Communications Office',
+    date: 'February 19, 2026',
+  },
+  {
+    id: 'dict-mobile-technology',
+    file: 'cert-13-dict-mobile-technology.webp',
+    title: 'Fundamentals of Mobile Technology',
+    issuer: 'DICT Region 2 · ILCDB',
+    date: 'January 29, 2026',
+  },
+  {
+    id: 'tesda-visual-graphic-design',
+    file: 'cert-14-tesda-visual-graphic-design.webp',
+    title: 'Introduction to Visual Graphic Design',
+    issuer: 'TESDA Online Program',
+    date: 'February 13, 2026',
+  },
 ];
 
-const ROW_1 = MARQUEE_IMAGES.slice(0, 11);
-const ROW_2 = MARQUEE_IMAGES.slice(11);
+const ROW_1 = CERTIFICATES.slice(0, 7);
+const ROW_2 = CERTIFICATES.slice(7);
 
 const ROW_1_TRIPLED = [...ROW_1, ...ROW_1, ...ROW_1];
 const ROW_2_TRIPLED = [...ROW_2, ...ROW_2, ...ROW_2];
 
+const getCertSrc = (file: string) =>
+  `${import.meta.env.BASE_URL}assets/certificates/${file}`;
+
 export function MarqueeSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [offset, setOffset] = useState(0);
+  const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
     const updateOffset = () => {
-      if (!sectionRef.current) return;
+      if (!sectionRef.current || prefersReducedMotion) {
+        setOffset(0);
+        return;
+      }
       const sectionTop = sectionRef.current.offsetTop;
       const calculated = (window.scrollY - sectionTop + window.innerHeight) * 0.3;
       setOffset(calculated);
@@ -52,55 +151,149 @@ export function MarqueeSection() {
     };
   }, []);
 
-  return (
-    <section
-      ref={sectionRef}
-      className="flex flex-col gap-3 overflow-hidden bg-[#0C0C0C] pt-24 pb-10 sm:pt-32 md:pt-40"
-      aria-label="3D and Motion Showcase"
-    >
-      {/* Row 1: moves RIGHT on scroll */}
-      <div className="flex justify-center overflow-hidden">
-        <div
-          className="flex w-max gap-3"
-          style={{
-            transform: `translateX(${offset - 200}px)`,
-            willChange: 'transform',
-          }}
-        >
-          {ROW_1_TRIPLED.map((src, index) => (
-            <img
-              key={`r1-${index}`}
-              src={src}
-              alt={`Motion showcase work ${(index % ROW_1.length) + 1}`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="h-[270px] w-[420px] shrink-0 rounded-2xl bg-[#161616] object-cover"
-            />
-          ))}
-        </div>
-      </div>
+  useEffect(() => {
+    if (!activeCert) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveCert(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeCert]);
 
-      {/* Row 2: moves LEFT on scroll */}
-      <div className="flex justify-center overflow-hidden">
-        <div
-          className="flex w-max gap-3"
-          style={{
-            transform: `translateX(${-(offset - 200)}px)`,
-            willChange: 'transform',
-          }}
-        >
-          {ROW_2_TRIPLED.map((src, index) => (
-            <img
-              key={`r2-${index}`}
-              src={src}
-              alt={`Motion showcase work ${ROW_1.length + (index % ROW_2.length) + 1}`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="h-[270px] w-[420px] shrink-0 rounded-2xl bg-[#161616] object-cover"
-            />
-          ))}
+  return (
+    <>
+      <section
+        id="certificates"
+        ref={sectionRef}
+        className="flex flex-col gap-3 overflow-hidden bg-[#0C0C0C] pt-24 pb-10 sm:pt-32 md:pt-40"
+        aria-label="Certificates Showcase"
+      >
+        <FadeIn delay={0} y={40}>
+          <h2
+            className="hero-heading mb-10 px-5 text-center font-black uppercase leading-none tracking-tight sm:mb-14 md:mb-16"
+            style={{ fontSize: 'clamp(2.5rem, 11vw, 160px)' }}
+          >
+            Certificates
+          </h2>
+        </FadeIn>
+
+        {/* Row 1: moves RIGHT on scroll */}
+        <div className="flex justify-center overflow-hidden">
+          <div
+            className="flex w-max gap-3"
+            style={{
+              transform: `translateX(${offset - 200}px)`,
+              willChange: 'transform',
+            }}
+          >
+            {ROW_1_TRIPLED.map((cert, index) => (
+              <button
+                key={`r1-${cert.id}-${index}`}
+                type="button"
+                onClick={() => setActiveCert(cert)}
+                aria-label={`View certificate: ${cert.title}`}
+                className="group h-[210px] w-[290px] shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-white p-1.5 transition-transform duration-200 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:h-[270px] sm:w-[375px]"
+              >
+                <img
+                  src={getCertSrc(cert.file)}
+                  alt={`${cert.title} — ${cert.issuer}`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full rounded-xl object-contain"
+                />
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+
+        {/* Row 2: moves LEFT on scroll */}
+        <div className="flex justify-center overflow-hidden">
+          <div
+            className="flex w-max gap-3"
+            style={{
+              transform: `translateX(${-(offset - 200)}px)`,
+              willChange: 'transform',
+            }}
+          >
+            {ROW_2_TRIPLED.map((cert, index) => (
+              <button
+                key={`r2-${cert.id}-${index}`}
+                type="button"
+                onClick={() => setActiveCert(cert)}
+                aria-label={`View certificate: ${cert.title}`}
+                className="group h-[210px] w-[290px] shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-white p-1.5 transition-transform duration-200 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:h-[270px] sm:w-[375px]"
+              >
+                <img
+                  src={getCertSrc(cert.file)}
+                  alt={`${cert.title} — ${cert.issuer}`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full rounded-xl object-contain"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <AnimatePresence>
+        {activeCert && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+            onClick={() => setActiveCert(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="certificate-modal-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[28px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-5 text-[#D7E2EA] sm:rounded-[36px] sm:p-7"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#D7E2EA]/65">
+                    <span>{activeCert.issuer}</span>
+                    <span aria-hidden="true">/</span>
+                    <span>{activeCert.date}</span>
+                  </div>
+                  <h2
+                    id="certificate-modal-title"
+                    className="hero-heading mt-1 text-xl font-bold leading-snug tracking-tight sm:text-2xl"
+                  >
+                    {activeCert.title}
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveCert(null)}
+                  aria-label="Close certificate preview"
+                  className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#D7E2EA]/30 text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="mt-5 overflow-hidden rounded-2xl bg-white p-2">
+                <img
+                  src={getCertSrc(activeCert.file)}
+                  alt={`${activeCert.title} — ${activeCert.issuer}`}
+                  referrerPolicy="no-referrer"
+                  className="mx-auto max-h-[70vh] w-full object-contain"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
