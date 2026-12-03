@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 
-const PORTRAIT_SRC = `${import.meta.env.BASE_URL}assets/aistudio/image_af6c49ca.png`;
-const JRL_SEAL_SRC = `${import.meta.env.BASE_URL}assets/aistudio/63C7AF86-82E6-4C65-90A4-7ECA52F2379D_aa0f906d.png`;
+const ID_FRONT_SRC = `${import.meta.env.BASE_URL}assets/aistudio/1_a0ed1b47.png`;
+const ID_BACK_SRC = `${import.meta.env.BASE_URL}assets/aistudio/2_257120f0.png`;
 
 interface PhysicsState {
   x: number;
@@ -44,11 +44,11 @@ export function LanyardIdCard() {
     lastTime: 0,
   });
 
-  const restLengthRef = useRef(330);
+  const restLengthRef = useRef(310);
 
   useEffect(() => {
     const updateRestLength = () => {
-      restLengthRef.current = Math.max(240, Math.min(395, window.innerHeight * 0.37));
+      restLengthRef.current = Math.max(210, Math.min(370, window.innerHeight * 0.34));
     };
     updateRestLength();
     window.addEventListener('resize', updateRestLength, { passive: true });
@@ -58,9 +58,8 @@ export function LanyardIdCard() {
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reducedMotion) {
-      // Gentle initial pendulum swing when entering the page
-      physicsRef.current.x = 18;
-      physicsRef.current.angle = -4.5;
+      physicsRef.current.x = 16;
+      physicsRef.current.angle = -4;
     }
 
     let rafId = 0;
@@ -74,7 +73,6 @@ export function LanyardIdCard() {
       const restLen = restLengthRef.current;
 
       if (!dragRef.current.active) {
-        // Damped spring-pendulum physics back to natural hanging rest
         const stiffness = 62;
         const damping = 5.4;
         const ax = -stiffness * p.x - damping * p.vx;
@@ -85,20 +83,17 @@ export function LanyardIdCard() {
         p.x += p.vx * dt;
         p.y += p.vy * dt;
 
-        // Target rotation driven by horizontal displacement and velocity
         const targetAngle = Math.max(-24, Math.min(24, -p.x * 0.16 - p.vx * 0.012));
         const aa = 95 * (targetAngle - p.angle) - 8 * p.va;
         p.va += aa * dt;
         p.angle += p.va * dt;
       }
 
-      // Compute anchor (top center of widget) -> clasp position
       const anchorX = 120;
       const anchorY = -8;
       const attachX = anchorX + p.x;
       const attachY = restLen + p.y;
 
-      // Quadratic bezier control point lags slightly for realistic fabric bend
       const ctrlX = anchorX + p.x * 0.35;
       const ctrlY = (anchorY + attachY) * 0.52;
 
@@ -112,7 +107,7 @@ export function LanyardIdCard() {
       }
 
       if (cardWrapRef.current) {
-        cardWrapRef.current.style.transform = `translate3d(${p.x}px, ${restLen + 22 + p.y}px, 0) rotate(${p.angle}deg)`;
+        cardWrapRef.current.style.transform = `translate3d(${p.x}px, ${restLen + 20 + p.y}px, 0) rotate(${p.angle}deg)`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -167,11 +162,10 @@ export function LanyardIdCard() {
     const dt = Math.max(0.008, (now - dragRef.current.lastTime) / 1000);
     const stepX = e.clientX - dragRef.current.lastX;
 
-    // Soft stretch cap so lanyard stays anchored cleanly inside hero
     const rawX = dragRef.current.baseX + dx;
     const rawY = dragRef.current.baseY + dy;
     p.x = Math.max(-180, Math.min(130, rawX));
-    p.y = Math.max(-90, Math.min(130, rawY));
+    p.y = Math.max(-90, Math.min(120, rawY));
     p.vx = Math.max(-900, Math.min(900, stepX / dt));
     p.vy = 0;
     p.angle = Math.max(-24, Math.min(24, -p.x * 0.14 - stepX * 0.35));
@@ -185,7 +179,7 @@ export function LanyardIdCard() {
     const wasClick = !dragRef.current.moved;
     dragRef.current.active = false;
     setDragging(false);
-    if (cardWrapRef.current && e.currentTarget.hasPointerCapture(e.pointerId)) {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
     if (wasClick) {
@@ -213,13 +207,13 @@ export function LanyardIdCard() {
         aria-hidden="true"
       >
         <defs>
-          <path id="lanyardTextGuide" ref={strapTextPathRef} d="M 120 -8 Q 120 165 120 330" />
+          <path id="lanyardTextGuide" ref={strapTextPathRef} d="M 120 -8 Q 120 155 120 310" />
         </defs>
 
         {/* Crisp subtle edge definition */}
         <path
           ref={strapBaseRef}
-          d="M 120 -8 Q 120 165 120 330"
+          d="M 120 -8 Q 120 155 120 310"
           fill="none"
           stroke="#1E2126"
           strokeWidth="34"
@@ -229,7 +223,7 @@ export function LanyardIdCard() {
         {/* Pure solid black sling ribbon */}
         <path
           ref={strapPathRef}
-          d="M 120 -8 Q 120 165 120 330"
+          d="M 120 -8 Q 120 155 120 310"
           fill="none"
           stroke="#030303"
           strokeWidth="32"
@@ -254,7 +248,7 @@ export function LanyardIdCard() {
       <div
         ref={claspRef}
         className="pointer-events-none absolute top-0 left-1/2 z-20 -ml-5 flex w-10 origin-top flex-col items-center"
-        style={{ transform: 'translate3d(0px, 324px, 0)' }}
+        style={{ transform: 'translate3d(0px, 304px, 0)' }}
         aria-hidden="true"
       >
         <div className="h-2.5 w-8 rounded-sm border border-white/25 bg-gradient-to-b from-[#3A404B] to-[#1A1D23] shadow-md" />
@@ -277,19 +271,21 @@ export function LanyardIdCard() {
         </svg>
       </div>
 
-      {/* Hanging Collectible ID Badge */}
+      {/* Hanging ID Badge (matched to 591x1004 aspect ratio) */}
       <div
         ref={cardWrapRef}
-        className="pointer-events-auto absolute top-0 left-1/2 z-10 -ml-[88px] w-[176px] origin-top xl:-ml-[108px] xl:w-[216px]"
+        className="pointer-events-auto absolute top-0 left-1/2 z-10 origin-top"
         style={{
-          transform: 'translate3d(0px, 352px, 0)',
+          width: 'clamp(158px, 21.5vh, 212px)',
+          marginLeft: 'calc(clamp(158px, 21.5vh, 212px) / -2)',
+          transform: 'translate3d(0px, 330px, 0)',
           perspective: '1000px',
         }}
       >
         <div
           role="button"
           tabIndex={0}
-          aria-label="John Rey Lim ID badge. Drag to swing or click to flip."
+          aria-label="John Rey L. Lim ID card. Drag to swing or click to flip between front and back."
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -301,7 +297,7 @@ export function LanyardIdCard() {
               setFlipped((prev) => !prev);
             }
           }}
-          className={`relative aspect-[63/92] w-full rounded-[14px] transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D7E2EA] ${
+          className={`relative aspect-[591/1004] w-full rounded-[14px] transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D7E2EA] ${
             dragging ? 'cursor-grabbing duration-75' : 'cursor-grab duration-300 ease-out'
           }`}
           style={{
@@ -309,126 +305,63 @@ export function LanyardIdCard() {
             transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry + (flipped ? 180 : 0)}deg)`,
           }}
         >
-          {/* FRONT FACE */}
+          {/* FRONT FACE (1.png) */}
           <div
-            className="absolute inset-0 overflow-hidden rounded-[14px] border border-white/30 p-[6px] shadow-[0_22px_50px_rgba(0,0,0,0.8)]"
-            style={{
-              backfaceVisibility: 'hidden',
-              background:
-                'linear-gradient(145deg, #9EA7B3 0%, #E7ECF2 22%, #7D8591 48%, #CFD7E0 72%, #636A75 100%)',
-            }}
+            className="absolute inset-0 overflow-hidden rounded-[14px] border border-white/25 bg-[#032D54] shadow-[0_22px_50px_rgba(0,0,0,0.8)]"
+            style={{ backfaceVisibility: 'hidden' }}
           >
-            {/* Die-cut lanyard punch slot */}
-            <div className="mx-auto mb-1 h-[6px] w-9 rounded-full border border-black/30 bg-[#0C0C0C] shadow-inner" />
-
-            {/* Card Interior */}
+            <img
+              src={ID_FRONT_SRC}
+              alt="John Rey L. Lim Virtual Assistant ID Card Front"
+              draggable={false}
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover"
+            />
+            {/* Top die-cut lanyard slot */}
             <div
-              className="relative flex h-[calc(100%-10px)] flex-col justify-between overflow-hidden rounded-[9px] border border-[#5B636E]/60 p-[7px]"
+              className="pointer-events-none absolute top-[6px] left-1/2 h-[6px] w-8 -translate-x-1/2 rounded-full border border-white/25 bg-[#0C0C0C] shadow-inner"
+              aria-hidden="true"
+            />
+            {/* Specular sheen on pointer hover */}
+            <div
+              className="pointer-events-none absolute inset-0 transition-opacity duration-200"
               style={{
-                background:
-                  'linear-gradient(160deg, #ECEFF3 0%, #D4DBE3 45%, #E3E8EE 75%, #C5CED8 100%)',
+                opacity: dragging || tilt.rx !== 0 || tilt.ry !== 0 ? 0.35 : 0.08,
+                background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.55) 0%, rgba(215,226,234,0.12) 38%, transparent 70%)`,
               }}
-            >
-              {/* Specular foil sheen on pointer hover */}
-              <div
-                className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-200"
-                style={{
-                  opacity: dragging || tilt.rx !== 0 || tilt.ry !== 0 ? 0.55 : 0.18,
-                  background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.65) 0%, rgba(215,226,234,0.18) 38%, transparent 70%)`,
-                }}
-              />
-
-              {/* Header Bar */}
-              <div className="relative z-10 flex items-center justify-between rounded-[4px] border border-[#8A939E] bg-gradient-to-b from-[#F8FAFC] to-[#CBD2DC] px-2 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
-                <span className="truncate font-bold uppercase tracking-tight text-[#12161B] text-[10px] xl:text-[11px]">
-                  John Rey Lim
-                </span>
-                <img
-                  src={JRL_SEAL_SRC}
-                  alt=""
-                  className="h-4 w-4 shrink-0 rounded-full object-cover"
-                />
-              </div>
-
-              {/* 10-Year Experience Star Rank */}
-              <div className="relative z-10 my-[3px] flex items-center justify-end gap-[2px] px-0.5">
-                {Array.from({ length: 10 }).map((_, idx) => (
-                  <span
-                    key={idx}
-                    className="flex h-[9px] w-[9px] items-center justify-center rounded-full bg-gradient-to-br from-[#F59E0B] to-[#B45309] text-[6px] leading-none text-white shadow-xs xl:h-[10px] xl:w-[10px]"
-                    aria-hidden="true"
-                  >
-                    ★
-                  </span>
-                ))}
-              </div>
-
-              {/* Portrait Frame */}
-              <div className="relative z-10 mx-auto aspect-square w-full overflow-hidden rounded-[4px] border-2 border-[#6B737E] bg-gradient-to-b from-[#1B1F26] to-[#0E1014] p-[3px] shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)]">
-                <div className="h-full w-full overflow-hidden rounded-[2px] bg-[#F3F5F7]">
-                  <img
-                    src={PORTRAIT_SRC}
-                    alt="John Rey Lim"
-                    draggable={false}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-              </div>
-
-              {/* Role & Bio Box */}
-              <div className="relative z-10 mt-1.5 flex flex-1 flex-col justify-between rounded-[4px] border border-[#7D8691] bg-[#F4F6F8]/95 p-1.5 text-[#171A1F] shadow-inner">
-                <div>
-                  <p className="font-bold uppercase tracking-wide text-[#111418] text-[7.5px] xl:text-[8.5px]">
-                    [ Designer · Data Analyst VA ]
-                  </p>
-                  <p className="mt-0.5 line-clamp-4 text-[7px] leading-[1.28] text-[#2F353F] xl:text-[7.5px]">
-                    Multimedia &amp; Graphic Designer, Video Editor, and Data Analyst VA with over 10
-                    years of experience in creative visuals, digital content, and data workflows.
-                  </p>
-                </div>
-
-                <div className="mt-1 flex items-center justify-between border-t border-[#9DA6B1] pt-0.5 font-bold uppercase tracking-wider text-[#1C2026] text-[7px] tabular-nums xl:text-[7.5px]">
-                  <span>EXP / 10+ YRS</span>
-                  <span>PH · REMOTE</span>
-                </div>
-              </div>
-            </div>
+              aria-hidden="true"
+            />
           </div>
 
-          {/* BACK FACE */}
+          {/* BACK FACE (2.png) */}
           <div
-            className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#D7E2EA]/40 bg-[#111317] p-3 text-[#D7E2EA] shadow-[0_22px_50px_rgba(0,0,0,0.85)]"
+            className="absolute inset-0 overflow-hidden rounded-[14px] border border-white/25 bg-[#032D54] shadow-[0_22px_50px_rgba(0,0,0,0.8)]"
             style={{
               backfaceVisibility: 'hidden',
               transform: 'rotateY(180deg)',
             }}
           >
-            <div className="mx-auto h-[6px] w-9 rounded-full border border-white/20 bg-[#07080A]" />
-
-            <div className="flex flex-1 flex-col items-center justify-center gap-2.5 text-center">
-              <img
-                src={JRL_SEAL_SRC}
-                alt="JRL Crest"
-                className="h-14 w-14 rounded-full border border-[#D7E2EA]/30 object-cover"
-              />
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-white">
-                  John Rey Lim
-                </p>
-                <p className="mt-0.5 text-[9px] uppercase tracking-wider text-[#D7E2EA]/65">
-                  Verified Portfolio Pass
-                </p>
-              </div>
-              <div className="w-full space-y-1 border-t border-[#D7E2EA]/15 pt-2 text-[9px] uppercase tracking-wider text-[#D7E2EA]/80">
-                <p>Graphic &amp; Book Layout</p>
-                <p>Video &amp; Thumbnail Design</p>
-                <p>Data Analytics &amp; VA</p>
-              </div>
-            </div>
-
-            <p className="text-center text-[8px] uppercase tracking-widest text-[#D7E2EA]/45">
-              Drag to swing · Click to flip
-            </p>
+            <img
+              src={ID_BACK_SRC}
+              alt="John Rey L. Lim National Government ID QR Verification Back"
+              draggable={false}
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover"
+            />
+            {/* Top die-cut lanyard slot */}
+            <div
+              className="pointer-events-none absolute top-[6px] left-1/2 h-[6px] w-8 -translate-x-1/2 rounded-full border border-white/25 bg-[#0C0C0C] shadow-inner"
+              aria-hidden="true"
+            />
+            {/* Specular sheen on pointer hover */}
+            <div
+              className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+              style={{
+                opacity: dragging || tilt.rx !== 0 || tilt.ry !== 0 ? 0.35 : 0.08,
+                background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.55) 0%, rgba(215,226,234,0.12) 38%, transparent 70%)`,
+              }}
+              aria-hidden="true"
+            />
           </div>
         </div>
       </div>
