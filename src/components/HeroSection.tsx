@@ -140,7 +140,7 @@ export function HeroSection({ onOpenContact, introDone = true }: HeroSectionProp
 
       {/* Bottom Bar */}
       <div className="pointer-events-none relative z-20 flex w-full items-end justify-between px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
-        <div className="flex flex-col items-start gap-8 sm:gap-12 md:gap-16 lg:gap-[14vh]">
+        <div className="flex flex-col items-start gap-8 sm:gap-12 md:gap-16 lg:gap-[8vh]">
           <FadeIn delay={0.45} y={20} className="pointer-events-auto">
             <Magnet padding={60} strength={3}>
               <a
@@ -157,10 +157,7 @@ export function HeroSection({ onOpenContact, introDone = true }: HeroSectionProp
           </FadeIn>
 
           <FadeIn delay={0.35} y={20} className="pointer-events-auto">
-            <p
-              className="max-w-[180px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] sm:max-w-[260px] md:max-w-[340px]"
-              style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
-            >
+            <p className="max-w-[180px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] text-[clamp(0.75rem,1.4vw,1.15rem)] sm:max-w-[260px] md:max-w-[340px] lg:max-w-[460px] lg:text-[1.75rem] lg:leading-[1.2] xl:max-w-[540px] xl:text-[2.1rem]">
               I am a Data Analyst VA, Multimedia Graphic Specialist, and Book Layout Design
             </p>
           </FadeIn>
