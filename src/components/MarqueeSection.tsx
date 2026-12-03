@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { X } from 'lucide-react';
+import { ArrowLeft, X } from 'lucide-react';
 import { FadeIn } from './FadeIn';
 import { Magnet } from './Magnet';
 
@@ -292,10 +292,11 @@ export function MarqueeSection() {
                 <button
                   type="button"
                   onClick={() => setShowAllCerts(false)}
-                  aria-label="Close all certificates gallery"
-                  className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#D7E2EA]/30 text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
+                  aria-label="Go back and close all certificates gallery"
+                  className="flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#D7E2EA]/35 px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] whitespace-nowrap transition-colors duration-200 hover:bg-[#D7E2EA]/10 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:px-6 sm:text-sm"
                 >
-                  <X className="h-5 w-5" />
+                  <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>GO BACK</span>
                 </button>
               </div>
 
