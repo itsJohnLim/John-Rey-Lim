@@ -29,11 +29,31 @@
   background-clip: text;
 }
 
-.contact-btn {
-  background: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
-  box-shadow: 0px 4px 4px rgba(181, 1, 167, 0.25), 4px 4px 12px #7721B1 inset;
-  outline: 2px solid #FFFFFF;
+.contact-btn,
+.download-cv-btn {
+  background:
+    radial-gradient(ellipse at 22% 18%, rgba(229, 234, 240, 0.34) 0%, rgba(187, 196, 206, 0.12) 38%, transparent 65%),
+    radial-gradient(ellipse at 82% 85%, rgba(163, 172, 184, 0.24) 0%, transparent 55%),
+    linear-gradient(125deg, #16181C 0%, #2C3036 22%, #4B525C 46%, #666E79 62%, #393E46 82%, #1C1F24 100%);
+  box-shadow:
+    0px 6px 20px rgba(180, 190, 204, 0.2),
+    inset 0px 1px 1px rgba(255, 255, 255, 0.42),
+    inset 0px -3px 10px rgba(10, 12, 15, 0.65);
+  outline: 2px solid rgba(242, 246, 250, 0.92);
   outline-offset: -3px;
+  transition:
+    filter 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-btn:hover,
+.download-cv-btn:hover {
+  filter: brightness(1.1);
+  box-shadow:
+    0px 8px 26px rgba(215, 226, 234, 0.3),
+    inset 0px 1px 1px rgba(255, 255, 255, 0.52),
+    inset 0px -3px 10px rgba(10, 12, 15, 0.55);
 }
 
 /* Hero portrait */

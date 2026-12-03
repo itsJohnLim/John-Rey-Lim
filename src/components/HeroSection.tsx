@@ -147,14 +147,9 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
                 onClick={handleDownloadCv}
                 aria-label="Download CV"
                 aria-busy={downloadingCv}
-                className="inline-block cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+                className="download-cv-btn inline-flex items-center justify-center cursor-pointer rounded-full px-7 py-3 sm:px-9 sm:py-3.5 md:px-11 md:py-4 text-white font-medium uppercase tracking-widest text-xs sm:text-sm md:text-base whitespace-nowrap shrink-0 select-none active:scale-95 focus-visible:ring-2 focus-visible:ring-[#D7E2EA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C0C0C]"
               >
-                <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/button-download-cv_517bbf5a.png`}
-                  alt="Download CV"
-                  draggable={false}
-                  className="block h-auto w-[125px] select-none sm:w-[150px] md:w-[175px]"
-                />
+                {downloadingCv ? 'Downloading...' : 'Download CV'}
               </a>
             </Magnet>
           </FadeIn>
