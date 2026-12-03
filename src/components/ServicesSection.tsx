@@ -37,11 +37,11 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="rounded-t-[40px] bg-white px-5 pt-20 pb-28 sm:rounded-t-[50px] sm:px-8 sm:pt-24 sm:pb-36 md:rounded-t-[60px] md:px-10 md:pt-32 md:pb-44"
+      className="bg-[#0C0C0C] px-5 pt-20 pb-28 sm:px-8 sm:pt-24 sm:pb-36 md:px-10 md:pt-32 md:pb-44"
     >
       <FadeIn delay={0} y={40}>
         <h2
-          className="mb-16 text-center font-black uppercase leading-none tracking-tight text-[#0C0C0C] sm:mb-20 md:mb-28"
+          className="hero-heading mb-16 text-center font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28"
           style={{ fontSize: 'clamp(1.85rem, 6.5vw, 88px)' }}
         >
           Services
@@ -55,11 +55,11 @@ export function ServicesSection() {
               className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:gap-10 sm:py-10 md:gap-16 md:py-12"
               style={{
                 borderBottom:
-                  i < SERVICES.length - 1 ? '1px solid rgba(12, 12, 12, 0.15)' : 'none',
+                  i < SERVICES.length - 1 ? '1px solid rgba(215, 226, 234, 0.15)' : 'none',
               }}
             >
               <span
-                className="shrink-0 font-black leading-none text-[#0C0C0C] tabular-nums"
+                className="shrink-0 font-black leading-none text-[#D7E2EA] tabular-nums"
                 style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
               >
                 {service.number}
@@ -67,13 +67,13 @@ export function ServicesSection() {
 
               <div className="flex flex-1 flex-col gap-2 sm:gap-3">
                 <h3
-                  className="font-medium uppercase leading-tight text-[#0C0C0C]"
+                  className="font-medium uppercase leading-tight text-[#D7E2EA]"
                   style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}
                 >
                   {service.name}
                 </h3>
                 <p
-                  className="max-w-2xl font-light leading-relaxed text-[#0C0C0C] opacity-60"
+                  className="max-w-2xl font-light leading-relaxed text-[#D7E2EA]/70"
                   style={{ fontSize: 'clamp(0.85rem, 1.6vw, 1.25rem)' }}
                 >
                   {service.description}
