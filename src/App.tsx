@@ -21,8 +21,8 @@ export default function App() {
     <main className="min-h-screen bg-[#0C0C0C]" style={{ overflowX: 'clip' }}>
       <Preloader />
       <HeroSection onOpenContact={() => setContactOpen(true)} />
-      <MarqueeSection />
       <AboutSection onOpenContact={() => setContactOpen(true)} />
+      <MarqueeSection />
       <ServicesSection />
       <ProjectsSection onSelectProject={setSelectedProject} />
 

@@ -165,7 +165,7 @@ export function MarqueeSection() {
       <section
         id="certificates"
         ref={sectionRef}
-        className="flex flex-col gap-3 overflow-hidden bg-[#0C0C0C] pt-24 pb-10 sm:pt-32 md:pt-40"
+        className="flex flex-col gap-3 overflow-hidden bg-[#0C0C0C] pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-28 md:pb-36"
         aria-label="Certificates Showcase"
       >
         <FadeIn delay={0} y={40}>
