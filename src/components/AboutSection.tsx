@@ -32,6 +32,7 @@ const SOCIAL_PLATFORMS = [
   {
     id: 'facebook',
     name: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61585391031567',
     iconPath: `${import.meta.env.BASE_URL}assets/aistudio/Facebook_fc8c2077.png`,
     wide: false,
     darkWordmark: false,
@@ -39,6 +40,7 @@ const SOCIAL_PLATFORMS = [
   {
     id: 'instagram',
     name: 'Instagram',
+    href: 'https://www.instagram.com/itsjohnreylim?jplx=N255Z3N2YTY4bHQ3&utm_source=qr',
     iconPath: `${import.meta.env.BASE_URL}assets/aistudio/Instagram__2__bb2b4b24.png`,
     wide: false,
     darkWordmark: false,
@@ -46,6 +48,7 @@ const SOCIAL_PLATFORMS = [
   {
     id: 'tiktok',
     name: 'TikTok',
+    href: 'https://www.tiktok.com/@itsjohnreylim?_r=1&_t=ZS-9BwJ5KIxV4A',
     iconPath: `${import.meta.env.BASE_URL}assets/aistudio/tiktok__2__62bc1e88.png`,
     wide: false,
     darkWordmark: false,
@@ -53,6 +56,7 @@ const SOCIAL_PLATFORMS = [
   {
     id: 'upwork',
     name: 'Upwork',
+    href: 'https://www.upwork.com/freelancers/~012d7d6ec8ce8f374b?mp_source=share',
     iconPath: `${import.meta.env.BASE_URL}assets/aistudio/Upwork__2__0478f41d.png`,
     wide: true,
     darkWordmark: true,
@@ -60,6 +64,7 @@ const SOCIAL_PLATFORMS = [
   {
     id: 'onlinejobs',
     name: 'OnlineJobs.ph',
+    href: 'https://www.onlinejobs.ph/jobseekers/info/5536338',
     iconPath: `${import.meta.env.BASE_URL}assets/aistudio/OnlineJobs_ab891dbc.png`,
     wide: true,
     darkWordmark: false,
@@ -67,6 +72,7 @@ const SOCIAL_PLATFORMS = [
   {
     id: 'linkedin',
     name: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/johnreylim',
     iconPath: `${import.meta.env.BASE_URL}assets/aistudio/LinkedIn_dfd83b48.png`,
     wide: false,
     darkWordmark: false,
@@ -214,12 +220,13 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
               className="grid grid-cols-3 items-center justify-items-center gap-x-5 gap-y-6 pt-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-6 md:flex-nowrap md:gap-8"
             >
               {SOCIAL_PLATFORMS.map((platform) => (
-                <button
+                <a
                   key={platform.id}
-                  type="button"
-                  onClick={onOpenContact}
+                  href={platform.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   title={platform.name}
-                  aria-label={`Connect via ${platform.name}`}
+                  aria-label={`Visit ${platform.name} profile (opens in a new tab)`}
                   className="group relative flex cursor-pointer items-center justify-center rounded-xl p-1 transition-transform duration-200 hover:-translate-y-1 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D7E2EA]"
                 >
                   <img
@@ -237,7 +244,7 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
                         : 'h-11 w-11 object-contain drop-shadow-[0_4px_14px_rgba(215,226,234,0.2)] sm:h-13 sm:w-13 md:h-14 md:w-14'
                     }
                   />
-                </button>
+                </a>
               ))}
             </div>
           </FadeIn>
