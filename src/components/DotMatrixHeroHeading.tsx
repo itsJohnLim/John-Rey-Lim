@@ -16,7 +16,7 @@ interface DotMatrixHeroHeadingProps {
   ready?: boolean;
 }
 
-const FONT_FAMILY = '"Big Shoulders Display", "Kanit", Impact, sans-serif';
+const FONT_FAMILY = '"Kanit", sans-serif';
 const BONE_COLOR = '#ECEAE4';
 const ACID_COLOR = '#D4FF3F';
 
@@ -52,6 +52,17 @@ export function DotMatrixHeroHeading({
     let isVisible = true;
     let assemblyStartTime = readyRef.current ? performance.now() : 0;
 
+    const applyFont = (
+      targetCtx: CanvasRenderingContext2D,
+      fontSize: number,
+    ) => {
+      targetCtx.font = `900 ${fontSize}px ${FONT_FAMILY}`;
+      if ('letterSpacing' in targetCtx) {
+        (targetCtx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
+          `${(-fontSize * 0.02).toFixed(2)}px`;
+      }
+    };
+
     const buildDots = (settled: boolean) => {
       const containerW = wrap.clientWidth;
       if (containerW <= 0) return;
@@ -59,24 +70,24 @@ export function DotMatrixHeroHeading({
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       const isMobile = containerW < 640;
 
-      // Measure Big Shoulders Display width and fit across container width
+      // Measure Kanit 900 width and fit cleanly across container width
       const offscreen = document.createElement('canvas');
       const octx = offscreen.getContext('2d');
       if (!octx) return;
 
       const baseFs = 200;
-      octx.font = `900 ${baseFs}px ${FONT_FAMILY}`;
+      applyFont(octx, baseFs);
       const measuredW = Math.max(1, octx.measureText(text).width);
 
-      const targetW = containerW * (isMobile ? 0.96 : 0.94);
-      const maxDesktopFs = Math.max(110, window.innerHeight * 0.28);
+      const targetW = containerW * (isMobile ? 0.96 : 0.95);
+      const maxDesktopFs = Math.max(100, window.innerHeight * 0.25);
       const fs = isMobile
-        ? Math.max(58, (baseFs * targetW) / measuredW)
+        ? Math.max(46, (baseFs * targetW) / measuredW)
         : Math.min((baseFs * targetW) / measuredW, maxDesktopFs);
 
-      const padX = isMobile ? 8 : 24;
-      const padY = Math.round(fs * 0.16);
-      const glyphH = Math.round(fs * 0.78);
+      const padX = isMobile ? 6 : 20;
+      const padY = Math.round(fs * 0.18);
+      const glyphH = Math.round(fs * 0.86);
 
       width = containerW;
       height = glyphH + padY * 2;
@@ -92,12 +103,12 @@ export function DotMatrixHeroHeading({
       offscreen.height = height;
       octx.clearRect(0, 0, width, height);
       octx.fillStyle = '#FFFFFF';
-      octx.font = `900 ${fs}px ${FONT_FAMILY}`;
+      applyFont(octx, fs);
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
-      octx.fillText(text, width / 2, height / 2 + fs * 0.03, Math.max(1, width - padX * 2));
+      octx.fillText(text, width / 2, height / 2 + fs * 0.02, Math.max(1, width - padX * 2));
 
-      const gap = Math.max(3, Math.round(fs / 32));
+      const gap = Math.max(3, Math.round(fs / 28));
       const dotR = +(gap * 0.28).toFixed(2);
       const imgData = octx.getImageData(0, 0, width, height).data;
 
@@ -213,7 +224,7 @@ export function DotMatrixHeroHeading({
     let fontCancelled = false;
     if (document.fonts?.load) {
       document.fonts
-        .load(`900 120px "Big Shoulders Display"`)
+        .load(`900 120px "Kanit"`)
         .then(() => {
           if (!fontCancelled) start();
         })
