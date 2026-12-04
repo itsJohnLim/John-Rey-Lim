@@ -1,5 +1,6 @@
 import { useState, type MouseEvent } from 'react';
 import { ContactButton } from './ContactButton';
+import { DotMatrixHeroHeading } from './DotMatrixHeroHeading';
 import { FadeIn } from './FadeIn';
 import { LanyardIdCard } from './LanyardIdCard';
 import { Magnet } from './Magnet';
@@ -91,12 +92,8 @@ export function HeroSection({ onOpenContact, introDone = true }: HeroSectionProp
           </nav>
         </FadeIn>
 
-        <div className="relative z-20 overflow-hidden px-4 sm:px-6 md:px-10">
-          <FadeIn delay={0.15} y={40}>
-            <h1 className="hero-heading mt-6 w-full whitespace-nowrap text-center text-[14vw] font-black uppercase leading-none tracking-tight sm:mt-4 sm:text-[15vw] md:-mt-5 md:text-[16vw] lg:text-[17.5vw]">
-              Hi, i&apos;m john
-            </h1>
-          </FadeIn>
+        <div className="relative z-20 px-4 sm:px-6 md:px-10">
+          <DotMatrixHeroHeading text="HI, I'M JOHN" ready={introDone} />
         </div>
       </div>
 
