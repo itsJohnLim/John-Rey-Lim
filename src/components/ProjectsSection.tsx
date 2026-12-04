@@ -75,13 +75,13 @@ function StickyProjectCard({
   const scale = useTransform(progress, [start, 1], [1, targetScale]);
 
   return (
-    <div className="sticky top-24 h-[85vh] md:top-32">
+    <div className="sticky top-14 min-h-[76vh] pb-8 md:top-20 md:h-[76vh] md:pb-0">
       <motion.article
         style={{
           scale,
-          top: `${index * 28}px`,
+          top: `${index * 20}px`,
         }}
-        className="relative mx-auto w-full max-w-6xl origin-top rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:p-8"
+        className="relative mx-auto w-full max-w-6xl origin-top rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:p-7"
       >
         {/* Top Row */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -119,7 +119,7 @@ function StickyProjectCard({
               loading="lazy"
               referrerPolicy="no-referrer"
               className="w-full rounded-[40px] bg-[#161616] object-cover sm:rounded-[50px] md:rounded-[60px]"
-              style={{ height: 'clamp(130px, 16vw, 230px)' }}
+              style={{ height: 'clamp(120px, 14vw, 200px)' }}
             />
             <img
               src={project.col1Bottom}
@@ -127,7 +127,7 @@ function StickyProjectCard({
               loading="lazy"
               referrerPolicy="no-referrer"
               className="w-full rounded-[40px] bg-[#161616] object-cover sm:rounded-[50px] md:rounded-[60px]"
-              style={{ height: 'clamp(160px, 22vw, 340px)' }}
+              style={{ height: 'clamp(145px, 19vw, 285px)' }}
             />
           </div>
 
@@ -137,12 +137,87 @@ function StickyProjectCard({
               alt={`${project.name} main showcase`}
               loading="lazy"
               referrerPolicy="no-referrer"
-              className="h-[240px] w-full rounded-[40px] bg-[#161616] object-cover sm:rounded-[50px] md:h-full md:rounded-[60px]"
+              className="h-[190px] w-full rounded-[40px] bg-[#161616] object-cover sm:h-[220px] sm:rounded-[50px] md:h-full md:rounded-[60px]"
             />
           </div>
         </div>
       </motion.article>
     </div>
+  );
+}
+
+interface DesktopProjectCardProps {
+  project: ProjectItem;
+  index: number;
+  onSelectProject: (project: ProjectItem) => void;
+}
+
+function DesktopProjectCard({
+  project,
+  index,
+  onSelectProject,
+}: DesktopProjectCardProps) {
+  return (
+    <FadeIn delay={(index % 2) * 0.08} y={28}>
+      <article className="flex h-full flex-col justify-between rounded-[36px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-5 xl:rounded-[44px] xl:p-6">
+        {/* Top Row */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <span
+              className="shrink-0 font-black leading-none text-[#D7E2EA] tabular-nums"
+              style={{ fontSize: 'clamp(2.1rem, 3.2vw, 3.2rem)' }}
+            >
+              {project.number}
+            </span>
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <span className="text-[11px] font-medium uppercase tracking-widest text-[#D7E2EA]/60">
+                {project.category}
+              </span>
+              <h3 className="truncate text-lg font-medium uppercase leading-tight tracking-tight text-[#D7E2EA] xl:text-xl">
+                {project.name}
+              </h3>
+            </div>
+          </div>
+
+          <div className="shrink-0">
+            <LiveProjectButton
+              onClick={() => onSelectProject(project)}
+              className="!px-5 !py-2 !text-xs"
+            />
+          </div>
+        </div>
+
+        {/* Bottom Row: 40% / 60% Image Grid */}
+        <div className="mt-4 grid grid-cols-[2fr_3fr] items-stretch gap-3">
+          <div className="flex flex-col gap-3">
+            <img
+              src={project.col1Top}
+              alt={`${project.name} preview 1`}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="h-[108px] w-full rounded-[24px] bg-[#161616] object-cover xl:h-[126px] xl:rounded-[28px]"
+            />
+            <img
+              src={project.col1Bottom}
+              alt={`${project.name} preview 2`}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="h-[148px] w-full rounded-[24px] bg-[#161616] object-cover xl:h-[172px] xl:rounded-[28px]"
+            />
+          </div>
+
+          <div className="h-[268px] xl:h-[310px]">
+            <img
+              src={project.col2Tall}
+              alt={`${project.name} main showcase`}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="h-full w-full rounded-[24px] bg-[#161616] object-cover xl:rounded-[28px]"
+            />
+          </div>
+        </div>
+      </article>
+    </FadeIn>
   );
 }
 
@@ -160,18 +235,19 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="relative z-10 -mt-10 rounded-t-[40px] bg-[#0C0C0C] px-5 pt-20 pb-24 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:pt-24 sm:pb-32 md:-mt-14 md:rounded-t-[60px] md:px-10 md:pt-32"
+      className="relative z-10 bg-[#0C0C0C] px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-16 md:px-10 md:pt-12 md:pb-20"
     >
       <FadeIn delay={0} y={40}>
         <h2
-          className="hero-heading mb-16 text-center font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28"
+          className="hero-heading mb-10 text-center font-black uppercase leading-none tracking-tight sm:mb-12 md:mb-14"
           style={{ fontSize: 'clamp(1.85rem, 6.5vw, 88px)' }}
         >
           Project
         </h2>
       </FadeIn>
 
-      <div ref={containerRef} className="relative mx-auto max-w-6xl">
+      {/* Mobile & Tablet (< lg): sticky single-column stack */}
+      <div ref={containerRef} className="relative mx-auto max-w-6xl lg:hidden">
         {PROJECTS.map((project, index) => (
           <StickyProjectCard
             key={project.number}
@@ -179,6 +255,18 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             index={index}
             totalCards={PROJECTS.length}
             progress={scrollYProgress}
+            onSelectProject={onSelectProject}
+          />
+        ))}
+      </div>
+
+      {/* Desktop (>= lg): 2 columns */}
+      <div className="mx-auto hidden max-w-6xl grid-cols-2 gap-6 lg:grid xl:gap-8">
+        {PROJECTS.map((project, index) => (
+          <DesktopProjectCard
+            key={project.number}
+            project={project}
+            index={index}
             onSelectProject={onSelectProject}
           />
         ))}

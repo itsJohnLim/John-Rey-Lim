@@ -54,7 +54,11 @@ export function LanyardIdCard({ ready = true }: LanyardIdCardProps) {
 
   useEffect(() => {
     const updateRestLength = () => {
-      restLengthRef.current = Math.max(245, Math.min(430, window.innerHeight * 0.42));
+      const cardW = Math.max(152, Math.min(208, window.innerHeight * 0.21));
+      const cardH = cardW * (1004 / 591);
+      const maxSafeRestLen = Math.max(180, window.innerHeight - cardH - 155);
+      const desiredLen = Math.max(220, Math.min(410, window.innerHeight * 0.4));
+      restLengthRef.current = Math.min(desiredLen, maxSafeRestLen);
     };
     updateRestLength();
     window.addEventListener('resize', updateRestLength, { passive: true });
@@ -250,7 +254,7 @@ export function LanyardIdCard({ ready = true }: LanyardIdCardProps) {
   return (
     <div
       ref={containerRef}
-      className={`pointer-events-none absolute top-0 right-[1%] z-30 hidden h-full w-[240px] select-none lg:block xl:right-[4.5%] 2xl:right-[6%] ${
+      className={`pointer-events-none absolute top-0 right-[85px] z-30 hidden h-full w-[240px] select-none lg:block xl:right-[115px] 2xl:right-[150px] ${
         ready ? 'opacity-100' : 'opacity-0'
       }`}
       aria-label="Interactive ID badge on lanyard"

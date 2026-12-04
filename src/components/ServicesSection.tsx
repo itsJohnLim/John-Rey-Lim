@@ -37,11 +37,11 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="bg-[#0C0C0C] px-5 pt-20 pb-28 sm:px-8 sm:pt-24 sm:pb-36 md:px-10 md:pt-32 md:pb-44"
+      className="bg-[#0C0C0C] px-5 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-12 md:px-10 md:pt-12 md:pb-14"
     >
       <FadeIn delay={0} y={40}>
         <h2
-          className="hero-heading mb-16 text-center font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28"
+          className="hero-heading mb-10 text-center font-black uppercase leading-none tracking-tight sm:mb-12 md:mb-16"
           style={{ fontSize: 'clamp(1.85rem, 6.5vw, 88px)' }}
         >
           Services

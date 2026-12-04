@@ -57,8 +57,8 @@ export function HeroSection({ onOpenContact, introDone = true }: HeroSectionProp
       style={{ overflowX: 'clip' }}
     >
       {/* Top Navbar + Massive Heading */}
-      <div className="relative z-20">
-        <FadeIn delay={0} y={-20} as="header">
+      <div>
+        <FadeIn delay={0} y={-20} as="header" className="relative z-40">
           <nav
             aria-label="Primary Navigation"
             className="flex w-full items-center justify-between px-6 pt-6 md:px-10 md:pt-8"
@@ -91,7 +91,7 @@ export function HeroSection({ onOpenContact, introDone = true }: HeroSectionProp
           </nav>
         </FadeIn>
 
-        <div className="overflow-hidden px-4 sm:px-6 md:px-10">
+        <div className="relative z-20 overflow-hidden px-4 sm:px-6 md:px-10">
           <FadeIn delay={0.15} y={40}>
             <h1 className="hero-heading mt-6 w-full whitespace-nowrap text-center text-[14vw] font-black uppercase leading-none tracking-tight sm:mt-4 sm:text-[15vw] md:-mt-5 md:text-[16vw] lg:text-[17.5vw]">
               Hi, i&apos;m john
