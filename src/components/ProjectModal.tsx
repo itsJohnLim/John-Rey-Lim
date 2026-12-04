@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, BookOpen, FileCheck2, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BookOpen, FileCheck2, X } from 'lucide-react';
 import type { ProjectItem } from './ProjectsSection';
 
 interface ProjectModalProps {
@@ -19,21 +19,30 @@ export function ProjectModal({
   disableEscape = false,
 }: ProjectModalProps) {
   const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [proofOpen, setProofOpen] = useState(false);
 
   useEffect(() => {
     setActionNotice(null);
+    setProofOpen(false);
   }, [project]);
 
   useEffect(() => {
     if (!project || disableEscape) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (proofOpen) {
+          setProofOpen(false);
+        } else {
+          onClose();
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [project, onClose, disableEscape]);
+  }, [project, onClose, disableEscape, proofOpen]);
 
   return (
+    <>
     <AnimatePresence>
       {project && (
         <motion.div
@@ -186,15 +195,14 @@ export function ProjectModal({
                     )}
 
                     {project.proofUrl ? (
-                      <a
-                        href={project.proofUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <button
+                        type="button"
+                        onClick={() => setProofOpen(true)}
                         className="download-cv-btn inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-widest text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
                       >
                         <FileCheck2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>Proof</span>
-                      </a>
+                      </button>
                     ) : (
                       <button
                         type="button"
@@ -227,5 +235,66 @@ export function ProjectModal({
         </motion.div>
       )}
     </AnimatePresence>
+
+    <AnimatePresence>
+      {project && proofOpen && project.proofUrl && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          onClick={() => setProofOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="proof-modal-title"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 text-[#D7E2EA] sm:rounded-[36px] sm:p-7"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#D7E2EA]/15 pb-4">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#D7E2EA]/65">
+                  <span>Published Formatting Credit</span>
+                  <span aria-hidden="true">/</span>
+                  <span>{project.name}</span>
+                </div>
+                <h2
+                  id="proof-modal-title"
+                  className="hero-heading mt-1 text-xl font-black uppercase leading-snug tracking-tight sm:text-3xl"
+                >
+                  Proof of Publication
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setProofOpen(false)}
+                aria-label="Go back and close proof preview"
+                className="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-[#D7E2EA]/35 px-4 py-2.5 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors duration-200 hover:bg-[#D7E2EA]/10 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:px-5"
+              >
+                <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>GO BACK</span>
+              </button>
+            </div>
+
+            <div className="mt-4 flex flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#141619] p-2 sm:p-3">
+              <img
+                src={project.proofUrl}
+                alt={`Proof of publication for ${project.name}`}
+                referrerPolicy="no-referrer"
+                className="mx-auto max-h-[72vh] w-full rounded-xl object-contain"
+              />
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </>
   );
 }

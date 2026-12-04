@@ -27,8 +27,11 @@ export const PROJECTS: ProjectItem[] = [
     col1Bottom: `${import.meta.env.BASE_URL}assets/aistudio/Mockup_of_open_book_da5c2ed5_2K_49cf08c0.jpg`,
     col2Tall: `${import.meta.env.BASE_URL}assets/aistudio/Book_pages_flipping_ad33fb08_1080p_85655180.mp4`,
     col2IsVideo: true,
-    tags: 'Book Interior · Layout Design · Print Mockup',
+    tags: 'Book Interior · Layout Design',
     hasBookActions: true,
+    publishedBookUrl:
+      'https://www.amazon.com/Embracing-Me-April-Hernandez-Castillo/dp/1732550751',
+    proofUrl: `${import.meta.env.BASE_URL}assets/aistudio/image.png_8dbd776c_2K_d99fdb1f.jpg`,
     summary:
       'Complete interior layout, typography hierarchy, chapter formatting, and print-ready book design for a Memoir (Autobiography) book.',
   },
