@@ -13,7 +13,7 @@ const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${STUDIO_EMAIL}`;
 export function ContactModal({ open, onClose }: ContactModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [service, setService] = useState('Book Interior Design');
+  const [service, setService] = useState('Book Interior and Layout Design');
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -226,7 +226,9 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                     onChange={(e) => setService(e.target.value)}
                     className="rounded-xl border border-[#D7E2EA]/20 bg-[#141414] px-3.5 py-2.5 text-sm font-normal text-white outline-none transition-colors focus:border-[#D7E2EA] disabled:opacity-60"
                   >
-                    <option value="Book Interior Design">Book Interior Design</option>
+                    <option value="Book Interior and Layout Design">
+                      Book Interior and Layout Design
+                    </option>
                     <option value="Video Editing">Video Editing</option>
                     <option value="Thumbnail">Thumbnail</option>
                     <option value="YouTube SEO">YouTube SEO</option>

@@ -10,22 +10,27 @@ export interface ProjectItem {
   col1Top: string;
   col1Bottom: string;
   col2Tall: string;
+  col2IsVideo?: boolean;
+  tags?: string;
+  hasBookActions?: boolean;
+  publishedBookUrl?: string;
+  proofUrl?: string;
   summary: string;
 }
 
 export const PROJECTS: ProjectItem[] = [
   {
     number: '01',
-    name: 'Nextlevel Studio',
+    name: 'Memoir (Autobiography) book',
     category: 'Client',
-    col1Top:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85',
-    col1Bottom:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85',
-    col2Tall:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85',
+    col1Top: `${import.meta.env.BASE_URL}assets/aistudio/Hardcover_book_mockup_displaying__4e28dc9b_2K_03876194.jpg`,
+    col1Bottom: `${import.meta.env.BASE_URL}assets/aistudio/Mockup_of_open_book_da5c2ed5_2K_49cf08c0.jpg`,
+    col2Tall: `${import.meta.env.BASE_URL}assets/aistudio/Book_pages_flipping_ad33fb08_1080p_85655180.mp4`,
+    col2IsVideo: true,
+    tags: 'Book Interior · Layout Design · Print Mockup',
+    hasBookActions: true,
     summary:
-      'Complete 3D spatial art direction, interactive motion language, and digital brand launch for Nextlevel Studio.',
+      'Complete interior layout, typography hierarchy, chapter formatting, and print-ready book design for a Memoir (Autobiography) book.',
   },
   {
     number: '02',
@@ -61,6 +66,7 @@ interface StickyProjectCardProps {
   totalCards: number;
   progress: MotionValue<number>;
   onSelectProject: (project: ProjectItem) => void;
+  onSelectMedia: (project: ProjectItem, mediaIndex: number) => void;
 }
 
 function StickyProjectCard({
@@ -69,6 +75,7 @@ function StickyProjectCard({
   totalCards,
   progress,
   onSelectProject,
+  onSelectMedia,
 }: StickyProjectCardProps) {
   const targetScale = 1 - (totalCards - 1 - index) * 0.03;
   const start = index / totalCards;
@@ -113,33 +120,65 @@ function StickyProjectCard({
         {/* Bottom Row: 40% / 60% Image Grid */}
         <div className="mt-4 grid grid-cols-1 gap-3 sm:mt-6 sm:gap-4 md:grid-cols-[2fr_3fr] md:items-stretch">
           <div className="flex flex-col gap-3 sm:gap-4">
-            <img
-              src={project.col1Top}
-              alt={`${project.name} preview 1`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="w-full rounded-[40px] bg-[#161616] object-cover sm:rounded-[50px] md:rounded-[60px]"
+            <button
+              type="button"
+              onClick={() => onSelectMedia(project, 0)}
+              aria-label={`Enlarge ${project.name} preview 1`}
+              className="group w-full cursor-pointer overflow-hidden rounded-[40px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:rounded-[50px] md:rounded-[60px]"
               style={{ height: 'clamp(120px, 14vw, 200px)' }}
-            />
-            <img
-              src={project.col1Bottom}
-              alt={`${project.name} preview 2`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="w-full rounded-[40px] bg-[#161616] object-cover sm:rounded-[50px] md:rounded-[60px]"
+            >
+              <img
+                src={project.col1Top}
+                alt={`${project.name} preview 1`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectMedia(project, 1)}
+              aria-label={`Enlarge ${project.name} preview 2`}
+              className="group w-full cursor-pointer overflow-hidden rounded-[40px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:rounded-[50px] md:rounded-[60px]"
               style={{ height: 'clamp(145px, 19vw, 285px)' }}
-            />
+            >
+              <img
+                src={project.col1Bottom}
+                alt={`${project.name} preview 2`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
           </div>
 
-          <div className="h-full">
-            <img
-              src={project.col2Tall}
-              alt={`${project.name} main showcase`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="h-[190px] w-full rounded-[40px] bg-[#161616] object-cover sm:h-[220px] sm:rounded-[50px] md:h-full md:rounded-[60px]"
-            />
-          </div>
+          <button
+            type="button"
+            onClick={() => onSelectMedia(project, 2)}
+            aria-label={`Enlarge ${project.name} main showcase`}
+            className="group h-[190px] w-full cursor-pointer overflow-hidden rounded-[40px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:h-[220px] sm:rounded-[50px] md:h-full md:rounded-[60px]"
+          >
+            {project.col2IsVideo ? (
+              <video
+                src={project.col2Tall}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label={`${project.name} video showcase`}
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            ) : (
+              <img
+                src={project.col2Tall}
+                alt={`${project.name} main showcase`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            )}
+          </button>
         </div>
       </motion.article>
     </div>
@@ -150,12 +189,14 @@ interface DesktopProjectCardProps {
   project: ProjectItem;
   index: number;
   onSelectProject: (project: ProjectItem) => void;
+  onSelectMedia: (project: ProjectItem, mediaIndex: number) => void;
 }
 
 function DesktopProjectCard({
   project,
   index,
   onSelectProject,
+  onSelectMedia,
 }: DesktopProjectCardProps) {
   return (
     <FadeIn delay={(index % 2) * 0.08} y={28}>
@@ -173,7 +214,7 @@ function DesktopProjectCard({
               <span className="text-[11px] font-medium uppercase tracking-widest text-[#D7E2EA]/60">
                 {project.category}
               </span>
-              <h3 className="truncate text-lg font-medium uppercase leading-tight tracking-tight text-[#D7E2EA] xl:text-xl">
+              <h3 className="text-base font-medium uppercase leading-snug tracking-tight text-[#D7E2EA] xl:text-lg">
                 {project.name}
               </h3>
             </div>
@@ -190,31 +231,63 @@ function DesktopProjectCard({
         {/* Bottom Row: 40% / 60% Image Grid */}
         <div className="mt-4 grid grid-cols-[2fr_3fr] items-stretch gap-3">
           <div className="flex flex-col gap-3">
-            <img
-              src={project.col1Top}
-              alt={`${project.name} preview 1`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="h-[108px] w-full rounded-[24px] bg-[#161616] object-cover xl:h-[126px] xl:rounded-[28px]"
-            />
-            <img
-              src={project.col1Bottom}
-              alt={`${project.name} preview 2`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="h-[148px] w-full rounded-[24px] bg-[#161616] object-cover xl:h-[172px] xl:rounded-[28px]"
-            />
+            <button
+              type="button"
+              onClick={() => onSelectMedia(project, 0)}
+              aria-label={`Enlarge ${project.name} preview 1`}
+              className="group h-[108px] w-full cursor-pointer overflow-hidden rounded-[24px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] xl:h-[126px] xl:rounded-[28px]"
+            >
+              <img
+                src={project.col1Top}
+                alt={`${project.name} preview 1`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectMedia(project, 1)}
+              aria-label={`Enlarge ${project.name} preview 2`}
+              className="group h-[148px] w-full cursor-pointer overflow-hidden rounded-[24px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] xl:h-[172px] xl:rounded-[28px]"
+            >
+              <img
+                src={project.col1Bottom}
+                alt={`${project.name} preview 2`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
           </div>
 
-          <div className="h-[268px] xl:h-[310px]">
-            <img
-              src={project.col2Tall}
-              alt={`${project.name} main showcase`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="h-full w-full rounded-[24px] bg-[#161616] object-cover xl:rounded-[28px]"
-            />
-          </div>
+          <button
+            type="button"
+            onClick={() => onSelectMedia(project, 2)}
+            aria-label={`Enlarge ${project.name} main showcase`}
+            className="group h-[268px] w-full cursor-pointer overflow-hidden rounded-[24px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] xl:h-[310px] xl:rounded-[28px]"
+          >
+            {project.col2IsVideo ? (
+              <video
+                src={project.col2Tall}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label={`${project.name} video showcase`}
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            ) : (
+              <img
+                src={project.col2Tall}
+                alt={`${project.name} main showcase`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            )}
+          </button>
         </div>
       </article>
     </FadeIn>
@@ -223,9 +296,13 @@ function DesktopProjectCard({
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
+  onSelectMedia: (project: ProjectItem, mediaIndex: number) => void;
 }
 
-export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+export function ProjectsSection({
+  onSelectProject,
+  onSelectMedia,
+}: ProjectsSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -256,6 +333,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             totalCards={PROJECTS.length}
             progress={scrollYProgress}
             onSelectProject={onSelectProject}
+            onSelectMedia={onSelectMedia}
           />
         ))}
       </div>
@@ -268,6 +346,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             project={project}
             index={index}
             onSelectProject={onSelectProject}
+            onSelectMedia={onSelectMedia}
           />
         ))}
       </div>

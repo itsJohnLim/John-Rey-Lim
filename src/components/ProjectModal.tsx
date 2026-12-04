@@ -1,23 +1,37 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, FileCheck2, X } from 'lucide-react';
 import type { ProjectItem } from './ProjectsSection';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
   onClose: () => void;
   onRequestSimilar: () => void;
+  onSelectMedia: (project: ProjectItem, mediaIndex: number) => void;
+  disableEscape?: boolean;
 }
 
-export function ProjectModal({ project, onClose, onRequestSimilar }: ProjectModalProps) {
+export function ProjectModal({
+  project,
+  onClose,
+  onRequestSimilar,
+  onSelectMedia,
+  disableEscape = false,
+}: ProjectModalProps) {
+  const [actionNotice, setActionNotice] = useState<string | null>(null);
+
   useEffect(() => {
-    if (!project) return;
+    setActionNotice(null);
+  }, [project]);
+
+  useEffect(() => {
+    if (!project || disableEscape) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [project, onClose]);
+  }, [project, onClose, disableEscape]);
 
   return (
     <AnimatePresence>
@@ -39,22 +53,22 @@ export function ProjectModal({ project, onClose, onRequestSimilar }: ProjectModa
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-[32px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-6 text-[#D7E2EA] sm:rounded-[44px] sm:p-8"
+            className="relative flex max-h-[92vh] w-[95vw] max-w-[1340px] flex-col overflow-y-auto rounded-[28px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 text-[#D7E2EA] sm:rounded-[36px] sm:p-6 md:h-[88vh] md:overflow-hidden md:p-7"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex shrink-0 items-start justify-between gap-4">
               <div>
-                <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-widest text-[#D7E2EA]/60 sm:text-sm">
+                <div className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#D7E2EA]/60">
                   <span className="tabular-nums">{project.number}</span>
                   <span aria-hidden="true">/</span>
                   <span>{project.category}</span>
                 </div>
                 <h2
                   id="project-modal-title"
-                  className="hero-heading mt-1 text-3xl font-black uppercase leading-none tracking-tight sm:text-5xl"
+                  className="hero-heading mt-1 text-2xl font-black uppercase leading-none tracking-tight sm:text-3xl md:text-4xl"
                 >
                   {project.name}
                 </h2>
-                <p className="mt-3 max-w-2xl text-sm font-light leading-relaxed text-[#D7E2EA]/80 sm:text-base">
+                <p className="mt-1.5 max-w-2xl text-xs font-light leading-relaxed text-[#D7E2EA]/80 sm:text-sm">
                   {project.summary}
                 </p>
               </div>
@@ -63,50 +77,151 @@ export function ProjectModal({ project, onClose, onRequestSimilar }: ProjectModa
                 type="button"
                 onClick={onClose}
                 aria-label="Close project preview"
-                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#D7E2EA]/30 text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA]/10"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#D7E2EA]/30 text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA]/10"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-[2fr_3fr]">
-              <div className="flex flex-col gap-4">
-                <img
-                  src={project.col1Top}
-                  alt={`${project.name} detail 1`}
-                  referrerPolicy="no-referrer"
-                  className="h-56 w-full rounded-[28px] bg-[#161616] object-cover"
-                />
-                <img
-                  src={project.col1Bottom}
-                  alt={`${project.name} detail 2`}
-                  referrerPolicy="no-referrer"
-                  className="h-64 w-full rounded-[28px] bg-[#161616] object-cover"
-                />
+            <div className="mt-4 grid min-h-0 flex-1 grid-cols-1 gap-3.5 md:grid-cols-[1fr_1.55fr] md:grid-rows-1">
+              <div className="flex min-h-0 flex-col gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => onSelectMedia(project, 0)}
+                  aria-label={`Enlarge ${project.name} detail 1`}
+                  className="group h-36 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-auto md:min-h-0 md:flex-1 md:rounded-[24px]"
+                >
+                  <img
+                    src={project.col1Top}
+                    alt={`${project.name} detail 1`}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectMedia(project, 1)}
+                  aria-label={`Enlarge ${project.name} detail 2`}
+                  className="group h-36 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-auto md:min-h-0 md:flex-1 md:rounded-[24px]"
+                >
+                  <img
+                    src={project.col1Bottom}
+                    alt={`${project.name} detail 2`}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </button>
               </div>
-              <img
-                src={project.col2Tall}
-                alt={`${project.name} showcase`}
-                referrerPolicy="no-referrer"
-                className="h-full min-h-[300px] w-full rounded-[28px] bg-[#161616] object-cover"
-              />
+              {project.col2IsVideo ? (
+                <button
+                  type="button"
+                  onClick={() => onSelectMedia(project, 2)}
+                  aria-label={`Enlarge ${project.name} video showcase`}
+                  className="group h-44 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-full md:min-h-0 md:rounded-[24px]"
+                >
+                  <video
+                    src={project.col2Tall}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    aria-label={`${project.name} video showcase`}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onSelectMedia(project, 2)}
+                  aria-label={`Enlarge ${project.name} showcase`}
+                  className="group h-44 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-full md:min-h-0 md:rounded-[24px]"
+                >
+                  <img
+                    src={project.col2Tall}
+                    alt={`${project.name} showcase`}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </button>
+              )}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#D7E2EA]/15 pt-5">
-              <span className="text-xs font-light uppercase tracking-wider text-[#D7E2EA]/60">
-                3D Direction · Lighting · Motion
+            {actionNotice && (
+              <p className="mt-3 shrink-0 rounded-xl border border-[#D7E2EA]/20 bg-[#141619] px-4 py-2 text-xs text-[#D7E2EA]/85">
+                {actionNotice}
+              </p>
+            )}
+
+            <div className="mt-4 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#D7E2EA]/15 pt-4">
+              <span className="text-[11px] font-light uppercase tracking-wider text-[#D7E2EA]/60 sm:text-xs">
+                {project.tags || '3D Direction · Lighting · Motion'}
               </span>
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onRequestSimilar();
-                }}
-                className="flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#D7E2EA] px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA]/10 sm:text-sm"
-              >
-                <span>Inquire About This Style</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </button>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                {project.hasBookActions && (
+                  <>
+                    {project.publishedBookUrl ? (
+                      <a
+                        href={project.publishedBookUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="download-cv-btn inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-widest text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
+                      >
+                        <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>Actual Book Published</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActionNotice(
+                            'Actual Book Published link has not been added yet.',
+                          )
+                        }
+                        className="download-cv-btn inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-widest text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
+                      >
+                        <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>Actual Book Published</span>
+                      </button>
+                    )}
+
+                    {project.proofUrl ? (
+                      <a
+                        href={project.proofUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="download-cv-btn inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-widest text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
+                      >
+                        <FileCheck2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>Proof</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActionNotice('Proof document or link has not been added yet.')
+                        }
+                        className="download-cv-btn inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-widest text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
+                      >
+                        <FileCheck2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>Proof</span>
+                      </button>
+                    )}
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onRequestSimilar();
+                  }}
+                  className="flex cursor-pointer items-center gap-2 whitespace-nowrap shrink-0 rounded-full border-2 border-[#D7E2EA] px-5 py-2 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA]/10"
+                >
+                  <span>Inquire About This Style</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                </button>
+              </div>
             </div>
           </motion.div>
         </motion.div>

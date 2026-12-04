@@ -3,7 +3,7 @@ import { FadeIn } from './FadeIn';
 const SERVICES = [
   {
     number: '01',
-    name: 'Book Interior Design',
+    name: 'Book Interior and Layout Design',
     description:
       'Clean, readable print and digital book formatting with balanced typography, margins, and chapter layouts ready for publishing.',
   },
