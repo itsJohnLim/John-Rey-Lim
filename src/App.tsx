@@ -28,16 +28,29 @@ export default function App() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0C0C0C]" style={{ overflowX: 'clip' }}>
+    <div className="min-h-screen bg-[#0C0C0C]" style={{ overflowX: 'clip' }}>
       <Preloader onComplete={() => setIntroDone(true)} />
-      <HeroSection onOpenContact={() => setContactOpen(true)} introDone={introDone} />
-      <AboutSection onOpenContact={() => setContactOpen(true)} />
-      <MarqueeSection />
-      <ServicesSection />
-      <ProjectsSection
-        onSelectProject={setSelectedProject}
-        onSelectMedia={handleSelectMedia}
-      />
+      <main>
+        <HeroSection onOpenContact={() => setContactOpen(true)} introDone={introDone} />
+        <AboutSection onOpenContact={() => setContactOpen(true)} />
+        <MarqueeSection />
+        <ServicesSection />
+        <ProjectsSection
+          onSelectProject={setSelectedProject}
+          onSelectMedia={handleSelectMedia}
+        />
+      </main>
+
+      <footer className="border-t border-[#D7E2EA]/12 bg-[#0C0C0C] px-5 py-8 text-center sm:px-8 sm:py-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-1.5">
+          <p className="text-xs font-normal tracking-wide text-[#D7E2EA]/75 sm:text-sm">
+            © 2026 John Rey Lim. All rights reserved.
+          </p>
+          <p className="text-xs font-light tracking-wider text-[#D7E2EA]/50 sm:text-sm">
+            Designed with creativity &amp; passion.
+          </p>
+        </div>
+      </footer>
 
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
       <ProjectModal
@@ -54,6 +67,6 @@ export default function App() {
           setSelectedMedia((prev) => (prev ? { ...prev, index: nextIndex } : null))
         }
       />
-    </main>
+    </div>
   );
 }
