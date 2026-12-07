@@ -63,6 +63,51 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export const VIDEO_EDITING_PROJECTS: ProjectItem[] = [
+  {
+    number: '01',
+    name: 'YouTube Documentary Cut',
+    category: 'Client',
+    tags: 'Storytelling · Pacing · Color Grading',
+    col1Top:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
+    col1Bottom:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
+    col2Tall:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+    summary:
+      'Long-form YouTube narrative editing with retention pacing, B-roll layering, sound design, and cinematic color grading.',
+  },
+  {
+    number: '02',
+    name: 'Short-Form Reels & TikTok',
+    category: 'Client',
+    tags: 'Hooks · Dynamic Captions · Motion',
+    col1Top:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
+    col1Bottom:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
+    col2Tall:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85',
+    summary:
+      'High-retention vertical edits built for Instagram Reels, TikTok, and YouTube Shorts with animated captions and punchy transitions.',
+  },
+  {
+    number: '03',
+    name: 'Brand Commercial Spotlight',
+    category: 'Client',
+    tags: 'Sound Design · Rhythm · Color',
+    col1Top:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
+    col1Bottom:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
+    col2Tall:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
+    summary:
+      'Beat-synced promotional edit featuring crisp motion graphics, clean audio mixing, and cohesive brand storytelling.',
+  },
+];
+
 interface StickyProjectCardProps {
   project: ProjectItem;
   index: number;
@@ -297,15 +342,21 @@ function DesktopProjectCard({
   );
 }
 
-interface ProjectsSectionProps {
+interface ProjectGroupProps {
+  title: string;
+  projects: ProjectItem[];
   onSelectProject: (project: ProjectItem) => void;
   onSelectMedia: (project: ProjectItem, mediaIndex: number) => void;
+  className?: string;
 }
 
-export function ProjectsSection({
+function ProjectGroup({
+  title,
+  projects,
   onSelectProject,
   onSelectMedia,
-}: ProjectsSectionProps) {
+  className = '',
+}: ProjectGroupProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -313,27 +364,24 @@ export function ProjectsSection({
   });
 
   return (
-    <section
-      id="projects"
-      className="relative z-10 bg-[#0C0C0C] px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-16 md:px-10 md:pt-12 md:pb-20"
-    >
-      <FadeIn delay={0} y={40}>
-        <h2
-          className="hero-heading mb-10 text-center font-black uppercase leading-none tracking-tight sm:mb-12 md:mb-14"
-          style={{ fontSize: 'clamp(1.85rem, 6.5vw, 88px)' }}
+    <div className={className}>
+      <FadeIn delay={0} y={24}>
+        <p
+          className="mb-8 text-center font-medium uppercase tracking-widest text-[#D7E2EA]/80 sm:mb-10 md:mb-12"
+          style={{ fontSize: 'clamp(0.85rem, 1.8vw, 1.35rem)' }}
         >
-          Project
-        </h2>
+          {title}
+        </p>
       </FadeIn>
 
       {/* Mobile & Tablet (< lg): sticky single-column stack */}
       <div ref={containerRef} className="relative mx-auto max-w-6xl lg:hidden">
-        {PROJECTS.map((project, index) => (
+        {projects.map((project, index) => (
           <StickyProjectCard
-            key={project.number}
+            key={`${title}-${project.number}`}
             project={project}
             index={index}
-            totalCards={PROJECTS.length}
+            totalCards={projects.length}
             progress={scrollYProgress}
             onSelectProject={onSelectProject}
             onSelectMedia={onSelectMedia}
@@ -343,9 +391,9 @@ export function ProjectsSection({
 
       {/* Desktop (>= lg): 2 columns */}
       <div className="mx-auto hidden max-w-6xl grid-cols-2 gap-6 lg:grid xl:gap-8">
-        {PROJECTS.map((project, index) => (
+        {projects.map((project, index) => (
           <DesktopProjectCard
-            key={project.number}
+            key={`${title}-${project.number}`}
             project={project}
             index={index}
             onSelectProject={onSelectProject}
@@ -353,6 +401,47 @@ export function ProjectsSection({
           />
         ))}
       </div>
+    </div>
+  );
+}
+
+interface ProjectsSectionProps {
+  onSelectProject: (project: ProjectItem) => void;
+  onSelectMedia: (project: ProjectItem, mediaIndex: number) => void;
+}
+
+export function ProjectsSection({
+  onSelectProject,
+  onSelectMedia,
+}: ProjectsSectionProps) {
+  return (
+    <section
+      id="projects"
+      className="relative z-10 bg-[#0C0C0C] px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-16 md:px-10 md:pt-12 md:pb-20"
+    >
+      <FadeIn delay={0} y={40}>
+        <h2
+          className="hero-heading mb-4 text-center font-black uppercase leading-none tracking-tight sm:mb-5"
+          style={{ fontSize: 'clamp(1.85rem, 6.5vw, 88px)' }}
+        >
+          Project
+        </h2>
+      </FadeIn>
+
+      <ProjectGroup
+        title="Book Interior and Layout Design"
+        projects={PROJECTS}
+        onSelectProject={onSelectProject}
+        onSelectMedia={onSelectMedia}
+      />
+
+      <ProjectGroup
+        title="Video Editing"
+        projects={VIDEO_EDITING_PROJECTS}
+        onSelectProject={onSelectProject}
+        onSelectMedia={onSelectMedia}
+        className="mt-14 sm:mt-16 md:mt-20"
+      />
     </section>
   );
 }
