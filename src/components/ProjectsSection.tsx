@@ -366,12 +366,12 @@ function ProjectGroup({
   return (
     <div className={className}>
       <FadeIn delay={0} y={24}>
-        <p
-          className="mb-8 text-center font-medium uppercase tracking-widest text-[#D7E2EA]/80 sm:mb-10 md:mb-12"
-          style={{ fontSize: 'clamp(0.85rem, 1.8vw, 1.35rem)' }}
+        <h3
+          className="mb-8 text-center font-semibold uppercase tracking-widest text-[#D7E2EA]/85 sm:mb-10 md:mb-12"
+          style={{ fontSize: 'clamp(1.05rem, 2.5vw, 2rem)' }}
         >
           {title}
-        </p>
+        </h3>
       </FadeIn>
 
       {/* Mobile & Tablet (< lg): sticky single-column stack */}
