@@ -54,7 +54,7 @@ export function HeroSection({ onOpenContact, introDone = true }: HeroSectionProp
   };
   return (
     <section
-      className="relative flex h-screen flex-col justify-between bg-[#0C0C0C]"
+      className="relative flex h-screen flex-col justify-between bg-transparent"
       style={{ overflowX: 'clip' }}
     >
       {/* Top Navbar + Massive Heading */}

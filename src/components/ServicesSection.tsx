@@ -65,7 +65,7 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="bg-[#0C0C0C] px-5 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-12 md:px-10 md:pt-12 md:pb-14"
+      className="bg-transparent px-5 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-12 md:px-10 md:pt-12 md:pb-14"
     >
       <FadeIn delay={0} y={40}>
         <h2

@@ -136,7 +136,7 @@ function StickyProjectCard({
           scale,
           top: `${index * 20}px`,
         }}
-        className="relative mx-auto w-full max-w-6xl origin-top rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:p-7"
+        className="relative mx-auto w-full max-w-6xl origin-top rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C]/88 p-4 backdrop-blur-md sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:p-7"
       >
         {/* Top Row */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -248,7 +248,7 @@ function DesktopProjectCard({
 }: DesktopProjectCardProps) {
   return (
     <FadeIn delay={(index % 2) * 0.08} y={28}>
-      <article className="flex h-full flex-col justify-between rounded-[36px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-5 xl:rounded-[44px] xl:p-6">
+      <article className="flex h-full flex-col justify-between rounded-[36px] border-2 border-[#D7E2EA] bg-[#0C0C0C]/80 p-5 backdrop-blur-sm xl:rounded-[44px] xl:p-6">
         {/* Top Row */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3.5">
@@ -417,7 +417,7 @@ export function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative z-10 bg-[#0C0C0C] px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-16 md:px-10 md:pt-12 md:pb-20"
+      className="relative z-10 bg-transparent px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-16 md:px-10 md:pt-12 md:pb-20"
     >
       <FadeIn delay={0} y={40}>
         <h2

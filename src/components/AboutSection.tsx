@@ -147,7 +147,7 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
     <>
       <section
         id="about"
-        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0C0C0C] px-5 py-20 sm:px-8 md:px-10"
+        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-transparent px-5 py-20 sm:px-8 md:px-10"
       >
         {/* Center content */}
         <div className="relative z-10 flex w-full max-w-6xl flex-col items-center gap-14 sm:gap-16 md:gap-20">

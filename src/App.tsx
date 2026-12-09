@@ -11,6 +11,7 @@ import {
   type ProjectMediaPreview,
 } from './components/MediaLightboxModal';
 import { Preloader } from './components/Preloader';
+import { ScrollBackgroundVideo } from './components/ScrollBackgroundVideo';
 import { initLivingPortrait } from './lib/livingPortraitEngine';
 
 export default function App() {
@@ -28,9 +29,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0C0C0C]" style={{ overflowX: 'clip' }}>
+    <div className="relative min-h-screen" style={{ overflowX: 'clip' }}>
+      <ScrollBackgroundVideo />
       <Preloader onComplete={() => setIntroDone(true)} />
-      <main>
+      <main className="relative z-10">
         <HeroSection onOpenContact={() => setContactOpen(true)} introDone={introDone} />
         <AboutSection onOpenContact={() => setContactOpen(true)} />
         <MarqueeSection />
@@ -41,7 +43,7 @@ export default function App() {
         />
       </main>
 
-      <footer className="border-t border-[#D7E2EA]/12 bg-[#0C0C0C] px-5 py-8 text-center sm:px-8 sm:py-10">
+      <footer className="relative z-10 border-t border-[#D7E2EA]/12 bg-[#0C0C0C]/40 px-5 py-8 text-center backdrop-blur-[2px] sm:px-8 sm:py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-1.5">
           <p className="text-xs font-normal tracking-wide text-[#D7E2EA]/75 sm:text-sm">
             © 2026 John Rey Lim. All rights reserved.
