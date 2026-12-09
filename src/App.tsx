@@ -4,7 +4,6 @@ import { MarqueeSection } from './components/MarqueeSection';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ProjectsSection, type ProjectItem } from './components/ProjectsSection';
-import { MySelfSection } from './components/MySelfSection';
 import { MySelfModal } from './components/MySelfModal';
 import { ContactModal } from './components/ContactModal';
 import { ProjectModal } from './components/ProjectModal';
@@ -50,7 +49,6 @@ export default function App() {
           onSelectProject={setSelectedProject}
           onSelectMedia={handleSelectMedia}
         />
-        <MySelfSection onOpenMySelf={() => setMySelfOpen(true)} />
       </main>
 
       <footer className="relative z-10 border-t border-[#D7E2EA]/12 bg-[#0C0C0C]/40 px-5 pt-8 pb-16 text-center backdrop-blur-[2px] sm:px-8 sm:pt-10 sm:pb-16">
