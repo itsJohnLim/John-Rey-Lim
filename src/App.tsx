@@ -15,6 +15,7 @@ import {
 import { Preloader } from './components/Preloader';
 import { ScrollBackgroundVideo } from './components/ScrollBackgroundVideo';
 import { AmbientMusic } from './components/AmbientMusic';
+import { BackToTopButton } from './components/BackToTopButton';
 import { initLivingPortrait } from './lib/livingPortraitEngine';
 
 export default function App() {
@@ -64,6 +65,7 @@ export default function App() {
       </footer>
 
       <AmbientMusic />
+      <BackToTopButton />
 
       <MySelfModal open={mySelfOpen} onClose={() => setMySelfOpen(false)} />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
