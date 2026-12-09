@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 
 const VIDEO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/Flower_growing_from_bud_34ca2d3d_6fd00b12.mp4`;
-const FRAME_COUNT = 100;
-const START_OFFSET_SEC = 0.45;
-const END_TRIM_SEC = 0.05;
+const TARGET_FPS = 25;
+const FRAME_INTERVAL_SEC = 1 / TARGET_FPS;
 
 function drawCover(
   ctx: CanvasRenderingContext2D,
@@ -31,6 +30,9 @@ export function ScrollBackgroundVideo() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let isCancelled = false;
     let objectUrl: string | null = null;
@@ -47,6 +49,8 @@ export function ScrollBackgroundVideo() {
       canvas.width = Math.round(vw * dpr);
       canvas.height = Math.round(vh * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
     };
     resizeCanvas();
 
@@ -60,9 +64,11 @@ export function ScrollBackgroundVideo() {
 
     const scrubVideo = createVideoEl();
     const cacheVideo = createVideoEl();
-    const cachedFrames: Array<ImageBitmap | null> = new Array(FRAME_COUNT).fill(null);
 
     let duration = 10;
+    let totalFrames = Math.round(duration * TARGET_FPS); // 250 frames at 25 fps
+    let cachedFrames: Array<ImageBitmap | null> = new Array(totalFrames).fill(null);
+
     let scrubReady = false;
     let lastSeekTime = -1;
 
@@ -78,9 +84,12 @@ export function ScrollBackgroundVideo() {
     let currentProgress = targetProgress;
 
     const paintFromCache = (progress: number): boolean => {
-      const exactIdx = progress * (FRAME_COUNT - 1);
+      const count = cachedFrames.length;
+      if (count === 0) return false;
+
+      const exactIdx = progress * (count - 1);
       const idx0 = Math.floor(exactIdx);
-      const idx1 = Math.min(FRAME_COUNT - 1, idx0 + 1);
+      const idx1 = Math.min(count - 1, idx0 + 1);
       const frac = exactIdx - idx0;
 
       const f0 = cachedFrames[idx0];
@@ -98,7 +107,6 @@ export function ScrollBackgroundVideo() {
         return true;
       }
 
-      // If requested index isn't cached yet, find nearest already-cached frame only if all are mostly loaded
       if (f0) {
         ctx.clearRect(0, 0, vw, vh);
         ctx.globalAlpha = 1;
@@ -127,8 +135,15 @@ export function ScrollBackgroundVideo() {
       if (isCancelled) return;
 
       targetProgress = getScrollProgress();
-      currentProgress += (targetProgress - currentProgress) * 0.14;
-      if (Math.abs(targetProgress - currentProgress) < 0.0004) {
+      // Smoothly advance without jumping past intermediate 25fps frames on fast flicks
+      const delta = targetProgress - currentProgress;
+      const maxStepPerTick = 0.012;
+      if (Math.abs(delta) > maxStepPerTick) {
+        currentProgress += Math.sign(delta) * Math.min(Math.abs(delta) * 0.22, maxStepPerTick * 2.5);
+      } else {
+        currentProgress += delta * 0.25;
+      }
+      if (Math.abs(targetProgress - currentProgress) < 0.0002) {
         currentProgress = targetProgress;
       }
 
@@ -136,14 +151,18 @@ export function ScrollBackgroundVideo() {
       const paintedCache = paintFromCache(activeProgress);
 
       if (!paintedCache && scrubReady) {
-        const startT = Math.min(START_OFFSET_SEC, Math.max(0, duration - 1));
-        const endT = Math.max(startT + 0.1, duration - END_TRIM_SEC);
-        const desiredTime = startT + activeProgress * (endT - startT);
+        const endT = Math.max(0.1, duration - FRAME_INTERVAL_SEC);
+        const rawTime = activeProgress * endT;
+        // Snap fallback seeks to exact 25fps frame boundaries (0.04s increments)
+        const quantizedTime = Math.min(
+          endT,
+          Math.round(rawTime * TARGET_FPS) * FRAME_INTERVAL_SEC,
+        );
 
-        if (!scrubVideo.seeking && Math.abs(desiredTime - lastSeekTime) > 0.015) {
-          lastSeekTime = desiredTime;
+        if (!scrubVideo.seeking && Math.abs(quantizedTime - lastSeekTime) >= FRAME_INTERVAL_SEC * 0.5) {
+          lastSeekTime = quantizedTime;
           try {
-            scrubVideo.currentTime = desiredTime;
+            scrubVideo.currentTime = quantizedTime;
           } catch {
             // Ignore transient seek guards before metadata settles
           }
@@ -177,10 +196,14 @@ export function ScrollBackgroundVideo() {
 
       if (isCancelled || !cacheVideo.duration) return;
 
+      duration = cacheVideo.duration;
+      totalFrames = Math.max(25, Math.round(duration * TARGET_FPS));
+      cachedFrames = new Array(totalFrames).fill(null);
+
       const vidW = cacheVideo.videoWidth || 1280;
       const vidH = cacheVideo.videoHeight || 720;
       const isCompact = window.innerWidth < 768;
-      const targetW = isCompact ? 640 : 960;
+      const targetW = isCompact ? 480 : 768;
       const targetH = Math.round((vidH / vidW) * targetW);
 
       const offCanvas = document.createElement('canvas');
@@ -189,25 +212,24 @@ export function ScrollBackgroundVideo() {
       const offCtx = offCanvas.getContext('2d');
       if (!offCtx) return;
 
-      const startT = Math.min(START_OFFSET_SEC, Math.max(0, cacheVideo.duration - 1));
-      const endT = Math.max(startT + 0.1, cacheVideo.duration - END_TRIM_SEC);
+      const endT = Math.max(0.1, duration - FRAME_INTERVAL_SEC);
 
-      for (let i = 0; i < FRAME_COUNT; i++) {
+      for (let i = 0; i < totalFrames; i++) {
         if (isCancelled) break;
-        const p = i / (FRAME_COUNT - 1);
-        const time = startT + p * (endT - startT);
+        const time = Math.min(endT, i * FRAME_INTERVAL_SEC);
 
         await new Promise<void>((resolve) => {
           let settled = false;
           const finish = () => {
             if (settled) return;
             settled = true;
+            window.clearTimeout(timer);
             cacheVideo.removeEventListener('seeked', finish);
             resolve();
           };
+          const timer = window.setTimeout(finish, 2000);
           cacheVideo.addEventListener('seeked', finish, { once: true });
           cacheVideo.currentTime = time;
-          window.setTimeout(finish, 250);
         });
 
         if (isCancelled) break;
@@ -249,10 +271,12 @@ export function ScrollBackgroundVideo() {
           if (isCancelled) return;
           duration = scrubVideo.duration || 10;
           scrubReady = true;
-          const startT = Math.min(START_OFFSET_SEC, Math.max(0, duration - 1));
-          const endT = Math.max(startT + 0.1, duration - END_TRIM_SEC);
+          const endT = Math.max(0.1, duration - FRAME_INTERVAL_SEC);
           const initialP = reduceMotion ? 0.65 : getScrollProgress();
-          scrubVideo.currentTime = startT + initialP * (endT - startT);
+          scrubVideo.currentTime = Math.min(
+            endT,
+            Math.round(initialP * endT * TARGET_FPS) * FRAME_INTERVAL_SEC,
+          );
         },
         { once: true },
       );
