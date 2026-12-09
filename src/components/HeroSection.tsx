@@ -62,30 +62,36 @@ export function HeroSection({ onOpenContact, introDone = true }: HeroSectionProp
         <FadeIn delay={0} y={-20} as="header" className="relative z-40">
           <nav
             aria-label="Primary Navigation"
-            className="flex w-full items-center justify-between px-6 pt-6 md:px-10 md:pt-8"
+            className="flex w-full items-center justify-between px-4 pt-6 sm:px-6 md:px-10 md:pt-8"
           >
             <a
               href="#about"
-              className="whitespace-nowrap shrink-0 text-sm font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 md:text-lg lg:text-[1.4rem]"
+              className="whitespace-nowrap shrink-0 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 sm:text-sm md:text-lg lg:text-[1.4rem]"
             >
               About
             </a>
             <a
               href="#services"
-              className="whitespace-nowrap shrink-0 text-sm font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 md:text-lg lg:text-[1.4rem]"
+              className="whitespace-nowrap shrink-0 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 sm:text-sm md:text-lg lg:text-[1.4rem]"
             >
               Services
             </a>
             <a
               href="#projects"
-              className="whitespace-nowrap shrink-0 text-sm font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 md:text-lg lg:text-[1.4rem]"
+              className="whitespace-nowrap shrink-0 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 sm:text-sm md:text-lg lg:text-[1.4rem]"
             >
               Projects
+            </a>
+            <a
+              href="#myself"
+              className="whitespace-nowrap shrink-0 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 sm:text-sm md:text-lg lg:text-[1.4rem]"
+            >
+              My Self
             </a>
             <button
               type="button"
               onClick={onOpenContact}
-              className="cursor-pointer whitespace-nowrap shrink-0 text-sm font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 md:text-lg lg:text-[1.4rem]"
+              className="cursor-pointer whitespace-nowrap shrink-0 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 sm:text-sm md:text-lg lg:text-[1.4rem]"
             >
               Contact
             </button>
