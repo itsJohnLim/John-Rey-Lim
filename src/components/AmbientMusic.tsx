@@ -4,12 +4,19 @@ import { Volume2, VolumeX } from 'lucide-react';
 const AUDIO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/Always_with_me_Spirited_Away_OST_Soundtrack_391fe9fb.mp3`;
 const LOW_TARGET_VOLUME = 0.14;
 
-export function AmbientMusic() {
+interface AmbientMusicProps {
+  suspended?: boolean;
+}
+
+export function AmbientMusic({ suspended = false }: AmbientMusicProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userPausedRef = useRef(false);
+  const suspendedRef = useRef(suspended);
   const fadeRafRef = useRef(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [awaitingInteraction, setAwaitingInteraction] = useState(false);
+
+  suspendedRef.current = suspended;
 
   useEffect(() => {
     const audio = new Audio(AUDIO_SRC);
@@ -34,7 +41,7 @@ export function AmbientMusic() {
     };
 
     const tryStart = async () => {
-      if (userPausedRef.current) return;
+      if (userPausedRef.current || suspendedRef.current) return;
       try {
         await audio.play();
         setIsPlaying(true);
@@ -48,7 +55,7 @@ export function AmbientMusic() {
     };
 
     const onFirstGesture = () => {
-      if (userPausedRef.current || !audio.paused) return;
+      if (userPausedRef.current || suspendedRef.current || !audio.paused) return;
       void tryStart();
     };
 
@@ -78,6 +85,17 @@ export function AmbientMusic() {
       audioRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (suspended) {
+      audio.pause();
+    } else if (!userPausedRef.current && audio.paused) {
+      audio.volume = LOW_TARGET_VOLUME;
+      void audio.play().catch(() => {});
+    }
+  }, [suspended]);
 
   const toggleMusic = async () => {
     const audio = audioRef.current;

@@ -62,7 +62,7 @@ export default function App() {
         </div>
       </footer>
 
-      <AmbientMusic />
+      <AmbientMusic suspended={mySelfOpen} />
       <BackToTopButton />
 
       <MySelfModal open={mySelfOpen} onClose={() => setMySelfOpen(false)} />

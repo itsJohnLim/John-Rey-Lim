@@ -23,6 +23,8 @@ interface FilmFrameMeta {
 }
 
 const BASE = import.meta.env.BASE_URL;
+const MY_SELF_AUDIO_SRC = `${BASE}assets/aistudio/Ben_Ben_Saranggola_Piano_Cover_Tutorial_by_Carlo_Pianister_75a399c9.mp3`;
+const MY_SELF_MUSIC_VOLUME = 0.24;
 
 const FILM_FRAMES: FilmFrameMeta[] = [
   {
@@ -460,6 +462,60 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
     controlRef.current.targetScroll = clamped * SEG_W;
     setHasInteracted(true);
   };
+
+  // Auto-play Ben&Ben - Saranggola piano cover while MY SELF window is open (no Music On/Off UI)
+  useEffect(() => {
+    if (!open) return;
+
+    const audio = new Audio(MY_SELF_AUDIO_SRC);
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.volume = 0;
+
+    let fadeRaf = 0;
+    let cleanedUp = false;
+    let resumeOnGesture: (() => void) | null = null;
+
+    const fadeIn = () => {
+      const start = performance.now();
+      const durationMs = 900;
+      const step = (now: number) => {
+        if (cleanedUp) return;
+        const t = Math.min(1, (now - start) / durationMs);
+        audio.volume = t * MY_SELF_MUSIC_VOLUME;
+        if (t < 1) {
+          fadeRaf = window.requestAnimationFrame(step);
+        }
+      };
+      fadeRaf = window.requestAnimationFrame(step);
+    };
+
+    const startPlayback = async () => {
+      try {
+        await audio.play();
+        if (!cleanedUp) fadeIn();
+      } catch {
+        if (cleanedUp) return;
+        resumeOnGesture = () => {
+          if (cleanedUp) return;
+          void audio.play().then(fadeIn).catch(() => {});
+        };
+        window.addEventListener('pointerdown', resumeOnGesture, { once: true, passive: true });
+      }
+    };
+
+    void startPlayback();
+
+    return () => {
+      cleanedUp = true;
+      if (fadeRaf) window.cancelAnimationFrame(fadeRaf);
+      if (resumeOnGesture) {
+        window.removeEventListener('pointerdown', resumeOnGesture);
+      }
+      audio.pause();
+      audio.src = '';
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
