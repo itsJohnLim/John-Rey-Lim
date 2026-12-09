@@ -313,17 +313,17 @@ export function ScrollBackgroundVideo() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#030303]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#020202]"
     >
       <canvas
         ref={canvasRef}
-        className="h-full w-full opacity-[0.26]"
+        className="h-full w-full opacity-[0.16]"
       />
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 45%, rgba(3, 3, 3, 0.45) 0%, rgba(3, 3, 3, 0.80) 100%)',
+            'radial-gradient(circle at 50% 45%, rgba(2, 2, 2, 0.55) 0%, rgba(2, 2, 2, 0.86) 100%)',
         }}
       />
     </div>
