@@ -65,7 +65,10 @@ export default function App() {
       </footer>
 
       <AmbientMusic />
-      <BackToTopButton />
+      <BackToTopButton
+        onOpenMySelf={() => setMySelfOpen(true)}
+        onOpenContact={() => setContactOpen(true)}
+      />
 
       <MySelfModal open={mySelfOpen} onClose={() => setMySelfOpen(false)} />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
