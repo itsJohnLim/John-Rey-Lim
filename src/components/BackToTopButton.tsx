@@ -2,29 +2,18 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
 
-interface BackToTopButtonProps {
-  onOpenMySelf: () => void;
-  onOpenContact: () => void;
-}
-
 interface QuickNavItem {
   label: string;
-  targetId?: string;
-  action?: 'myself' | 'contact';
+  targetId: string;
 }
 
 const QUICK_NAV_ITEMS: QuickNavItem[] = [
   { label: 'About', targetId: 'about' },
   { label: 'Services', targetId: 'services' },
   { label: 'Projects', targetId: 'projects' },
-  { label: 'My Self', action: 'myself' },
-  { label: 'Contact', action: 'contact' },
 ];
 
-export function BackToTopButton({
-  onOpenMySelf,
-  onOpenContact,
-}: BackToTopButtonProps) {
+export function BackToTopButton() {
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
 
@@ -48,17 +37,7 @@ export function BackToTopButton({
 
   const handleSelectItem = (item: QuickNavItem) => {
     setHovered(false);
-    if (item.action === 'myself') {
-      onOpenMySelf();
-      return;
-    }
-    if (item.action === 'contact') {
-      onOpenContact();
-      return;
-    }
-    if (item.targetId) {
-      document.getElementById(item.targetId)?.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(item.targetId)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
