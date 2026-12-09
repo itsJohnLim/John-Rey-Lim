@@ -7,13 +7,18 @@ import { Magnet } from './Magnet';
 
 interface HeroSectionProps {
   onOpenContact: () => void;
+  onOpenMySelf: () => void;
   introDone?: boolean;
 }
 
 const CV_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/Updated_CV__2027__f2160f7f.pdf`;
 const CV_DOWNLOAD_NAME = 'John_Rey_Lim_CV_2027.pdf';
 
-export function HeroSection({ onOpenContact, introDone = true }: HeroSectionProps) {
+export function HeroSection({
+  onOpenContact,
+  onOpenMySelf,
+  introDone = true,
+}: HeroSectionProps) {
   const [downloadingCv, setDownloadingCv] = useState(false);
 
   const handleDownloadCv = async (e: MouseEvent<HTMLAnchorElement>) => {
@@ -82,12 +87,13 @@ export function HeroSection({ onOpenContact, introDone = true }: HeroSectionProp
             >
               Projects
             </a>
-            <a
-              href="#myself"
-              className="whitespace-nowrap shrink-0 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 sm:text-sm md:text-lg lg:text-[1.4rem]"
+            <button
+              type="button"
+              onClick={onOpenMySelf}
+              className="cursor-pointer whitespace-nowrap shrink-0 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 sm:text-sm md:text-lg lg:text-[1.4rem]"
             >
               My Self
-            </a>
+            </button>
             <button
               type="button"
               onClick={onOpenContact}

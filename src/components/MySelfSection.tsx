@@ -17,7 +17,11 @@ const PILLARS = [
   },
 ];
 
-export function MySelfSection() {
+interface MySelfSectionProps {
+  onOpenMySelf: () => void;
+}
+
+export function MySelfSection({ onOpenMySelf }: MySelfSectionProps) {
   return (
     <section
       id="myself"
@@ -60,6 +64,16 @@ export function MySelfSection() {
           </FadeIn>
         ))}
       </div>
+
+      <FadeIn delay={0.18} y={16} className="mt-8 flex justify-center sm:mt-10">
+        <button
+          type="button"
+          onClick={onOpenMySelf}
+          className="cursor-pointer rounded-full border-2 border-[#D7E2EA]/40 bg-[#0C0C0C]/85 px-7 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#D7E2EA] transition-all duration-200 hover:border-[#D7E2EA] hover:bg-[#D7E2EA] hover:text-[#0C0C0C] sm:px-9 sm:py-3.5 sm:text-sm"
+        >
+          View Interactive 35mm Film Strip
+        </button>
+      </FadeIn>
     </section>
   );
 }

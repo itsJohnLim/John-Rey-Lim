@@ -5,6 +5,7 @@ import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ProjectsSection, type ProjectItem } from './components/ProjectsSection';
 import { MySelfSection } from './components/MySelfSection';
+import { MySelfModal } from './components/MySelfModal';
 import { ContactModal } from './components/ContactModal';
 import { ProjectModal } from './components/ProjectModal';
 import {
@@ -18,6 +19,7 @@ import { initLivingPortrait } from './lib/livingPortraitEngine';
 
 export default function App() {
   const [contactOpen, setContactOpen] = useState(false);
+  const [mySelfOpen, setMySelfOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedMedia, setSelectedMedia] = useState<ProjectMediaPreview | null>(null);
   const [introDone, setIntroDone] = useState(false);
@@ -35,7 +37,11 @@ export default function App() {
       <ScrollBackgroundVideo />
       <Preloader onComplete={() => setIntroDone(true)} />
       <main className="relative z-10">
-        <HeroSection onOpenContact={() => setContactOpen(true)} introDone={introDone} />
+        <HeroSection
+          onOpenContact={() => setContactOpen(true)}
+          onOpenMySelf={() => setMySelfOpen(true)}
+          introDone={introDone}
+        />
         <AboutSection onOpenContact={() => setContactOpen(true)} />
         <MarqueeSection />
         <ServicesSection />
@@ -43,7 +49,7 @@ export default function App() {
           onSelectProject={setSelectedProject}
           onSelectMedia={handleSelectMedia}
         />
-        <MySelfSection />
+        <MySelfSection onOpenMySelf={() => setMySelfOpen(true)} />
       </main>
 
       <footer className="relative z-10 border-t border-[#D7E2EA]/12 bg-[#0C0C0C]/40 px-5 pt-8 pb-16 text-center backdrop-blur-[2px] sm:px-8 sm:pt-10 sm:pb-16">
@@ -59,6 +65,7 @@ export default function App() {
 
       <AmbientMusic />
 
+      <MySelfModal open={mySelfOpen} onClose={() => setMySelfOpen(false)} />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
       <ProjectModal
         project={selectedProject}
