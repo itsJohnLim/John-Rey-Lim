@@ -120,7 +120,7 @@ const ROW_1_TRIPLED = [...ROW_1, ...ROW_1, ...ROW_1];
 const ROW_2_TRIPLED = [...ROW_2, ...ROW_2, ...ROW_2];
 
 const getCertSrc = (file: string) =>
-  `${import.meta.env.BASE_URL}assets/certificates/${file}`;
+  `${import.meta.env.BASE_URL}assets/certificates/${file}?v=2`;
 
 export function MarqueeSection() {
   const sectionRef = useRef<HTMLElement>(null);
