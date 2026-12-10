@@ -51,7 +51,7 @@ export default function App() {
         />
       </main>
 
-      <footer className="relative z-10 border-t border-[#D7E2EA]/12 bg-[#0C0C0C]/40 px-5 pt-8 pb-16 text-center backdrop-blur-[2px] sm:px-8 sm:pt-10 sm:pb-16">
+      <footer className="relative z-10 border-t border-[#D7E2EA]/12 bg-[#0C0C0C] px-5 pt-8 pb-16 text-center sm:px-8 sm:pt-10 sm:pb-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-1.5">
           <p className="text-xs font-normal tracking-wide text-[#D7E2EA]/75 sm:text-sm">
             © 2026 John Rey Lim. All rights reserved.

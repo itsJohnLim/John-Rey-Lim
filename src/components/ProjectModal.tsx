@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowUpRight, BookOpen, FileCheck2, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BookOpen, Clock, FileCheck2, X } from 'lucide-react';
 import type { ProjectItem } from './ProjectsSection';
 
 interface ProjectModalProps {
@@ -92,68 +92,80 @@ export function ProjectModal({
               </button>
             </div>
 
-            <div className="mt-4 grid min-h-0 flex-1 grid-cols-1 gap-3.5 md:grid-cols-[1fr_1.55fr] md:grid-rows-1">
-              <div className="flex min-h-0 flex-col gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => onSelectMedia(project, 0)}
-                  aria-label={`Enlarge ${project.name} detail 1`}
-                  className="group h-36 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-auto md:min-h-0 md:flex-1 md:rounded-[24px]"
-                >
-                  <img
-                    src={project.col1Top}
-                    alt={`${project.name} detail 1`}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onSelectMedia(project, 1)}
-                  aria-label={`Enlarge ${project.name} detail 2`}
-                  className="group h-36 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-auto md:min-h-0 md:flex-1 md:rounded-[24px]"
-                >
-                  <img
-                    src={project.col1Bottom}
-                    alt={`${project.name} detail 2`}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </button>
+            {project.comingSoon ? (
+              <div className="mt-4 flex min-h-[280px] flex-1 flex-col items-center justify-center gap-3 rounded-[24px] border border-[#D7E2EA]/15 bg-[#121417] px-6 py-12 text-center">
+                <Clock className="h-10 w-10 text-[#D7E2EA]/45" aria-hidden="true" />
+                <p className="hero-heading text-3xl font-black uppercase tracking-tight sm:text-5xl">
+                  Coming Soon
+                </p>
+                <p className="max-w-md text-xs font-light leading-relaxed text-[#D7E2EA]/65 sm:text-sm">
+                  Full visuals and live case study details for {project.name} are coming soon.
+                </p>
               </div>
-              {project.col2IsVideo ? (
-                <button
-                  type="button"
-                  onClick={() => onSelectMedia(project, 2)}
-                  aria-label={`Enlarge ${project.name} video showcase`}
-                  className="group h-44 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-full md:min-h-0 md:rounded-[24px]"
-                >
-                  <video
-                    src={project.col2Tall}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    aria-label={`${project.name} video showcase`}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => onSelectMedia(project, 2)}
-                  aria-label={`Enlarge ${project.name} showcase`}
-                  className="group h-44 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-full md:min-h-0 md:rounded-[24px]"
-                >
-                  <img
-                    src={project.col2Tall}
-                    alt={`${project.name} showcase`}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </button>
-              )}
-            </div>
+            ) : (
+              <div className="mt-4 grid min-h-0 flex-1 grid-cols-1 gap-3.5 md:grid-cols-[1fr_1.55fr] md:grid-rows-1">
+                <div className="flex min-h-0 flex-col gap-3.5">
+                  <button
+                    type="button"
+                    onClick={() => onSelectMedia(project, 0)}
+                    aria-label={`Enlarge ${project.name} detail 1`}
+                    className="group h-36 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-auto md:min-h-0 md:flex-1 md:rounded-[24px]"
+                  >
+                    <img
+                      src={project.col1Top}
+                      alt={`${project.name} detail 1`}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSelectMedia(project, 1)}
+                    aria-label={`Enlarge ${project.name} detail 2`}
+                    className="group h-36 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-auto md:min-h-0 md:flex-1 md:rounded-[24px]"
+                  >
+                    <img
+                      src={project.col1Bottom}
+                      alt={`${project.name} detail 2`}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </button>
+                </div>
+                {project.col2IsVideo ? (
+                  <button
+                    type="button"
+                    onClick={() => onSelectMedia(project, 2)}
+                    aria-label={`Enlarge ${project.name} video showcase`}
+                    className="group h-44 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-full md:min-h-0 md:rounded-[24px]"
+                  >
+                    <video
+                      src={project.col2Tall}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      aria-label={`${project.name} video showcase`}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onSelectMedia(project, 2)}
+                    aria-label={`Enlarge ${project.name} showcase`}
+                    className="group h-44 w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] md:h-full md:min-h-0 md:rounded-[24px]"
+                  >
+                    <img
+                      src={project.col2Tall}
+                      alt={`${project.name} showcase`}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </button>
+                )}
+              </div>
+            )}
 
             {actionNotice && (
               <p className="mt-3 shrink-0 rounded-xl border border-[#D7E2EA]/20 bg-[#141619] px-4 py-2 text-xs text-[#D7E2EA]/85">

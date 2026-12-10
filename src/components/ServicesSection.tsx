@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, Workflow } from 'lucide-react';
+import { ArrowLeft, Clock, Workflow } from 'lucide-react';
 import { FadeIn } from './FadeIn';
 
 interface ServiceItem {
@@ -65,7 +65,7 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="bg-transparent px-5 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-12 md:px-10 md:pt-12 md:pb-14"
+      className="bg-[linear-gradient(180deg,transparent_0%,#0C0C0C_96px,#0C0C0C_100%)] px-5 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-12 md:px-10 md:pt-12 md:pb-14"
     >
       <FadeIn delay={0} y={40}>
         <h2
@@ -117,11 +117,24 @@ export function ServicesSection() {
                     image: service.processImage,
                   })
                 }
-                aria-label={`View workflow process for ${service.name}`}
+                aria-label={
+                  service.processImage
+                    ? `View workflow process for ${service.name}`
+                    : `${service.name} workflow coming soon`
+                }
                 className="download-cv-btn inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 self-start whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-white transition-transform duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:ml-auto sm:self-center sm:px-6 sm:py-3"
               >
-                <Workflow className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>MY PROCESS</span>
+                {service.processImage ? (
+                  <>
+                    <Workflow className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>MY PROCESS</span>
+                  </>
+                ) : (
+                  <>
+                    <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>COMING SOON</span>
+                  </>
+                )}
               </button>
             </div>
           </FadeIn>
@@ -185,12 +198,12 @@ export function ServicesSection() {
                   />
                 ) : (
                   <div className="flex min-h-[240px] w-full flex-col items-center justify-center gap-3 px-6 py-12 text-center">
-                    <Workflow className="h-9 w-9 text-[#D7E2EA]/40" aria-hidden="true" />
-                    <p className="text-sm font-medium uppercase tracking-widest text-[#D7E2EA]/75">
-                      Workflow diagram coming soon
+                    <Clock className="h-9 w-9 text-[#D7E2EA]/45" aria-hidden="true" />
+                    <p className="hero-heading text-2xl font-black uppercase tracking-tight sm:text-3xl">
+                      Coming Soon
                     </p>
-                    <p className="max-w-md text-xs font-light leading-relaxed text-[#D7E2EA]/55 sm:text-sm">
-                      The workflow visual for {activeProcess.name} has not been attached yet.
+                    <p className="max-w-md text-xs font-light leading-relaxed text-[#D7E2EA]/60 sm:text-sm">
+                      The workflow visual for {activeProcess.name} is coming soon.
                     </p>
                   </div>
                 )}

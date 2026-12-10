@@ -11,6 +11,7 @@ export interface ProjectItem {
   col1Bottom: string;
   col2Tall: string;
   col2IsVideo?: boolean;
+  comingSoon?: boolean;
   tags?: string;
   hasBookActions?: boolean;
   publishedBookUrl?: string;
@@ -39,27 +40,23 @@ export const PROJECTS: ProjectItem[] = [
     number: '02',
     name: 'Aura Brand Identity',
     category: 'Personal',
-    col1Top:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
-    col1Bottom:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
-    col2Tall:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+    col1Top: '',
+    col1Bottom: '',
+    col2Tall: '',
+    comingSoon: true,
     summary:
-      'Sculptural material study, tactile 3D product renders, and cohesive visual identity system for Aura.',
+      'Cohesive editorial book layout & brand identity showcase currently in preparation.',
   },
   {
     number: '03',
     name: 'Solaris Digital',
     category: 'Client',
-    col1Top:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
-    col1Bottom:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
-    col2Tall:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85',
+    col1Top: '',
+    col1Bottom: '',
+    col2Tall: '',
+    comingSoon: true,
     summary:
-      'Photorealistic architectural lighting, kinetic web design, and bespoke 3D assets crafted for Solaris Digital.',
+      'Editorial layout system and bespoke visual deliverables currently in preparation.',
   },
 ];
 
@@ -69,12 +66,10 @@ export const VIDEO_EDITING_PROJECTS: ProjectItem[] = [
     name: 'YouTube Documentary Cut',
     category: 'Client',
     tags: 'Storytelling · Pacing · Color Grading',
-    col1Top:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
-    col1Bottom:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
-    col2Tall:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+    col1Top: '',
+    col1Bottom: '',
+    col2Tall: '',
+    comingSoon: true,
     summary:
       'Long-form YouTube narrative editing with retention pacing, B-roll layering, sound design, and cinematic color grading.',
   },
@@ -83,12 +78,10 @@ export const VIDEO_EDITING_PROJECTS: ProjectItem[] = [
     name: 'Short-Form Reels & TikTok',
     category: 'Client',
     tags: 'Hooks · Dynamic Captions · Motion',
-    col1Top:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
-    col1Bottom:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
-    col2Tall:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85',
+    col1Top: '',
+    col1Bottom: '',
+    col2Tall: '',
+    comingSoon: true,
     summary:
       'High-retention vertical edits built for Instagram Reels, TikTok, and YouTube Shorts with animated captions and punchy transitions.',
   },
@@ -97,12 +90,10 @@ export const VIDEO_EDITING_PROJECTS: ProjectItem[] = [
     name: 'Brand Commercial Spotlight',
     category: 'Client',
     tags: 'Sound Design · Rhythm · Color',
-    col1Top:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
-    col1Bottom:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
-    col2Tall:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
+    col1Top: '',
+    col1Bottom: '',
+    col2Tall: '',
+    comingSoon: true,
     summary:
       'Beat-synced promotional edit featuring crisp motion graphics, clean audio mixing, and cohesive brand storytelling.',
   },
@@ -165,69 +156,88 @@ function StickyProjectCard({
           </div>
         </div>
 
-        {/* Bottom Row: 40% / 60% Image Grid */}
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:mt-6 sm:gap-4 md:grid-cols-[2fr_3fr] md:items-stretch">
-          <div className="flex flex-col gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={() => onSelectMedia(project, 0)}
-              aria-label={`Enlarge ${project.name} preview 1`}
-              className="group w-full cursor-pointer overflow-hidden rounded-[40px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:rounded-[50px] md:rounded-[60px]"
-              style={{ height: 'clamp(120px, 14vw, 200px)' }}
-            >
-              <img
-                src={project.col1Top}
-                alt={`${project.name} preview 1`}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectMedia(project, 1)}
-              aria-label={`Enlarge ${project.name} preview 2`}
-              className="group w-full cursor-pointer overflow-hidden rounded-[40px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:rounded-[50px] md:rounded-[60px]"
-              style={{ height: 'clamp(145px, 19vw, 285px)' }}
-            >
-              <img
-                src={project.col1Bottom}
-                alt={`${project.name} preview 2`}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            </button>
-          </div>
-
+        {/* Bottom Row: Coming Soon placeholder or 40% / 60% Image Grid */}
+        {project.comingSoon ? (
           <button
             type="button"
-            onClick={() => onSelectMedia(project, 2)}
-            aria-label={`Enlarge ${project.name} main showcase`}
-            className="group h-[190px] w-full cursor-pointer overflow-hidden rounded-[40px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:h-[220px] sm:rounded-[50px] md:h-full md:rounded-[60px]"
+            onClick={() => onSelectProject(project)}
+            aria-label={`Open live project preview for ${project.name}`}
+            className="mt-4 flex min-h-[260px] w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-[32px] border border-[#D7E2EA]/15 bg-[#121417] px-6 py-10 text-center transition-colors duration-200 hover:border-[#D7E2EA]/40 hover:bg-[#16191D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:mt-6 sm:min-h-[340px] sm:rounded-[40px]"
           >
-            {project.col2IsVideo ? (
-              <video
-                src={project.col2Tall}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                aria-label={`${project.name} video showcase`}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            ) : (
-              <img
-                src={project.col2Tall}
-                alt={`${project.name} main showcase`}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            )}
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D7E2EA]/50">
+              {project.number} · {project.category}
+            </span>
+            <p className="hero-heading text-2xl font-black uppercase tracking-tight sm:text-4xl">
+              Coming Soon
+            </p>
+            <p className="max-w-md text-xs font-light leading-relaxed text-[#D7E2EA]/60 sm:text-sm">
+              Showcase media for {project.name} is being prepared.
+            </p>
           </button>
-        </div>
+        ) : (
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:mt-6 sm:gap-4 md:grid-cols-[2fr_3fr] md:items-stretch">
+            <div className="flex flex-col gap-3 sm:gap-4">
+              <button
+                type="button"
+                onClick={() => onSelectMedia(project, 0)}
+                aria-label={`Enlarge ${project.name} preview 1`}
+                className="group w-full cursor-pointer overflow-hidden rounded-[40px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:rounded-[50px] md:rounded-[60px]"
+                style={{ height: 'clamp(120px, 14vw, 200px)' }}
+              >
+                <img
+                  src={project.col1Top}
+                  alt={`${project.name} preview 1`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectMedia(project, 1)}
+                aria-label={`Enlarge ${project.name} preview 2`}
+                className="group w-full cursor-pointer overflow-hidden rounded-[40px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:rounded-[50px] md:rounded-[60px]"
+                style={{ height: 'clamp(145px, 19vw, 285px)' }}
+              >
+                <img
+                  src={project.col1Bottom}
+                  alt={`${project.name} preview 2`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onSelectMedia(project, 2)}
+              aria-label={`Enlarge ${project.name} main showcase`}
+              className="group h-[190px] w-full cursor-pointer overflow-hidden rounded-[40px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:h-[220px] sm:rounded-[50px] md:h-full md:rounded-[60px]"
+            >
+              {project.col2IsVideo ? (
+                <video
+                  src={project.col2Tall}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={`${project.name} video showcase`}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              ) : (
+                <img
+                  src={project.col2Tall}
+                  alt={`${project.name} main showcase`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              )}
+            </button>
+          </div>
+        )}
       </motion.article>
     </div>
   );
@@ -276,67 +286,86 @@ function DesktopProjectCard({
           </div>
         </div>
 
-        {/* Bottom Row: 40% / 60% Image Grid */}
-        <div className="mt-4 grid grid-cols-[2fr_3fr] items-stretch gap-3">
-          <div className="flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => onSelectMedia(project, 0)}
-              aria-label={`Enlarge ${project.name} preview 1`}
-              className="group h-[108px] w-full cursor-pointer overflow-hidden rounded-[24px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] xl:h-[126px] xl:rounded-[28px]"
-            >
-              <img
-                src={project.col1Top}
-                alt={`${project.name} preview 1`}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectMedia(project, 1)}
-              aria-label={`Enlarge ${project.name} preview 2`}
-              className="group h-[148px] w-full cursor-pointer overflow-hidden rounded-[24px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] xl:h-[172px] xl:rounded-[28px]"
-            >
-              <img
-                src={project.col1Bottom}
-                alt={`${project.name} preview 2`}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            </button>
-          </div>
-
+        {/* Bottom Row: Coming Soon placeholder or 40% / 60% Image Grid */}
+        {project.comingSoon ? (
           <button
             type="button"
-            onClick={() => onSelectMedia(project, 2)}
-            aria-label={`Enlarge ${project.name} main showcase`}
-            className="group h-[268px] w-full cursor-pointer overflow-hidden rounded-[24px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] xl:h-[310px] xl:rounded-[28px]"
+            onClick={() => onSelectProject(project)}
+            aria-label={`Open live project preview for ${project.name}`}
+            className="mt-4 flex h-[268px] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[24px] border border-[#D7E2EA]/15 bg-[#121417] px-6 text-center transition-colors duration-200 hover:border-[#D7E2EA]/40 hover:bg-[#16191D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] xl:h-[310px] xl:rounded-[28px]"
           >
-            {project.col2IsVideo ? (
-              <video
-                src={project.col2Tall}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                aria-label={`${project.name} video showcase`}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            ) : (
-              <img
-                src={project.col2Tall}
-                alt={`${project.name} main showcase`}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            )}
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D7E2EA]/50">
+              {project.number} · {project.category}
+            </span>
+            <p className="hero-heading text-2xl font-black uppercase tracking-tight xl:text-3xl">
+              Coming Soon
+            </p>
+            <p className="max-w-xs text-xs font-light leading-relaxed text-[#D7E2EA]/60">
+              Showcase media for {project.name} is being prepared.
+            </p>
           </button>
-        </div>
+        ) : (
+          <div className="mt-4 grid grid-cols-[2fr_3fr] items-stretch gap-3">
+            <div className="flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={() => onSelectMedia(project, 0)}
+                aria-label={`Enlarge ${project.name} preview 1`}
+                className="group h-[108px] w-full cursor-pointer overflow-hidden rounded-[24px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] xl:h-[126px] xl:rounded-[28px]"
+              >
+                <img
+                  src={project.col1Top}
+                  alt={`${project.name} preview 1`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectMedia(project, 1)}
+                aria-label={`Enlarge ${project.name} preview 2`}
+                className="group h-[148px] w-full cursor-pointer overflow-hidden rounded-[24px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] xl:h-[172px] xl:rounded-[28px]"
+              >
+                <img
+                  src={project.col1Bottom}
+                  alt={`${project.name} preview 2`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onSelectMedia(project, 2)}
+              aria-label={`Enlarge ${project.name} main showcase`}
+              className="group h-[268px] w-full cursor-pointer overflow-hidden rounded-[24px] bg-[#161616] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] xl:h-[310px] xl:rounded-[28px]"
+            >
+              {project.col2IsVideo ? (
+                <video
+                  src={project.col2Tall}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={`${project.name} video showcase`}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              ) : (
+                <img
+                  src={project.col2Tall}
+                  alt={`${project.name} main showcase`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              )}
+            </button>
+          </div>
+        )}
       </article>
     </FadeIn>
   );
@@ -417,7 +446,7 @@ export function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative z-10 bg-transparent px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-16 md:px-10 md:pt-12 md:pb-20"
+      className="relative z-10 bg-[#0C0C0C] px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-16 md:px-10 md:pt-12 md:pb-20"
     >
       <FadeIn delay={0} y={40}>
         <h2
