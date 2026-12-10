@@ -26,6 +26,7 @@ interface FilmFrameMeta {
 
 const BASE = import.meta.env.BASE_URL;
 const MY_SELF_AUDIO_SRC = `${BASE}assets/aistudio/Ben_Ben_Saranggola_Piano_Cover_Tutorial_by_Carlo_Pianister_75a399c9.mp3`;
+const MY_SELF_BG_GIF = `${BASE}assets/aistudio/Animate_grass_and_kite_loop_1fbfea13_dae5603e.gif`;
 const MY_SELF_MUSIC_VOLUME = 0.24;
 
 const FILM_FRAMES: FilmFrameMeta[] = [
@@ -1055,10 +1056,22 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Johnchrome 35mm interactive self portrait strip"
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-[#f6f6f6] text-[#141414] select-none"
+      className="fixed inset-0 z-50 flex flex-col justify-between bg-[#eef0ec] text-[#141414] select-none"
     >
+      {/* Animated kite & meadow GIF background at reduced brightness */}
+      <img
+        src={MY_SELF_BG_GIF}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-[0.42] brightness-[0.65] saturate-[0.88]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-[#f3f4f1]/62 via-[#e7ebe6]/25 to-[#f3f4f1]/72"
+      />
+
       {/* Isolated WebGL canvas host */}
-      <div ref={mountRef} className="absolute inset-0 z-0 overflow-hidden" />
+      <div ref={mountRef} className="absolute inset-0 z-[1] overflow-hidden" />
 
       {/* Top HUD Bar */}
       <header className="pointer-events-none relative z-10 flex items-center justify-between px-6 pt-6 sm:px-9 sm:pt-8">
