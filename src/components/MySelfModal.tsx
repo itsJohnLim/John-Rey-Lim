@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowLeft, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 interface MySelfModalProps {
   open: boolean;
@@ -20,6 +21,7 @@ interface FilmFrameMeta {
   imagePath: string;
   backdropTint: [string, string];
   tintAccent: string;
+  isFullPhoto?: boolean;
 }
 
 const BASE = import.meta.env.BASE_URL;
@@ -31,27 +33,29 @@ const FILM_FRAMES: FilmFrameMeta[] = [
     id: 1,
     frameLabel: '24',
     subLabel: '24A',
-    mood: 'STILL FRAME',
-    caption: 'Calm focus before the first sketch hits paper.',
+    mood: 'COMPANY MILESTONE AWARD',
+    caption: 'Rockstar award & Certificate of Completion — proud milestone.',
     iso: 'ISO 400',
     aperture: 'F/2',
     shutter: '1/125',
-    imagePath: `${BASE}assets/aistudio/rest_52ca3983.png`,
+    imagePath: `${BASE}assets/aistudio/2026-12-09_19_15_29.033_0800_77782636.jpg`,
     backdropTint: ['#e1e4de', '#c6cac3'],
     tintAccent: '#d6d9d2',
+    isFullPhoto: true,
   },
   {
     id: 2,
     frameLabel: '25',
     subLabel: '25A',
-    mood: 'SIDE GLANCE',
-    caption: 'Spotting subtle layout details others miss.',
+    mood: 'CHILL AND FOOD',
+    caption: 'Good company, comfort food, and relaxed moments off the clock.',
     iso: 'ISO 400',
     aperture: 'F/2',
     shutter: '1/125',
-    imagePath: `${BASE}assets/aistudio/winkl_91fdc59f.png`,
+    imagePath: `${BASE}assets/aistudio/IMG_20260219_191443_954.remini-enhanced_1e9160a1.jpg`,
     backdropTint: ['#dde1dc', '#c2c7c0'],
     tintAccent: '#cfd5cd',
+    isFullPhoto: true,
   },
   {
     id: 3,
@@ -163,7 +167,7 @@ const SEG_W = 2.74;
 const SEG_H = 2.02;
 const SEG_COLS = 28;
 const SEG_ROWS = 10;
-const INITIAL_INDEX = 2; // Opens centered on frame 03 / 10 (flanked left & right by B&W frames)
+const INITIAL_INDEX = 0; // Opens centered on frame 01 / 10 COMPANY MILESTONE AWARD
 
 function evalWaveY(wx: number, t: number): number {
   return Math.sin(wx * 0.56 + t * 0.42) * 0.23 + Math.cos(wx * 0.29 - t * 0.22) * 0.08;
@@ -255,76 +259,107 @@ function buildFilmSegmentTexture(
   ctx.rect(imgX, imgY, imgW, imgH);
   ctx.clip();
 
-  // Studio paper backdrop gradient inside frame
-  const bgGrad = ctx.createRadialGradient(
-    imgX + imgW * 0.5,
-    imgY + imgH * 0.44,
-    30,
-    imgX + imgW * 0.5,
-    imgY + imgH * 0.5,
-    imgW * 0.72,
-  );
-  bgGrad.addColorStop(0, frame.backdropTint[0]);
-  bgGrad.addColorStop(1, frame.backdropTint[1]);
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(imgX, imgY, imgW, imgH);
-
-  // Minimal dark studio crewneck shoulders + neck anchor behind portrait head
   const centerX = imgX + imgW * 0.5;
-  const shoulderTopY = imgY + imgH * 0.78;
 
-  // Neck shadow & tone
-  const neckW = 104;
-  const neckGrad = ctx.createLinearGradient(0, shoulderTopY - 70, 0, shoulderTopY + 38);
-  neckGrad.addColorStop(0, '#c89275');
-  neckGrad.addColorStop(0.55, '#dfb096');
-  neckGrad.addColorStop(1, '#c38c70');
-  ctx.fillStyle = neckGrad;
-  ctx.beginPath();
-  ctx.moveTo(centerX - neckW * 0.48, shoulderTopY - 62);
-  ctx.lineTo(centerX + neckW * 0.48, shoulderTopY - 62);
-  ctx.lineTo(centerX + neckW * 0.58, shoulderTopY + 34);
-  ctx.lineTo(centerX - neckW * 0.58, shoulderTopY + 34);
-  ctx.closePath();
-  ctx.fill();
+  if (frame.isFullPhoto) {
+    ctx.fillStyle = '#181818';
+    ctx.fillRect(imgX, imgY, imgW, imgH);
 
-  // Dark crewneck shirt silhouette at bottom of studio frame (matches reference framing)
-  const teeGrad = ctx.createLinearGradient(centerX - 240, shoulderTopY, centerX + 240, imgY + imgH);
-  teeGrad.addColorStop(0, '#1f2023');
-  teeGrad.addColorStop(0.5, '#121315');
-  teeGrad.addColorStop(1, '#09090a');
-  ctx.fillStyle = teeGrad;
-  ctx.beginPath();
-  ctx.moveTo(centerX - 285, imgY + imgH + 10);
-  ctx.quadraticCurveTo(centerX - 235, shoulderTopY + 8, centerX - 78, shoulderTopY - 6);
-  ctx.quadraticCurveTo(centerX, shoulderTopY + 42, centerX + 78, shoulderTopY - 6);
-  ctx.quadraticCurveTo(centerX + 235, shoulderTopY + 8, centerX + 285, imgY + imgH + 10);
-  ctx.closePath();
-  ctx.fill();
+    if (portraitImg && portraitImg.naturalWidth > 0) {
+      const photoAspect = portraitImg.naturalWidth / (portraitImg.naturalHeight || 1);
+      const apertureAspect = imgW / imgH;
 
-  // Crewneck collar rib highlight
-  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-  ctx.lineWidth = 7;
-  ctx.beginPath();
-  ctx.moveTo(centerX - 78, shoulderTopY - 4);
-  ctx.quadraticCurveTo(centerX, shoulderTopY + 44, centerX + 78, shoulderTopY - 4);
-  ctx.stroke();
+      let drawW: number;
+      let drawH: number;
+      let drawX: number;
+      let drawY: number;
 
-  // Draw John Rey portrait centered and nicely scaled for 35mm close-up
-  if (portraitImg) {
-    const targetH = imgH * 0.84;
-    const aspect = portraitImg.naturalWidth / (portraitImg.naturalHeight || 1);
-    const drawH = targetH;
-    const drawW = drawH * aspect;
-    const drawX = centerX - drawW * 0.5;
-    const drawY = imgY + imgH * 0.04;
+      if (photoAspect > apertureAspect) {
+        drawH = imgH;
+        drawW = drawH * photoAspect;
+        drawX = imgX - (drawW - imgW) * 0.5;
+        drawY = imgY;
+      } else {
+        drawW = imgW;
+        drawH = drawW / photoAspect;
+        drawX = imgX;
+        // Bias crop slightly upper-middle so head, trophy, and certificate stay framed
+        drawY = imgY - (drawH - imgH) * 0.34;
+      }
 
-    ctx.save();
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.16)';
-    ctx.shadowBlur = 22;
-    ctx.shadowOffsetY = 8;
-    ctx.drawImage(portraitImg, drawX, drawY, drawW, drawH);
-    ctx.restore();
+      ctx.drawImage(portraitImg, drawX, drawY, drawW, drawH);
+    }
+  } else {
+    // Studio paper backdrop gradient inside frame
+    const bgGrad = ctx.createRadialGradient(
+      imgX + imgW * 0.5,
+      imgY + imgH * 0.44,
+      30,
+      imgX + imgW * 0.5,
+      imgY + imgH * 0.5,
+      imgW * 0.72,
+    );
+    bgGrad.addColorStop(0, frame.backdropTint[0]);
+    bgGrad.addColorStop(1, frame.backdropTint[1]);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(imgX, imgY, imgW, imgH);
+
+    // Minimal dark studio crewneck shoulders + neck anchor behind portrait head
+    const shoulderTopY = imgY + imgH * 0.78;
+
+    // Neck shadow & tone
+    const neckW = 104;
+    const neckGrad = ctx.createLinearGradient(0, shoulderTopY - 70, 0, shoulderTopY + 38);
+    neckGrad.addColorStop(0, '#c89275');
+    neckGrad.addColorStop(0.55, '#dfb096');
+    neckGrad.addColorStop(1, '#c38c70');
+    ctx.fillStyle = neckGrad;
+    ctx.beginPath();
+    ctx.moveTo(centerX - neckW * 0.48, shoulderTopY - 62);
+    ctx.lineTo(centerX + neckW * 0.48, shoulderTopY - 62);
+    ctx.lineTo(centerX + neckW * 0.58, shoulderTopY + 34);
+    ctx.lineTo(centerX - neckW * 0.58, shoulderTopY + 34);
+    ctx.closePath();
+    ctx.fill();
+
+    // Dark crewneck shirt silhouette at bottom of studio frame (matches reference framing)
+    const teeGrad = ctx.createLinearGradient(centerX - 240, shoulderTopY, centerX + 240, imgY + imgH);
+    teeGrad.addColorStop(0, '#1f2023');
+    teeGrad.addColorStop(0.5, '#121315');
+    teeGrad.addColorStop(1, '#09090a');
+    ctx.fillStyle = teeGrad;
+    ctx.beginPath();
+    ctx.moveTo(centerX - 285, imgY + imgH + 10);
+    ctx.quadraticCurveTo(centerX - 235, shoulderTopY + 8, centerX - 78, shoulderTopY - 6);
+    ctx.quadraticCurveTo(centerX, shoulderTopY + 42, centerX + 78, shoulderTopY - 6);
+    ctx.quadraticCurveTo(centerX + 235, shoulderTopY + 8, centerX + 285, imgY + imgH + 10);
+    ctx.closePath();
+    ctx.fill();
+
+    // Crewneck collar rib highlight
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(centerX - 78, shoulderTopY - 4);
+    ctx.quadraticCurveTo(centerX, shoulderTopY + 44, centerX + 78, shoulderTopY - 4);
+    ctx.stroke();
+
+    // Draw John Rey portrait centered and nicely scaled for 35mm close-up
+    if (portraitImg) {
+      const targetH = imgH * 0.84;
+      const aspect = portraitImg.naturalWidth / (portraitImg.naturalHeight || 1);
+      const drawH = targetH;
+      const drawW = drawH * aspect;
+      const drawX = centerX - drawW * 0.5;
+      const drawY = imgY + imgH * 0.04;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.16)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 8;
+      ctx.drawImage(portraitImg, drawX, drawY, drawW, drawH);
+      ctx.restore();
+    }
   }
 
   // Subtle 35mm optical vignette + matte inner gate shadow
@@ -436,7 +471,7 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
 export function MySelfModal({ open, onClose }: MySelfModalProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(INITIAL_INDEX);
-  const [isZoomed, setIsZoomed] = useState(false);
+  const [inspectedIndex, setInspectedIndex] = useState<number | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
 
   // Mutable controls bridged cleanly to Three.js render loop
@@ -449,18 +484,21 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
     lastStepMs: 0,
     pointerNdcX: 0,
     pointerNdcY: 0,
-    zoomed: false,
+    inspected: null as number | null,
     activeIdx: INITIAL_INDEX,
   });
 
   useEffect(() => {
-    controlRef.current.zoomed = isZoomed;
-  }, [isZoomed]);
+    controlRef.current.inspected = inspectedIndex;
+  }, [inspectedIndex]);
 
   const jumpToFrame = (idx: number) => {
     const clamped = Math.max(0, Math.min(FILM_FRAMES.length - 1, idx));
     controlRef.current.targetScroll = clamped * SEG_W;
     setHasInteracted(true);
+    if (controlRef.current.inspected !== null) {
+      setInspectedIndex(clamped);
+    }
   };
 
   // Auto-play Ben&Ben - Saranggola piano cover while MY SELF window is open (no Music On/Off UI)
@@ -528,25 +566,39 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
     controlRef.current.currentScroll = INITIAL_INDEX * SEG_W;
     controlRef.current.activeIdx = INITIAL_INDEX;
     setActiveIndex(INITIAL_INDEX);
-    setIsZoomed(false);
+    setInspectedIndex(null);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (controlRef.current.zoomed) {
-          setIsZoomed(false);
+        if (controlRef.current.inspected !== null) {
+          setInspectedIndex(null);
         } else {
           onClose();
         }
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        const next = Math.min(FILM_FRAMES.length - 1, controlRef.current.activeIdx + 1);
+        const current =
+          controlRef.current.inspected !== null
+            ? controlRef.current.inspected
+            : controlRef.current.activeIdx;
+        const next = Math.min(FILM_FRAMES.length - 1, current + 1);
         controlRef.current.targetScroll = next * SEG_W;
         setHasInteracted(true);
+        if (controlRef.current.inspected !== null) {
+          setInspectedIndex(next);
+        }
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        const prev = Math.max(0, controlRef.current.activeIdx - 1);
+        const current =
+          controlRef.current.inspected !== null
+            ? controlRef.current.inspected
+            : controlRef.current.activeIdx;
+        const prev = Math.max(0, current - 1);
         controlRef.current.targetScroll = prev * SEG_W;
         setHasInteracted(true);
+        if (controlRef.current.inspected !== null) {
+          setInspectedIndex(prev);
+        }
       }
     };
 
@@ -673,6 +725,7 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
       };
 
       const mesh = new THREE.Mesh(geometry, material);
+      mesh.frustumCulled = false;
       mesh.userData.frameIndex = i;
       filmGroup.add(mesh);
       clickableMeshes.push(mesh);
@@ -723,7 +776,17 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
 
     const onPointerMove = (e: PointerEvent) => {
       updateNdc(e.clientX, e.clientY);
-      if (!controlRef.current.isDragging) return;
+      if (!controlRef.current.isDragging) {
+        if (controlRef.current.inspected === null) {
+          const rect = renderer.domElement.getBoundingClientRect();
+          pointerVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointerVec.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointerVec, camera);
+          const hits = raycaster.intersectObjects(clickableMeshes, false);
+          renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+        }
+        return;
+      }
       const dx = e.clientX - controlRef.current.lastPointerX;
       controlRef.current.lastPointerX = e.clientX;
       controlRef.current.dragDistance += Math.abs(dx);
@@ -737,8 +800,8 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
       controlRef.current.isDragging = false;
       renderer.domElement.style.cursor = 'grab';
 
-      // Click without drag: center clicked frame (or toggle zoom if already center)
-      if (controlRef.current.dragDistance < 6) {
+      // Click without drag: center clicked frame and open original image pop-up immediately
+      if (controlRef.current.inspected === null && controlRef.current.dragDistance < 12) {
         const rect = renderer.domElement.getBoundingClientRect();
         pointerVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointerVec.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -746,14 +809,10 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
         const hits = raycaster.intersectObjects(clickableMeshes, false);
         if (hits.length > 0) {
           const clickedIdx = hits[0].object.userData.frameIndex as number;
-          if (clickedIdx === controlRef.current.activeIdx) {
-            setIsZoomed((prev) => !prev);
-          } else {
-            controlRef.current.targetScroll = clickedIdx * SEG_W;
-            setIsZoomed(false);
-          }
+          controlRef.current.targetScroll = clickedIdx * SEG_W;
+          setInspectedIndex(clickedIdx);
         }
-      } else {
+      } else if (controlRef.current.dragDistance >= 12) {
         // Gentle snap toward nearest frame after drag release
         const snappedIdx = Math.max(
           0,
@@ -875,7 +934,7 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
       // Responsive camera framing (adjust slightly for narrow portrait mobile screens)
       const aspect = camera.aspect || 1.6;
       const baseZ = aspect < 1 ? 7.6 : aspect < 1.3 ? 6.2 : 5.45;
-      const targetCamZ = controlRef.current.zoomed ? baseZ * 0.72 : baseZ;
+      const targetCamZ = baseZ;
       const targetCamX = controlRef.current.pointerNdcX * 0.22;
       const targetCamY = 0.04 + controlRef.current.pointerNdcY * 0.12;
 
@@ -950,6 +1009,8 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
 
         pos.needsUpdate = true;
         norm.needsUpdate = true;
+        seg.geometry.computeBoundingSphere();
+        seg.geometry.computeBoundingBox();
       }
 
       renderer.render(scene, camera);
@@ -983,6 +1044,8 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
   if (!open) return null;
 
   const currentFrame = FILM_FRAMES[activeIndex] ?? FILM_FRAMES[0];
+  const inspectedFrame =
+    inspectedIndex !== null ? FILM_FRAMES[inspectedIndex] ?? null : null;
   const formattedCount = `${String(currentFrame.id).padStart(2, '0')} / ${String(
     FILM_FRAMES.length,
   ).padStart(2, '0')}`;
@@ -1018,15 +1081,11 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
         </button>
       </header>
 
-      {/* Subtle centered caption when zoomed or first-glance hint */}
+      {/* First-glance interaction hint */}
       <div className="pointer-events-none relative z-10 flex flex-col items-center px-6 text-center">
-        {isZoomed ? (
-          <p className="max-w-md bg-[#f6f6f6]/90 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#141414]/75 sm:text-xs">
-            {currentFrame.caption}
-          </p>
-        ) : !hasInteracted ? (
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#141414]/38 sm:text-[11px]">
-            Drag, scroll, or click any frame to inspect
+        {!hasInteracted && inspectedIndex === null ? (
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#141414]/42 sm:text-[11px]">
+            Drag, scroll, or click any frame to open
           </p>
         ) : null}
       </div>
@@ -1065,6 +1124,125 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
           {currentFrame.iso} · {currentFrame.aperture} · {currentFrame.shutter}
         </div>
       </footer>
+
+      {/* Centered Original Photo Pop-up with Side Caption (Holmchrome reference inspect view) */}
+      <AnimatePresence>
+        {inspectedFrame && (
+          <motion.div
+            key="film-inspect-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={() => setInspectedIndex(null)}
+            className="fixed inset-0 z-30 flex items-center justify-center bg-[#f6f6f6]/96 p-5 sm:p-10"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative grid w-full max-w-7xl grid-cols-1 items-center gap-6 md:grid-cols-[220px_minmax(0,1fr)_220px] md:gap-8 lg:grid-cols-[290px_minmax(0,1fr)_290px]"
+            >
+              {/* Balanced left spacer on desktop so image stays dead-center */}
+              <div className="hidden md:block" aria-hidden="true" />
+
+              {/* Centered Original Uncropped Image */}
+              <div className="mx-auto flex max-h-[65vh] w-full max-w-2xl items-center justify-center overflow-hidden bg-[#141414] shadow-[0_24px_60px_rgba(0,0,0,0.16)] md:max-h-[76vh]">
+                {inspectedFrame.isFullPhoto ? (
+                  <img
+                    src={inspectedFrame.imagePath}
+                    alt={inspectedFrame.mood}
+                    className="max-h-[65vh] w-full object-contain md:max-h-[76vh]"
+                  />
+                ) : (
+                  <div
+                    className="flex aspect-[4/3] w-full items-center justify-center p-6"
+                    style={{
+                      background: `radial-gradient(circle at 50% 44%, ${inspectedFrame.backdropTint[0]} 0%, ${inspectedFrame.backdropTint[1]} 100%)`,
+                    }}
+                  >
+                    <img
+                      src={inspectedFrame.imagePath}
+                      alt={inspectedFrame.mood}
+                      className="max-h-[56vh] w-auto object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.18)]"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Caption Panel on the Side */}
+              <aside className="flex w-full shrink-0 flex-col justify-between gap-6 border-t border-[#141414]/14 pt-5 md:h-full md:max-h-[76vh] md:border-t-0 md:border-l md:pt-1 md:pl-7">
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#141414]/55">
+                      {String(inspectedFrame.id).padStart(2, '0')} /{' '}
+                      {String(FILM_FRAMES.length).padStart(2, '0')} · FRAME{' '}
+                      {inspectedFrame.frameLabel}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => setInspectedIndex(null)}
+                      aria-label="Back to film strip"
+                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#141414]/20 text-[#141414] transition-colors hover:bg-[#141414] hover:text-white"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <h3 className="text-lg font-bold uppercase leading-tight tracking-[0.06em] text-[#141414] sm:text-xl">
+                    {inspectedFrame.mood}
+                  </h3>
+
+                  <p className="text-sm font-normal leading-relaxed text-[#141414]/75">
+                    {inspectedFrame.caption}
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-4">
+                  <div className="border-t border-[#141414]/12 pt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#141414]/65">
+                    {inspectedFrame.iso} · {inspectedFrame.aperture} · {inspectedFrame.shutter}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setInspectedIndex(null)}
+                      className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#141414] transition-opacity hover:opacity-65"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      <span>Go Back</span>
+                    </button>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => jumpToFrame((inspectedIndex ?? 0) - 1)}
+                        disabled={(inspectedIndex ?? 0) === 0}
+                        aria-label="Previous original frame"
+                        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#141414]/20 text-[#141414] transition-opacity hover:border-[#141414]/60 disabled:cursor-default disabled:opacity-25"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => jumpToFrame((inspectedIndex ?? 0) + 1)}
+                        disabled={(inspectedIndex ?? 0) === FILM_FRAMES.length - 1}
+                        aria-label="Next original frame"
+                        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#141414]/20 text-[#141414] transition-opacity hover:border-[#141414]/60 disabled:cursor-default disabled:opacity-25"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
