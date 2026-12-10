@@ -28,8 +28,10 @@ interface FilmFrameMeta {
 
 const BASE = import.meta.env.BASE_URL;
 const MY_SELF_AUDIO_SRC = `${BASE}assets/aistudio/Ben_Ben_Saranggola_Piano_Cover_Tutorial_by_Carlo_Pianister_75a399c9.mp3`;
+const MY_SELF_CAMERA_SFX = `${BASE}assets/aistudio/irinairinafomicheva-camera-13695_2cfb785e.mp3`;
 const MY_SELF_BG_GIF = `${BASE}assets/aistudio/Animate_grass_and_kite_loop_1fbfea13_dae5603e.gif`;
 const MY_SELF_MUSIC_VOLUME = 0.24;
+const MY_SELF_CAMERA_VOLUME = 0.55;
 
 const FILM_FRAMES: FilmFrameMeta[] = [
   {
@@ -511,6 +513,8 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
   const [inspectedIndex, setInspectedIndex] = useState<number | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
 
+  const shutterAudioRef = useRef<HTMLAudioElement | null>(null);
+
   // Mutable controls bridged cleanly to Three.js render loop
   const controlRef = useRef({
     targetScroll: INITIAL_INDEX * SEG_W,
@@ -525,6 +529,13 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
     activeIdx: INITIAL_INDEX,
   });
 
+  const playCameraShutter = () => {
+    const sfx = shutterAudioRef.current;
+    if (!sfx) return;
+    sfx.currentTime = 0;
+    void sfx.play().catch(() => {});
+  };
+
   useEffect(() => {
     controlRef.current.inspected = inspectedIndex;
   }, [inspectedIndex]);
@@ -533,14 +544,20 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
     const clamped = Math.max(0, Math.min(FILM_FRAMES.length - 1, idx));
     controlRef.current.targetScroll = clamped * SEG_W;
     setHasInteracted(true);
-    if (controlRef.current.inspected !== null) {
+    if (controlRef.current.inspected !== null && clamped !== controlRef.current.inspected) {
+      playCameraShutter();
       setInspectedIndex(clamped);
     }
   };
 
-  // Auto-play Ben&Ben - Saranggola piano cover while MY SELF window is open (no Music On/Off UI)
+  // Preload camera shutter SFX & auto-play Ben&Ben - Saranggola piano cover while MY SELF window is open
   useEffect(() => {
     if (!open) return;
+
+    const shutter = new Audio(MY_SELF_CAMERA_SFX);
+    shutter.preload = 'auto';
+    shutter.volume = MY_SELF_CAMERA_VOLUME;
+    shutterAudioRef.current = shutter;
 
     const audio = new Audio(MY_SELF_AUDIO_SRC);
     audio.loop = true;
@@ -589,6 +606,11 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
       }
       audio.pause();
       audio.src = '';
+      shutter.pause();
+      shutter.src = '';
+      if (shutterAudioRef.current === shutter) {
+        shutterAudioRef.current = null;
+      }
     };
   }, [open]);
 
@@ -621,7 +643,8 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
         const next = Math.min(FILM_FRAMES.length - 1, current + 1);
         controlRef.current.targetScroll = next * SEG_W;
         setHasInteracted(true);
-        if (controlRef.current.inspected !== null) {
+        if (controlRef.current.inspected !== null && next !== controlRef.current.inspected) {
+          playCameraShutter();
           setInspectedIndex(next);
         }
       } else if (e.key === 'ArrowLeft') {
@@ -633,7 +656,8 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
         const prev = Math.max(0, current - 1);
         controlRef.current.targetScroll = prev * SEG_W;
         setHasInteracted(true);
-        if (controlRef.current.inspected !== null) {
+        if (controlRef.current.inspected !== null && prev !== controlRef.current.inspected) {
+          playCameraShutter();
           setInspectedIndex(prev);
         }
       }
@@ -847,6 +871,7 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
         if (hits.length > 0) {
           const clickedIdx = hits[0].object.userData.frameIndex as number;
           controlRef.current.targetScroll = clickedIdx * SEG_W;
+          playCameraShutter();
           setInspectedIndex(clickedIdx);
         }
       } else if (controlRef.current.dragDistance >= 12) {
