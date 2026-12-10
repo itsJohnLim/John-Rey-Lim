@@ -427,7 +427,7 @@ function buildFilmSegmentTexture(
 
   // Top rail markings
   ctx.textAlign = 'left';
-  ctx.fillText('JOHNCHROME 400', 44, 24);
+  ctx.fillText('JOHN MEMORIES 400', 44, 24);
   ctx.textAlign = 'right';
   ctx.fillText('HC-36', W - 44, 24);
 
@@ -512,6 +512,7 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
   const [activeIndex, setActiveIndex] = useState(INITIAL_INDEX);
   const [inspectedIndex, setInspectedIndex] = useState<number | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [flashKey, setFlashKey] = useState(0);
 
   const shutterAudioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -530,6 +531,7 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
   });
 
   const playCameraShutter = () => {
+    setFlashKey((k) => k + 1);
     const sfx = shutterAudioRef.current;
     if (!sfx) return;
     sfx.currentTime = 0;
@@ -626,6 +628,7 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
     controlRef.current.activeIdx = INITIAL_INDEX;
     setActiveIndex(INITIAL_INDEX);
     setInspectedIndex(null);
+    setFlashKey(0);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -1116,7 +1119,7 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Johnchrome 35mm interactive self portrait strip"
+      aria-label="John Memories 35mm interactive photo strip"
       className="fixed inset-0 z-50 flex flex-col justify-between bg-[#eef0ec] text-[#141414] select-none"
     >
       {/* Animated kite & meadow GIF background at reduced brightness */}
@@ -1138,7 +1141,7 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
       <header className="pointer-events-none relative z-10 flex items-center justify-between px-6 pt-6 sm:px-9 sm:pt-8">
         <div className="pointer-events-auto flex items-baseline gap-3">
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#141414] sm:text-sm">
-            JOHNCHROME
+            JOHN MEMORIES
           </span>
           <span className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-[#141414]/45 sm:inline">
             MY SELF · 35MM ROLL
@@ -1317,6 +1320,18 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Camera shutter flash burst on clicking/opening full view */}
+      {flashKey > 0 && (
+        <motion.div
+          key={`camera-flash-${flashKey}`}
+          aria-hidden="true"
+          initial={{ opacity: 0.94 }}
+          animate={{ opacity: 0 }}
+          transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none fixed inset-0 z-40 bg-[radial-gradient(circle_at_50%_46%,rgba(255,255,255,1)_0%,rgba(255,253,246,0.92)_48%,rgba(244,246,242,0.72)_100%)]"
+        />
+      )}
     </div>
   );
 }
