@@ -19,6 +19,7 @@ interface FilmFrameMeta {
   aperture: string;
   shutter: string;
   imagePath: string;
+  popupImagePath?: string;
   backdropTint: [string, string];
   tintAccent: string;
   isFullPhoto?: boolean;
@@ -55,6 +56,7 @@ const FILM_FRAMES: FilmFrameMeta[] = [
     aperture: 'F/2',
     shutter: '1/125',
     imagePath: `${BASE}assets/aistudio/IMG_20260219_191443_954.remini-enhanced_1e9160a1.jpg`,
+    popupImagePath: `${BASE}assets/aistudio/8_bb4a29b5.png`,
     backdropTint: ['#dde1dc', '#c2c7c0'],
     tintAccent: '#cfd5cd',
     isFullPhoto: true,
@@ -69,6 +71,7 @@ const FILM_FRAMES: FilmFrameMeta[] = [
     aperture: 'F/2',
     shutter: '1/125',
     imagePath: `${BASE}assets/aistudio/QVZoQkZ0YmlXX1IzYTQtNG1wV1JCdUdz.remini-enhanced_b776eeee.jpg`,
+    popupImagePath: `${BASE}assets/aistudio/3_19cc33b6.png`,
     backdropTint: ['#dfe3dc', '#c1c6be'],
     tintAccent: '#d8ddd4',
     isFullPhoto: true,
@@ -78,11 +81,12 @@ const FILM_FRAMES: FilmFrameMeta[] = [
     frameLabel: '27',
     subLabel: '27A',
     mood: 'HOLIDAY GATHERING',
-    caption: 'Festive season smiles with colleagues and friends by the tree.',
+    caption: 'Festive season smiles with colleagues and the CEO of the company by the tree.',
     iso: 'ISO 400',
     aperture: 'F/2.8',
     shutter: '1/250',
     imagePath: `${BASE}assets/aistudio/2_2f517765.png`,
+    popupImagePath: `${BASE}assets/aistudio/2_b0d38c4a.png`,
     backdropTint: ['#e3e2dc', '#c5c4bc'],
     tintAccent: '#dcd9cf',
     isFullPhoto: true,
@@ -128,6 +132,7 @@ const FILM_FRAMES: FilmFrameMeta[] = [
     aperture: 'F/2.8',
     shutter: '1/125',
     imagePath: `${BASE}assets/aistudio/6_f5a581da.png`,
+    popupImagePath: `${BASE}assets/aistudio/6_7680749c.png`,
     backdropTint: ['#dfe1dd', '#c3c6c1'],
     tintAccent: '#d2d5cf',
     isFullPhoto: true,
@@ -177,6 +182,21 @@ const FILM_FRAMES: FilmFrameMeta[] = [
     tintAccent: '#d0d2d0',
     isFullPhoto: true,
     cropBiasY: 0.58,
+  },
+  {
+    id: 11,
+    frameLabel: '34',
+    subLabel: '34A',
+    mood: 'DINNER WITH FRIENDS',
+    caption: 'Good food, iced tea, and catch-up laughs around the table.',
+    iso: 'ISO 400',
+    aperture: 'F/2.2',
+    shutter: '1/125',
+    imagePath: `${BASE}assets/aistudio/7_aa999d27.png`,
+    backdropTint: ['#dfe0dd', '#c3c5c1'],
+    tintAccent: '#d3d5d1',
+    isFullPhoto: true,
+    cropBiasY: 0.32,
   },
 ];
 
@@ -1181,7 +1201,7 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
               <div className="mx-auto flex max-h-[65vh] w-full max-w-2xl items-center justify-center overflow-hidden bg-[#141414] shadow-[0_24px_60px_rgba(0,0,0,0.16)] md:max-h-[76vh]">
                 {inspectedFrame.isFullPhoto ? (
                   <img
-                    src={inspectedFrame.imagePath}
+                    src={inspectedFrame.popupImagePath ?? inspectedFrame.imagePath}
                     alt={inspectedFrame.mood}
                     className="max-h-[65vh] w-full object-contain md:max-h-[76vh]"
                   />
@@ -1193,7 +1213,7 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
                     }}
                   >
                     <img
-                      src={inspectedFrame.imagePath}
+                      src={inspectedFrame.popupImagePath ?? inspectedFrame.imagePath}
                       alt={inspectedFrame.mood}
                       className="max-h-[56vh] w-auto object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.18)]"
                     />
