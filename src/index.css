@@ -213,3 +213,26 @@
 #faceHand.shut .grab {
   display: block;
 }
+
+@keyframes hero-accent-zoom {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.hero-accent-zoom {
+  display: inline-block;
+  transform-origin: center;
+  animation: hero-accent-zoom 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-accent-zoom {
+    animation: none;
+  }
+}
