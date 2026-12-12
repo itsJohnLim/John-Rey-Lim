@@ -446,7 +446,7 @@ export function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative z-10 bg-[#0C0C0C] px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-16 md:px-10 md:pt-12 md:pb-20"
+      className="relative z-10 bg-[linear-gradient(180deg,transparent_0%,#0C0C0C_80px,#0C0C0C_100%)] px-5 pt-14 pb-16 sm:px-8 sm:pt-16 sm:pb-20 md:px-10 md:pt-20 md:pb-24"
     >
       <FadeIn delay={0} y={40}>
         <h2

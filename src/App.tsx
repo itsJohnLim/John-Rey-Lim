@@ -43,12 +43,12 @@ export default function App() {
           introDone={introDone}
         />
         <AboutSection onOpenContact={() => setContactOpen(true)} />
-        <MarqueeSection />
-        <ServicesSection />
         <ProjectsSection
           onSelectProject={setSelectedProject}
           onSelectMedia={handleSelectMedia}
         />
+        <ServicesSection />
+        <MarqueeSection />
       </main>
 
       <footer className="relative z-10 border-t border-[#D7E2EA]/12 bg-[#0C0C0C] px-5 pt-8 pb-16 text-center sm:px-8 sm:pt-10 sm:pb-16">

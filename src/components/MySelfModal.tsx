@@ -575,8 +575,8 @@ export function MySelfModal({ open, onClose }: MySelfModalProps) {
       const durationMs = 900;
       const step = (now: number) => {
         if (cleanedUp) return;
-        const t = Math.min(1, (now - start) / durationMs);
-        audio.volume = t * MY_SELF_MUSIC_VOLUME;
+        const t = Math.max(0, Math.min(1, (now - start) / durationMs));
+        audio.volume = Math.max(0, Math.min(1, t * MY_SELF_MUSIC_VOLUME));
         if (t < 1) {
           fadeRaf = window.requestAnimationFrame(step);
         }

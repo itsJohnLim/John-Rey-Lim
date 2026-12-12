@@ -31,7 +31,7 @@ export function AmbientMusic({ suspended = false }: AmbientMusicProps) {
       const startTime = performance.now();
 
       const step = (now: number) => {
-        const t = Math.min(1, (now - startTime) / durationMs);
+        const t = Math.max(0, Math.min(1, (now - startTime) / durationMs));
         audio.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * t));
         if (t < 1) {
           fadeRafRef.current = window.requestAnimationFrame(step);

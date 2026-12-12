@@ -141,7 +141,13 @@ export function HeroSection({
 
           <FadeIn delay={0.35} y={20} className="pointer-events-auto">
             <p className="max-w-[180px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] text-[clamp(0.75rem,1.4vw,1.15rem)] sm:max-w-[260px] md:max-w-[340px] lg:max-w-[460px] lg:text-[1.75rem] lg:leading-[1.2] xl:max-w-[540px] xl:text-[2.1rem]">
-              I am a Data Analyst VA, Multimedia Graphic Specialist, and Book Layout Design
+              I am a Data{' '}
+              <span className="font-bold text-[#D4FF3F]">Analyst</span> VA,
+              Multimedia{' '}
+              <span className="font-bold text-[#D4FF3F]">Graphic</span>{' '}
+              Specialist, and{' '}
+              <span className="font-bold text-[#D4FF3F]">Book Layout</span>{' '}
+              Design
             </p>
           </FadeIn>
         </div>

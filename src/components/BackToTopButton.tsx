@@ -9,8 +9,8 @@ interface QuickNavItem {
 
 const QUICK_NAV_ITEMS: QuickNavItem[] = [
   { label: 'About', targetId: 'about' },
-  { label: 'Services', targetId: 'services' },
   { label: 'Projects', targetId: 'projects' },
+  { label: 'Services', targetId: 'services' },
 ];
 
 export function BackToTopButton() {

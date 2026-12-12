@@ -65,7 +65,7 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="bg-[linear-gradient(180deg,transparent_0%,#0C0C0C_96px,#0C0C0C_100%)] px-5 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-12 md:px-10 md:pt-12 md:pb-14"
+      className="bg-[linear-gradient(180deg,#0C0C0C_0%,#0C0C0C_calc(100%-80px),transparent_100%)] px-5 pt-8 pb-16 sm:px-8 sm:pt-10 sm:pb-18 md:px-10 md:pt-12 md:pb-20"
     >
       <FadeIn delay={0} y={40}>
         <h2
