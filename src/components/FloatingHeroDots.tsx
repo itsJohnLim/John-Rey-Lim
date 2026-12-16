@@ -30,18 +30,18 @@ interface FloatingHeroDotsProps {
 const BASE = import.meta.env.BASE_URL;
 const REVIEWS_JAR_SRC = `${BASE}assets/aistudio/I_have_enjoyed_working_with_John._I_will_definitely_be_hiring_him_again___3__7299fc6a.png`;
 const VERIFIED_BADGE_SRC = `${BASE}assets/aistudio/review_verified_badge.png`;
-const REVIEW_1_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_36_12_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_56d16b44.mp3`;
-const REVIEW_2_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_39_34_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_d2fd7d00.mp3`;
-const REVIEW_3_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_58_31_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_4b0ae95e.mp3`;
-const REVIEW_4_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_34_17_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_1c12f1c7.mp3`;
-const REVIEW_5_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_35_15_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_3472b82f.mp3`;
-const REVIEW_6_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_35_53_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_816eef24.mp3`;
-const REVIEW_7_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_36_37_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_7fe1c0f4.mp3`;
-const REVIEW_8_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_37_08_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_1650efdb.mp3`;
-const REVIEW_9_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_37_49_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_e9313ec5.mp3`;
-const REVIEW_10_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_38_23_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_f32eaa63.mp3`;
-const REVIEW_11_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_39_01_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_0f5cad48.mp3`;
-const REVIEW_12_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_39_43_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_1c362b16.mp3`;
+const REVIEW_1_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_1.mp3`;
+const REVIEW_2_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_2.mp3`;
+const REVIEW_3_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_3.mp3`;
+const REVIEW_4_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_4.mp3`;
+const REVIEW_5_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_5.mp3`;
+const REVIEW_6_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_6.mp3`;
+const REVIEW_7_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_7.mp3`;
+const REVIEW_8_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_8.mp3`;
+const REVIEW_9_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_9.mp3`;
+const REVIEW_10_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_10.mp3`;
+const REVIEW_11_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_11.mp3`;
+const REVIEW_12_AUDIO_SRC = `${BASE}assets/aistudio/review_audio_12.mp3`;
 
 const HERO_DOTS: HeroDot[] = [
   {
@@ -222,34 +222,135 @@ const JAR_BELLY_OFFSETS: ReadonlyArray<[number, number]> = [
   [0.48, 0.47],
 ];
 
+const REVIEW_AUDIO_URLS: string[] = HERO_DOTS.map((d) => d.reviewAudio).filter(
+  (src): src is string => Boolean(src),
+);
+
+const rawBufferCache = new Map<string, ArrayBuffer>();
+const decodedBufferCache = new Map<string, AudioBuffer>();
+const blobUrlCache = new Map<string, string>();
+const inFlightFetches = new Map<string, Promise<ArrayBuffer | null>>();
+let sharedAudioCtx: AudioContext | null = null;
+let preloadStarted = false;
+
+function getAudioContext(): AudioContext | null {
+  if (typeof window === 'undefined') return null;
+  if (!sharedAudioCtx) {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (AudioCtx) {
+      sharedAudioCtx = new AudioCtx();
+    }
+  }
+  return sharedAudioCtx;
+}
+
+async function decodeIntoCache(src: string, raw: ArrayBuffer): Promise<AudioBuffer | null> {
+  if (decodedBufferCache.has(src)) {
+    return decodedBufferCache.get(src)!;
+  }
+  const ctx = getAudioContext();
+  if (!ctx) return null;
+  try {
+    const decoded = await ctx.decodeAudioData(raw.slice(0));
+    decodedBufferCache.set(src, decoded);
+    return decoded;
+  } catch {
+    return null;
+  }
+}
+
+function fetchAndCacheAudio(src: string): Promise<ArrayBuffer | null> {
+  const existingRaw = rawBufferCache.get(src);
+  if (existingRaw) return Promise.resolve(existingRaw);
+
+  const pending = inFlightFetches.get(src);
+  if (pending) return pending;
+
+  const task = fetch(src, { cache: 'force-cache' })
+    .then((res) => {
+      if (!res.ok) throw new Error('Audio fetch failed');
+      return res.arrayBuffer();
+    })
+    .then((buf) => {
+      rawBufferCache.set(src, buf);
+      if (!blobUrlCache.has(src)) {
+        const blobUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+        blobUrlCache.set(src, blobUrl);
+      }
+      if (sharedAudioCtx) {
+        void decodeIntoCache(src, buf);
+      }
+      return buf;
+    })
+    .catch(() => null)
+    .finally(() => {
+      inFlightFetches.delete(src);
+    });
+
+  inFlightFetches.set(src, task);
+  return task;
+}
+
+function warmReviewAudioAssets() {
+  if (preloadStarted || typeof window === 'undefined') return;
+  preloadStarted = true;
+  REVIEW_AUDIO_URLS.forEach((src) => {
+    void fetchAndCacheAudio(src);
+  });
+}
+
+// Immediately warm desktop review audio bytes on initial page load
+if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
+  warmReviewAudioAssets();
+}
+
 export function FloatingHeroDots({ ready = true }: FloatingHeroDotsProps) {
   const [activeDotId, setActiveDotId] = useState<number | null>(null);
   const [trajectories, setTrajectories] = useState<Record<number, DotTrajectory> | null>(null);
   const jarBoxRef = useRef<HTMLDivElement | null>(null);
   const dotsOverlayRef = useRef<HTMLDivElement | null>(null);
-  const audioCacheRef = useRef<Map<string, HTMLAudioElement>>(new Map());
-  const activeAudioRef = useRef<HTMLAudioElement | null>(null);
+  const htmlAudioCacheRef = useRef<Map<string, HTMLAudioElement>>(new Map());
+  const activeHtmlAudioRef = useRef<HTMLAudioElement | null>(null);
+  const activeSourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
+  const playRequestIdRef = useRef(0);
   const reducedMotion = useReducedMotion();
 
   const stopReviewAudio = () => {
-    const audio = activeAudioRef.current;
-    if (!audio) return;
-    audio.pause();
-    try {
-      audio.currentTime = 0;
-    } catch {
-      // Ignore if metadata not loaded yet
+    playRequestIdRef.current += 1;
+
+    const source = activeSourceNodeRef.current;
+    if (source) {
+      try {
+        source.stop();
+        source.disconnect();
+      } catch {
+        // Ignore already stopped source nodes
+      }
+      activeSourceNodeRef.current = null;
     }
-    activeAudioRef.current = null;
+
+    const htmlAudio = activeHtmlAudioRef.current;
+    if (htmlAudio) {
+      htmlAudio.pause();
+      try {
+        htmlAudio.currentTime = 0;
+      } catch {
+        // Ignore if metadata not loaded yet
+      }
+      activeHtmlAudioRef.current = null;
+    }
   };
 
-  const playReviewAudio = (src: string) => {
-    stopReviewAudio();
-    let audio = audioCacheRef.current.get(src);
-    if (!audio) {
-      audio = new Audio(src);
+  const playWithHtmlAudio = (src: string, reqId: number) => {
+    if (reqId !== playRequestIdRef.current) return;
+    const playUrl = blobUrlCache.get(src) ?? src;
+    let audio = htmlAudioCacheRef.current.get(src);
+    if (!audio || (blobUrlCache.has(src) && audio.src !== playUrl)) {
+      audio = new Audio(playUrl);
       audio.preload = 'auto';
-      audioCacheRef.current.set(src, audio);
+      htmlAudioCacheRef.current.set(src, audio);
     }
     audio.volume = 1;
     try {
@@ -257,8 +358,52 @@ export function FloatingHeroDots({ ready = true }: FloatingHeroDotsProps) {
     } catch {
       // Ignore if metadata not loaded yet
     }
-    activeAudioRef.current = audio;
+    activeHtmlAudioRef.current = audio;
     void audio.play().catch(() => {});
+  };
+
+  const playReviewAudio = (src: string) => {
+    stopReviewAudio();
+    const reqId = playRequestIdRef.current;
+
+    const ctx = getAudioContext();
+    if (ctx && ctx.state === 'suspended') {
+      void ctx.resume().catch(() => {});
+    }
+
+    // Fast path: decoded PCM AudioBuffer already in RAM and AudioContext is active
+    const cachedDecoded = decodedBufferCache.get(src);
+    if (ctx && cachedDecoded && ctx.state === 'running') {
+      const source = ctx.createBufferSource();
+      source.buffer = cachedDecoded;
+      source.connect(ctx.destination);
+      source.onended = () => {
+        if (activeSourceNodeRef.current === source) {
+          activeSourceNodeRef.current = null;
+        }
+      };
+      activeSourceNodeRef.current = source;
+      source.start(0);
+      return;
+    }
+
+    // Play immediately from preloaded RAM blob URL (0ms network latency)
+    playWithHtmlAudio(src, reqId);
+
+    // Warm/decode in background so subsequent replays use instant PCM AudioBuffer
+    const cachedRaw = rawBufferCache.get(src);
+    if (cachedRaw) {
+      if (ctx) {
+        void decodeIntoCache(src, cachedRaw);
+      }
+      return;
+    }
+
+    void fetchAndCacheAudio(src).then((raw) => {
+      if (raw && ctx) {
+        void decodeIntoCache(src, raw);
+      }
+    });
   };
 
   useLayoutEffect(() => {
@@ -300,21 +445,47 @@ export function FloatingHeroDots({ ready = true }: FloatingHeroDotsProps) {
   }, [ready]);
 
   useEffect(() => {
-    const cache = audioCacheRef.current;
-    HERO_DOTS.forEach((dot) => {
-      if (!dot.reviewAudio || cache.has(dot.reviewAudio)) return;
-      const audio = new Audio(dot.reviewAudio);
-      audio.preload = 'auto';
-      cache.set(dot.reviewAudio, audio);
-    });
+    warmReviewAudioAssets();
 
+    // Unlock Web Audio & decode all fetched buffers silently on first user gesture
+    const unlockAndDecodeAll = () => {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      if (ctx.state === 'suspended') {
+        void ctx.resume().catch(() => {});
+      }
+      REVIEW_AUDIO_URLS.forEach((src) => {
+        const raw = rawBufferCache.get(src);
+        if (raw) {
+          void decodeIntoCache(src, raw);
+        } else {
+          void fetchAndCacheAudio(src).then((buf) => {
+            if (buf) void decodeIntoCache(src, buf);
+          });
+        }
+      });
+    };
+
+    const gestureEvents: Array<keyof WindowEventMap> = [
+      'pointerdown',
+      'keydown',
+      'touchstart',
+    ];
+    gestureEvents.forEach((evt) =>
+      window.addEventListener(evt, unlockAndDecodeAll, { passive: true, once: true }),
+    );
+
+    const htmlCache = htmlAudioCacheRef.current;
     return () => {
-      cache.forEach((audio) => {
+      gestureEvents.forEach((evt) =>
+        window.removeEventListener(evt, unlockAndDecodeAll),
+      );
+      stopReviewAudio();
+      htmlCache.forEach((audio) => {
         audio.pause();
         audio.src = '';
       });
-      cache.clear();
-      activeAudioRef.current = null;
+      htmlCache.clear();
     };
   }, []);
 
