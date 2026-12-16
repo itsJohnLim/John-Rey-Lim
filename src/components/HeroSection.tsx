@@ -167,7 +167,7 @@ export function HeroSection({
       <LanyardIdCard ready={introDone} />
 
       {/* Floating Accent Green Dots */}
-      <FloatingHeroDots />
+      <FloatingHeroDots ready={introDone} />
     </section>
   );
 }
