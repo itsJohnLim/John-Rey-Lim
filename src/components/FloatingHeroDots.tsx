@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
 interface HeroDot {
@@ -10,10 +10,12 @@ interface HeroDot {
   duration: number;
   delay: number;
   reviewImage: string;
+  reviewAudio?: string;
   label: string;
 }
 
 const BASE = import.meta.env.BASE_URL;
+const REVIEW_3_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_58_31_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_4b0ae95e.mp3`;
 
 const HERO_DOTS: HeroDot[] = [
   {
@@ -46,6 +48,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 4.8,
     delay: 0.9,
     reviewImage: `${BASE}assets/aistudio/3_6133b4f0.png`,
+    reviewAudio: REVIEW_3_AUDIO_SRC,
     label: 'Client review 3 — Upwork Client',
   },
   {
@@ -144,15 +147,83 @@ const HERO_DOTS: HeroDot[] = [
 
 export function FloatingHeroDots() {
   const [activeDotId, setActiveDotId] = useState<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioSrcRef = useRef<string | null>(null);
+
+  const stopReviewAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.pause();
+    try {
+      audio.currentTime = 0;
+    } catch {
+      // Ignore if metadata not loaded yet
+    }
+  };
+
+  const playReviewAudio = (src: string) => {
+    if (!audioRef.current || audioSrcRef.current !== src) {
+      stopReviewAudio();
+      const nextAudio = new Audio(src);
+      nextAudio.preload = 'auto';
+      audioRef.current = nextAudio;
+      audioSrcRef.current = src;
+    }
+    const audio = audioRef.current;
+    audio.volume = 1;
+    try {
+      audio.currentTime = 0;
+    } catch {
+      // Ignore if metadata not loaded yet
+    }
+    void audio.play().catch(() => {});
+  };
+
+  useEffect(() => {
+    const preloaded = new Audio(REVIEW_3_AUDIO_SRC);
+    preloaded.preload = 'auto';
+    audioRef.current = preloaded;
+    audioSrcRef.current = REVIEW_3_AUDIO_SRC;
+
+    return () => {
+      preloaded.pause();
+      preloaded.src = '';
+      if (audioRef.current === preloaded) {
+        audioRef.current = null;
+        audioSrcRef.current = null;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (activeDotId === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveDotId(null);
+      if (e.key === 'Escape') {
+        setActiveDotId(null);
+        stopReviewAudio();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeDotId]);
+
+  const activateDot = (dot: HeroDot) => {
+    if (activeDotId === dot.id) return;
+    setActiveDotId(dot.id);
+    if (dot.reviewAudio) {
+      playReviewAudio(dot.reviewAudio);
+    } else {
+      stopReviewAudio();
+    }
+  };
+
+  const deactivateDot = (dotId: number) => {
+    setActiveDotId((prev) => {
+      if (prev !== dotId) return prev;
+      stopReviewAudio();
+      return null;
+    });
+  };
 
   return (
     <div
@@ -167,10 +238,8 @@ export function FloatingHeroDots() {
             className={`pointer-events-auto absolute ${dot.positionClass} ${
               isActive ? 'z-50' : 'z-10'
             }`}
-            onMouseEnter={() => setActiveDotId(dot.id)}
-            onMouseLeave={() =>
-              setActiveDotId((prev) => (prev === dot.id ? null : prev))
-            }
+            onMouseEnter={() => activateDot(dot)}
+            onMouseLeave={() => deactivateDot(dot.id)}
           >
             {/* Hover / Focus Review Thought-Bubble */}
             <AnimatePresence>
@@ -201,13 +270,21 @@ export function FloatingHeroDots() {
             {/* Small Floating Green Dot Trigger */}
             <button
               type="button"
-              onClick={() =>
-                setActiveDotId((prev) => (prev === dot.id ? null : dot.id))
-              }
-              onFocus={() => setActiveDotId(dot.id)}
-              onBlur={() =>
-                setActiveDotId((prev) => (prev === dot.id ? null : prev))
-              }
+              onClick={() => {
+                if (isActive) {
+                  setActiveDotId(null);
+                  stopReviewAudio();
+                } else {
+                  setActiveDotId(dot.id);
+                  if (dot.reviewAudio) {
+                    playReviewAudio(dot.reviewAudio);
+                  } else {
+                    stopReviewAudio();
+                  }
+                }
+              }}
+              onFocus={() => activateDot(dot)}
+              onBlur={() => deactivateDot(dot.id)}
               aria-label={dot.label}
               aria-expanded={isActive}
               className="group -m-2.5 flex cursor-pointer items-center justify-center rounded-full bg-transparent p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4FF3F]"
