@@ -15,7 +15,18 @@ interface HeroDot {
 }
 
 const BASE = import.meta.env.BASE_URL;
+const REVIEW_1_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_36_12_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_56d16b44.mp3`;
+const REVIEW_2_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_39_34_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_d2fd7d00.mp3`;
 const REVIEW_3_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_58_31_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_4b0ae95e.mp3`;
+const REVIEW_4_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_34_17_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_1c12f1c7.mp3`;
+const REVIEW_5_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_35_15_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_3472b82f.mp3`;
+const REVIEW_6_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_35_53_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_816eef24.mp3`;
+const REVIEW_7_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_36_37_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_7fe1c0f4.mp3`;
+const REVIEW_8_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_37_08_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_1650efdb.mp3`;
+const REVIEW_9_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_37_49_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_e9313ec5.mp3`;
+const REVIEW_10_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_38_23_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_f32eaa63.mp3`;
+const REVIEW_11_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_39_01_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_0f5cad48.mp3`;
+const REVIEW_12_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T20_39_43_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_1c362b16.mp3`;
 
 const HERO_DOTS: HeroDot[] = [
   {
@@ -27,6 +38,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 4.4,
     delay: 0.1,
     reviewImage: `${BASE}assets/aistudio/1_da0d480a.PNG`,
+    reviewAudio: REVIEW_1_AUDIO_SRC,
     label: 'Client review 1 — Format a Book for Print',
   },
   {
@@ -37,6 +49,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 5.1,
     delay: 0.5,
     reviewImage: `${BASE}assets/aistudio/2_2a3be5c4.png`,
+    reviewAudio: REVIEW_2_AUDIO_SRC,
     label: 'Client review 2 — Convert PDF to KDP or EPUB',
   },
   {
@@ -60,6 +73,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 5.4,
     delay: 0.3,
     reviewImage: `${BASE}assets/aistudio/4_8582e994.png`,
+    reviewAudio: REVIEW_4_AUDIO_SRC,
     label: 'Client review 4 — Fantasy Book Formatted for IngramSpark',
   },
   {
@@ -70,6 +84,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 4.6,
     delay: 1.1,
     reviewImage: `${BASE}assets/aistudio/5_34c5f57f.png`,
+    reviewAudio: REVIEW_5_AUDIO_SRC,
     label: 'Client review 5 — Format Pages Document for Book Printing',
   },
   {
@@ -80,6 +95,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 5.2,
     delay: 0.7,
     reviewImage: `${BASE}assets/aistudio/6_f15f546e.png`,
+    reviewAudio: REVIEW_6_AUDIO_SRC,
     label: 'Client review 6 — 15 Books',
   },
   {
@@ -90,6 +106,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 4.9,
     delay: 1.4,
     reviewImage: `${BASE}assets/aistudio/7_690167b8.png`,
+    reviewAudio: REVIEW_7_AUDIO_SRC,
     label: 'Client review 7 — Formatting Books for PDF',
   },
   {
@@ -101,6 +118,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 5.5,
     delay: 0.2,
     reviewImage: `${BASE}assets/aistudio/8_5a5cdf12.png`,
+    reviewAudio: REVIEW_8_AUDIO_SRC,
     label: 'Client review 8 — Typing Legal Descriptions',
   },
   {
@@ -111,6 +129,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 4.7,
     delay: 0.8,
     reviewImage: `${BASE}assets/aistudio/9_ea39284b.png`,
+    reviewAudio: REVIEW_9_AUDIO_SRC,
     label: 'Client review 9 — Admin Task',
   },
   {
@@ -121,6 +140,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 5.3,
     delay: 1.2,
     reviewImage: `${BASE}assets/aistudio/10_54e20e35.png`,
+    reviewAudio: REVIEW_10_AUDIO_SRC,
     label: 'Client review 10 — Transcribing a Document',
   },
   {
@@ -131,6 +151,7 @@ const HERO_DOTS: HeroDot[] = [
     duration: 4.5,
     delay: 0.4,
     reviewImage: `${BASE}assets/aistudio/11_fe6335f2.png`,
+    reviewAudio: REVIEW_11_AUDIO_SRC,
     label: 'Client review 11 — Upwork Client',
   },
   {
@@ -141,17 +162,18 @@ const HERO_DOTS: HeroDot[] = [
     duration: 5.0,
     delay: 1.0,
     reviewImage: `${BASE}assets/aistudio/12_452e3b8b.png`,
+    reviewAudio: REVIEW_12_AUDIO_SRC,
     label: 'Client review 12 — Quick Data Entry Job',
   },
 ];
 
 export function FloatingHeroDots() {
   const [activeDotId, setActiveDotId] = useState<number | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioSrcRef = useRef<string | null>(null);
+  const audioCacheRef = useRef<Map<string, HTMLAudioElement>>(new Map());
+  const activeAudioRef = useRef<HTMLAudioElement | null>(null);
 
   const stopReviewAudio = () => {
-    const audio = audioRef.current;
+    const audio = activeAudioRef.current;
     if (!audio) return;
     audio.pause();
     try {
@@ -159,39 +181,43 @@ export function FloatingHeroDots() {
     } catch {
       // Ignore if metadata not loaded yet
     }
+    activeAudioRef.current = null;
   };
 
   const playReviewAudio = (src: string) => {
-    if (!audioRef.current || audioSrcRef.current !== src) {
-      stopReviewAudio();
-      const nextAudio = new Audio(src);
-      nextAudio.preload = 'auto';
-      audioRef.current = nextAudio;
-      audioSrcRef.current = src;
+    stopReviewAudio();
+    let audio = audioCacheRef.current.get(src);
+    if (!audio) {
+      audio = new Audio(src);
+      audio.preload = 'auto';
+      audioCacheRef.current.set(src, audio);
     }
-    const audio = audioRef.current;
     audio.volume = 1;
     try {
       audio.currentTime = 0;
     } catch {
       // Ignore if metadata not loaded yet
     }
+    activeAudioRef.current = audio;
     void audio.play().catch(() => {});
   };
 
   useEffect(() => {
-    const preloaded = new Audio(REVIEW_3_AUDIO_SRC);
-    preloaded.preload = 'auto';
-    audioRef.current = preloaded;
-    audioSrcRef.current = REVIEW_3_AUDIO_SRC;
+    const cache = audioCacheRef.current;
+    HERO_DOTS.forEach((dot) => {
+      if (!dot.reviewAudio || cache.has(dot.reviewAudio)) return;
+      const audio = new Audio(dot.reviewAudio);
+      audio.preload = 'auto';
+      cache.set(dot.reviewAudio, audio);
+    });
 
     return () => {
-      preloaded.pause();
-      preloaded.src = '';
-      if (audioRef.current === preloaded) {
-        audioRef.current = null;
-        audioSrcRef.current = null;
-      }
+      cache.forEach((audio) => {
+        audio.pause();
+        audio.src = '';
+      });
+      cache.clear();
+      activeAudioRef.current = null;
     };
   }, []);
 
@@ -228,7 +254,9 @@ export function FloatingHeroDots() {
   return (
     <div
       aria-label="Client reviews"
-      className="pointer-events-none absolute inset-0 z-[35] hidden lg:block"
+      className={`pointer-events-none absolute inset-0 hidden lg:block ${
+        activeDotId !== null ? 'z-[45]' : 'z-[35]'
+      }`}
     >
       {HERO_DOTS.map((dot) => {
         const isActive = activeDotId === dot.id;
@@ -249,7 +277,7 @@ export function FloatingHeroDots() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.94 }}
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  className={`pointer-events-none absolute bottom-full left-1/2 -mb-20 w-[620px] origin-bottom xl:-mb-24 xl:w-[700px] ${
+                  className={`pointer-events-none absolute bottom-full left-1/2 -mb-[88px] w-[620px] origin-bottom xl:-mb-28 xl:w-[700px] ${
                     dot.popupOffsetClass ?? '-translate-x-[56%]'
                   }`}
                 >
