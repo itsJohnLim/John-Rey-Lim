@@ -88,7 +88,7 @@ export function BackToTopButton() {
                   }}
                   whileHover={{ x: -3 }}
                   whileTap={{ scale: 0.96 }}
-                  className="cursor-pointer whitespace-nowrap rounded-full border border-[#D7E2EA]/25 bg-[#0C0C0C]/90 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#D7E2EA] shadow-[0_10px_24px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors duration-150 hover:border-[#D7E2EA] hover:bg-[#D7E2EA] hover:text-[#0C0C0C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA]"
+                  className="cursor-pointer whitespace-nowrap rounded-full border border-[#D4FF3F]/35 bg-[#0C0C0C]/90 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#D7E2EA] shadow-[0_10px_24px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors duration-150 hover:border-[#D4FF3F] hover:bg-[#D4FF3F] hover:text-[#0C0C0C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4FF3F]"
                 >
                   {item.label}
                 </motion.button>
@@ -105,7 +105,7 @@ export function BackToTopButton() {
         aria-label="Back to top"
         aria-expanded={hovered}
         title="Back to top"
-        className={`flex flex-col items-center justify-center gap-0.5 rounded-full border border-[#D7E2EA]/25 bg-[#0C0C0C]/85 px-2.5 py-2.5 text-[#D7E2EA]/90 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:border-[#D7E2EA]/65 hover:bg-[#161616] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7E2EA] sm:px-3 sm:py-3 ${
+        className={`flex h-11 w-11 flex-col items-center justify-center gap-0.5 rounded-full border border-[#D4FF3F] bg-[#D4FF3F] text-[#0C0C0C] shadow-[0_8px_24px_rgba(212,255,63,0.35)] backdrop-blur-md transition-all duration-300 hover:border-[#E1FF70] hover:bg-[#E1FF70] hover:shadow-[0_10px_28px_rgba(212,255,63,0.5)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4FF3F] sm:h-12 sm:w-12 ${
           visible
             ? 'pointer-events-auto translate-y-0 cursor-pointer opacity-100'
             : 'pointer-events-none translate-y-3 opacity-0'
@@ -115,10 +115,10 @@ export function BackToTopButton() {
           className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
             hovered ? '-translate-y-0.5' : ''
           }`}
-          strokeWidth={2}
+          strokeWidth={2.35}
           aria-hidden="true"
         />
-        <span className="text-[9px] font-semibold uppercase leading-none tracking-[0.14em]">
+        <span className="text-[9px] font-bold uppercase leading-none tracking-[0.14em]">
           Top
         </span>
       </button>
