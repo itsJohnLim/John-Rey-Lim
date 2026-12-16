@@ -26,7 +26,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Client',
     col1Top: `${import.meta.env.BASE_URL}assets/aistudio/Hardcover_book_mockup_displaying__4e28dc9b_2K_03876194.jpg`,
     col1Bottom: `${import.meta.env.BASE_URL}assets/aistudio/Mockup_of_open_book_da5c2ed5_2K_49cf08c0.jpg`,
-    col2Tall: `${import.meta.env.BASE_URL}assets/aistudio/Book_pages_flipping_ad33fb08_1080p_85655180.mp4`,
+    col2Tall: `${import.meta.env.BASE_URL}assets/aistudio/Book_pages_flipping_fast.mp4`,
     col2IsVideo: true,
     tags: 'Book Interior · Layout Design',
     hasBookActions: true,
@@ -222,7 +222,7 @@ function StickyProjectCard({
                   loop
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   aria-label={`${project.name} video showcase`}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
@@ -350,7 +350,7 @@ function DesktopProjectCard({
                   loop
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   aria-label={`${project.name} video showcase`}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
