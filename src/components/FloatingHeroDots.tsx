@@ -29,7 +29,7 @@ interface FloatingHeroDotsProps {
 
 const BASE = import.meta.env.BASE_URL;
 const REVIEWS_JAR_SRC = `${BASE}assets/aistudio/I_have_enjoyed_working_with_John._I_will_definitely_be_hiring_him_again___3__7299fc6a.png`;
-const VERIFIED_BADGE_SRC = `${BASE}assets/aistudio/I_have_enjoyed_working_with_John._I_will_definitely_be_hiring_him_again___4__589f6fd7.png`;
+const VERIFIED_BADGE_SRC = `${BASE}assets/aistudio/review_verified_badge.png`;
 const REVIEW_1_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_36_12_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_56d16b44.mp3`;
 const REVIEW_2_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_39_34_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_d2fd7d00.mp3`;
 const REVIEW_3_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_58_31_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_4b0ae95e.mp3`;
@@ -49,12 +49,12 @@ const HERO_DOTS: HeroDot[] = [
     leftPct: 14.8,
     topPct: 38,
     pourOrder: 11,
-    popupOffsetClass: '-translate-x-[38%]',
+    popupOffsetClass: '-translate-x-[30%]',
     driftX: 3,
     driftY: -6,
     duration: 4.4,
     delay: 0.1,
-    reviewImage: `${BASE}assets/aistudio/1_da0d480a.PNG`,
+    reviewImage: `${BASE}assets/aistudio/review_card_1.png`,
     reviewAudio: REVIEW_1_AUDIO_SRC,
     label: 'Client review 1 — Format a Book for Print',
   },
@@ -67,7 +67,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -7,
     duration: 5.1,
     delay: 0.5,
-    reviewImage: `${BASE}assets/aistudio/2_2a3be5c4.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_2.png`,
     reviewAudio: REVIEW_2_AUDIO_SRC,
     label: 'Client review 2 — Convert PDF to KDP or EPUB',
   },
@@ -76,12 +76,12 @@ const HERO_DOTS: HeroDot[] = [
     leftPct: 12.6,
     topPct: 49,
     pourOrder: 10,
-    popupOffsetClass: '-translate-x-[35%]',
+    popupOffsetClass: '-translate-x-[24%]',
     driftX: 4,
     driftY: -5,
     duration: 4.8,
     delay: 0.9,
-    reviewImage: `${BASE}assets/aistudio/3_6133b4f0.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_3.png`,
     reviewAudio: REVIEW_3_AUDIO_SRC,
     label: 'Client review 3 — Upwork Client',
   },
@@ -90,12 +90,12 @@ const HERO_DOTS: HeroDot[] = [
     leftPct: 17.2,
     topPct: 47.5,
     pourOrder: 8,
-    popupOffsetClass: '-translate-x-[42%]',
+    popupOffsetClass: '-translate-x-[34%]',
     driftX: -2,
     driftY: -6,
     duration: 5.4,
     delay: 0.3,
-    reviewImage: `${BASE}assets/aistudio/4_8582e994.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_4.png`,
     reviewAudio: REVIEW_4_AUDIO_SRC,
     label: 'Client review 4 — Fantasy Book Formatted for IngramSpark',
   },
@@ -108,7 +108,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -7,
     duration: 4.6,
     delay: 1.1,
-    reviewImage: `${BASE}assets/aistudio/5_34c5f57f.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_5.png`,
     reviewAudio: REVIEW_5_AUDIO_SRC,
     label: 'Client review 5 — Format Pages Document for Book Printing',
   },
@@ -121,7 +121,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -5,
     duration: 5.2,
     delay: 0.7,
-    reviewImage: `${BASE}assets/aistudio/6_f15f546e.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_6.png`,
     reviewAudio: REVIEW_6_AUDIO_SRC,
     label: 'Client review 6 — 15 Books',
   },
@@ -134,7 +134,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -6,
     duration: 4.9,
     delay: 1.4,
-    reviewImage: `${BASE}assets/aistudio/7_690167b8.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_7.png`,
     reviewAudio: REVIEW_7_AUDIO_SRC,
     label: 'Client review 7 — Formatting Books for PDF',
   },
@@ -143,12 +143,12 @@ const HERO_DOTS: HeroDot[] = [
     leftPct: 17.2,
     topPct: 58,
     pourOrder: 5,
-    popupOffsetClass: '-translate-x-[42%]',
+    popupOffsetClass: '-translate-x-[34%]',
     driftX: 3,
     driftY: -5,
     duration: 5.5,
     delay: 0.2,
-    reviewImage: `${BASE}assets/aistudio/8_5a5cdf12.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_8.png`,
     reviewAudio: REVIEW_8_AUDIO_SRC,
     label: 'Client review 8 — Typing Legal Descriptions',
   },
@@ -161,7 +161,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -6,
     duration: 4.7,
     delay: 0.8,
-    reviewImage: `${BASE}assets/aistudio/9_ea39284b.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_9.png`,
     reviewAudio: REVIEW_9_AUDIO_SRC,
     label: 'Client review 9 — Admin Task',
   },
@@ -174,7 +174,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -5,
     duration: 5.3,
     delay: 1.2,
-    reviewImage: `${BASE}assets/aistudio/10_54e20e35.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_10.png`,
     reviewAudio: REVIEW_10_AUDIO_SRC,
     label: 'Client review 10 — Transcribing a Document',
   },
@@ -187,7 +187,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -6,
     duration: 4.5,
     delay: 0.4,
-    reviewImage: `${BASE}assets/aistudio/11_fe6335f2.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_11.png`,
     reviewAudio: REVIEW_11_AUDIO_SRC,
     label: 'Client review 11 — Upwork Client',
   },
@@ -200,7 +200,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -5,
     duration: 5.0,
     delay: 1.0,
-    reviewImage: `${BASE}assets/aistudio/12_452e3b8b.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_12.png`,
     reviewAudio: REVIEW_12_AUDIO_SRC,
     label: 'Client review 12 — Quick Data Entry Job',
   },
@@ -453,8 +453,8 @@ export function FloatingHeroDots({ ready = true }: FloatingHeroDotsProps) {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.94 }}
                       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                      className={`pointer-events-none absolute bottom-full left-1/2 -mb-[102px] w-[700px] origin-bottom xl:-mb-32 xl:w-[800px] ${
-                        dot.popupOffsetClass ?? '-translate-x-[56%]'
+                      className={`pointer-events-none absolute bottom-full left-1/2 mb-3 w-[420px] origin-bottom xl:w-[480px] ${
+                        dot.popupOffsetClass ?? '-translate-x-1/2'
                       }`}
                     >
                       <div className="relative w-full">
@@ -472,7 +472,7 @@ export function FloatingHeroDots({ ready = true }: FloatingHeroDotsProps) {
                           src={VERIFIED_BADGE_SRC}
                           alt="UpWork Verified Review — John Rey L."
                           draggable={false}
-                          className="pointer-events-none absolute -right-[2.6%] bottom-[5.7%] h-auto w-[86%] select-none object-contain"
+                          className="pointer-events-none absolute right-[2.5%] bottom-[3.2%] h-auto w-[58%] select-none object-contain"
                         />
                       </div>
                     </motion.div>
