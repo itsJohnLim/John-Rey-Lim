@@ -38,14 +38,15 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     number: '02',
-    name: 'Aura Brand Identity',
-    category: 'Personal',
-    col1Top: '',
-    col1Bottom: '',
-    col2Tall: '',
-    comingSoon: true,
+    name: 'Inspirational / Motivational',
+    category: 'Client',
+    col1Top: `${import.meta.env.BASE_URL}assets/aistudio/Creating_hardcover_book_mockup_143f98b2_1c972f42.jpg`,
+    col1Bottom: `${import.meta.env.BASE_URL}assets/aistudio/Open_book_mockup_fcd1ac96_3e89fcbd.jpg`,
+    col2Tall: `${import.meta.env.BASE_URL}assets/aistudio/Book_flipping_inspirational_fast.mp4`,
+    col2IsVideo: true,
+    tags: 'Book Interior · Layout Design',
     summary:
-      'Cohesive editorial book layout & brand identity showcase currently in preparation.',
+      'Complete book interior layout, clean typography hierarchy, chapter formatting, and print-ready design for Homeless by Choice by Roy Juarez Jr.',
   },
   {
     number: '03',

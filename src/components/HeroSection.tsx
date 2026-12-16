@@ -2,6 +2,7 @@ import { useState, type MouseEvent } from 'react';
 import { ContactButton } from './ContactButton';
 import { DotMatrixHeroHeading } from './DotMatrixHeroHeading';
 import { FadeIn } from './FadeIn';
+import { FloatingHeroDots } from './FloatingHeroDots';
 import { LanyardIdCard } from './LanyardIdCard';
 import { LiquidGlassNavButton } from './LiquidGlassNavButton';
 import { Magnet } from './Magnet';
@@ -164,6 +165,9 @@ export function HeroSection({
       </div>
       {/* Hanging ID Badge with Lanyard Sling */}
       <LanyardIdCard ready={introDone} />
+
+      {/* Floating Accent Green Dots */}
+      <FloatingHeroDots />
     </section>
   );
 }
