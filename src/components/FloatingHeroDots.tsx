@@ -29,7 +29,7 @@ interface FloatingHeroDotsProps {
 
 const BASE = import.meta.env.BASE_URL;
 const REVIEWS_JAR_SRC = `${BASE}assets/aistudio/I_have_enjoyed_working_with_John._I_will_definitely_be_hiring_him_again___3__7299fc6a.png`;
-const VERIFIED_BADGE_SRC = `${BASE}assets/aistudio/I_have_enjoyed_working_with_John._I_will_definitely_be_hiring_him_again__36ee8142.png`;
+const VERIFIED_BADGE_SRC = `${BASE}assets/aistudio/I_have_enjoyed_working_with_John._I_will_definitely_be_hiring_him_again___4__589f6fd7.png`;
 const REVIEW_1_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_36_12_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_56d16b44.mp3`;
 const REVIEW_2_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_39_34_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_d2fd7d00.mp3`;
 const REVIEW_3_AUDIO_SRC = `${BASE}assets/aistudio/ElevenLabs_2026-12-16T19_58_31_David_-_Real_and_Laid_Back_pvc_s50_sim75_v4_4b0ae95e.mp3`;
@@ -453,7 +453,7 @@ export function FloatingHeroDots({ ready = true }: FloatingHeroDotsProps) {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.94 }}
                       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                      className={`pointer-events-none absolute bottom-full left-1/2 -mb-[88px] w-[620px] origin-bottom xl:-mb-28 xl:w-[700px] ${
+                      className={`pointer-events-none absolute bottom-full left-1/2 -mb-[102px] w-[700px] origin-bottom xl:-mb-32 xl:w-[800px] ${
                         dot.popupOffsetClass ?? '-translate-x-[56%]'
                       }`}
                     >
@@ -472,7 +472,7 @@ export function FloatingHeroDots({ ready = true }: FloatingHeroDotsProps) {
                           src={VERIFIED_BADGE_SRC}
                           alt="UpWork Verified Review — John Rey L."
                           draggable={false}
-                          className="pointer-events-none absolute right-[11.4%] bottom-[19.1%] h-auto w-[60%] select-none object-contain"
+                          className="pointer-events-none absolute -right-[2.6%] bottom-[5.7%] h-auto w-[86%] select-none object-contain"
                         />
                       </div>
                     </motion.div>
