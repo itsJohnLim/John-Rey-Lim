@@ -54,7 +54,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -6,
     duration: 4.4,
     delay: 0.1,
-    reviewImage: `${BASE}assets/aistudio/review_card_1.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_1.webp`,
     reviewAudio: REVIEW_1_AUDIO_SRC,
     label: 'Client review 1 — Format a Book for Print',
   },
@@ -67,7 +67,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -7,
     duration: 5.1,
     delay: 0.5,
-    reviewImage: `${BASE}assets/aistudio/review_card_2.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_2.webp`,
     reviewAudio: REVIEW_2_AUDIO_SRC,
     label: 'Client review 2 — Convert PDF to KDP or EPUB',
   },
@@ -81,7 +81,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -5,
     duration: 4.8,
     delay: 0.9,
-    reviewImage: `${BASE}assets/aistudio/review_card_3.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_3.webp`,
     reviewAudio: REVIEW_3_AUDIO_SRC,
     label: 'Client review 3 — Upwork Client',
   },
@@ -95,7 +95,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -6,
     duration: 5.4,
     delay: 0.3,
-    reviewImage: `${BASE}assets/aistudio/review_card_4.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_4.webp`,
     reviewAudio: REVIEW_4_AUDIO_SRC,
     label: 'Client review 4 — Fantasy Book Formatted for IngramSpark',
   },
@@ -108,7 +108,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -7,
     duration: 4.6,
     delay: 1.1,
-    reviewImage: `${BASE}assets/aistudio/review_card_5.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_5.webp`,
     reviewAudio: REVIEW_5_AUDIO_SRC,
     label: 'Client review 5 — Format Pages Document for Book Printing',
   },
@@ -121,7 +121,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -5,
     duration: 5.2,
     delay: 0.7,
-    reviewImage: `${BASE}assets/aistudio/review_card_6.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_6.webp`,
     reviewAudio: REVIEW_6_AUDIO_SRC,
     label: 'Client review 6 — 15 Books',
   },
@@ -134,7 +134,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -6,
     duration: 4.9,
     delay: 1.4,
-    reviewImage: `${BASE}assets/aistudio/review_card_7.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_7.webp`,
     reviewAudio: REVIEW_7_AUDIO_SRC,
     label: 'Client review 7 — Formatting Books for PDF',
   },
@@ -148,7 +148,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -5,
     duration: 5.5,
     delay: 0.2,
-    reviewImage: `${BASE}assets/aistudio/review_card_8.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_8.webp`,
     reviewAudio: REVIEW_8_AUDIO_SRC,
     label: 'Client review 8 — Typing Legal Descriptions',
   },
@@ -161,7 +161,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -6,
     duration: 4.7,
     delay: 0.8,
-    reviewImage: `${BASE}assets/aistudio/review_card_9.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_9.webp`,
     reviewAudio: REVIEW_9_AUDIO_SRC,
     label: 'Client review 9 — Admin Task',
   },
@@ -174,7 +174,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -5,
     duration: 5.3,
     delay: 1.2,
-    reviewImage: `${BASE}assets/aistudio/review_card_10.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_10.webp`,
     reviewAudio: REVIEW_10_AUDIO_SRC,
     label: 'Client review 10 — Transcribing a Document',
   },
@@ -187,7 +187,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -6,
     duration: 4.5,
     delay: 0.4,
-    reviewImage: `${BASE}assets/aistudio/review_card_11.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_11.webp`,
     reviewAudio: REVIEW_11_AUDIO_SRC,
     label: 'Client review 11 — Upwork Client',
   },
@@ -200,7 +200,7 @@ const HERO_DOTS: HeroDot[] = [
     driftY: -5,
     duration: 5.0,
     delay: 1.0,
-    reviewImage: `${BASE}assets/aistudio/review_card_12.png`,
+    reviewImage: `${BASE}assets/aistudio/review_card_12.webp`,
     reviewAudio: REVIEW_12_AUDIO_SRC,
     label: 'Client review 12 — Quick Data Entry Job',
   },
@@ -226,12 +226,16 @@ const REVIEW_AUDIO_URLS: string[] = HERO_DOTS.map((d) => d.reviewAudio).filter(
   (src): src is string => Boolean(src),
 );
 
+const REVIEW_IMAGE_URLS: string[] = HERO_DOTS.map((d) => d.reviewImage);
+const preloadedImages: HTMLImageElement[] = [];
+
 const rawBufferCache = new Map<string, ArrayBuffer>();
 const decodedBufferCache = new Map<string, AudioBuffer>();
 const blobUrlCache = new Map<string, string>();
 const inFlightFetches = new Map<string, Promise<ArrayBuffer | null>>();
 let sharedAudioCtx: AudioContext | null = null;
 let preloadStarted = false;
+let imagePreloadStarted = false;
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -293,6 +297,19 @@ function fetchAndCacheAudio(src: string): Promise<ArrayBuffer | null> {
   return task;
 }
 
+function warmReviewImages() {
+  if (imagePreloadStarted || typeof window === 'undefined') return;
+  imagePreloadStarted = true;
+  REVIEW_IMAGE_URLS.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+    preloadedImages.push(img);
+    if (typeof img.decode === 'function') {
+      void img.decode().catch(() => {});
+    }
+  });
+}
+
 function warmReviewAudioAssets() {
   if (preloadStarted || typeof window === 'undefined') return;
   preloadStarted = true;
@@ -301,8 +318,9 @@ function warmReviewAudioAssets() {
   });
 }
 
-// Immediately warm desktop review audio bytes on initial page load
+// Immediately warm desktop review images & audio bytes on initial page load
 if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
+  warmReviewImages();
   warmReviewAudioAssets();
 }
 
@@ -445,6 +463,7 @@ export function FloatingHeroDots({ ready = true }: FloatingHeroDotsProps) {
   }, [ready]);
 
   useEffect(() => {
+    warmReviewImages();
     warmReviewAudioAssets();
 
     // Unlock Web Audio & decode all fetched buffers silently on first user gesture
